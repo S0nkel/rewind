@@ -28,7 +28,7 @@
       <ol>
         <li>Schud de kaarten en leg ze met de QR-code naar boven.</li>
         <li>Iedere speler of ploeg krijgt één startkaart met een jaartal. Dat is het begin van je tijdlijn.</li>
-        <li>Om de beurt scan je een kaart. Draai daarna je gsm om, zodat niemand het scherm ziet.</li>
+        <li>Om de beurt scan je een kaart. Staat <i>Video verbergen</i> uit? Draai dan je gsm om, zodat niemand het scherm ziet.</li>
         <li>Luister en leg de kaart op de juiste plaats in je tijdlijn: vroeger of later?</li>
         <li>Tik op <b>Toon antwoord</b>. Juist geplaatst? Dan hou je de kaart. Fout? Dan gaat ze weg.</li>
         <li>Wie als eerste 10 kaarten in de juiste volgorde heeft, wint.</li>
@@ -52,6 +52,7 @@
       <select id="duur"><option value="0">Heel liedje</option><option value="30">30 seconden</option></select></label>
     <label class="paneel optie">Aftellen
       <select id="aftel"><option value="0">0 seconden</option><option value="3">3 seconden</option><option value="5">5 seconden</option></select></label>
+    <label class="paneel optie"><span>Video verbergen<br><small>Gsm niet omdraaien</small></span> <input type="checkbox" id="verberg"></label>
     <label class="paneel optie">Kleurenrad <input type="checkbox" id="metRad"></label>
     <label class="paneel optie">Scherm aan houden <input type="checkbox" id="wakker"></label>
     <p id="wakkerNiet" class="fout" hidden>Deze browser kan het scherm niet aan houden.</p>
@@ -82,14 +83,23 @@
 
   <section id="aftellen" hidden>
     <div class="gsm" aria-hidden="true"></div>
-    <p class="draai">Draai je gsm om</p>
+    <p class="draai" id="draaiTekst">Draai je gsm om</p>
     <p class="cijfer" id="cijfer" aria-live="assertive"></p>
   </section>
 
   <section id="spelen" hidden>
     <p class="status" id="status" aria-live="polite"></p>
     <button class="primair groot" id="grootStart" hidden>▶ Start muziek</button>
-    <div class="speler"><div id="yt"></div></div>
+    <div class="spelervak" id="vak">
+      <div class="speler"><div id="yt"></div></div>
+      <div class="deksel" id="deksel" aria-hidden="true">
+        <div class="ringen"><i></i><i></i><i></i></div>
+        <div class="plaat"><img src="logo.svg" alt=""></div>
+        <span class="tik">▶</span>
+        <div class="balken"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <button class="klein" id="kijk" style="align-self:center" hidden></button>
     <p id="speelMelding" class="melding" hidden role="alert"></p>
     <div class="rij">
       <button id="pauze">Pauze</button>

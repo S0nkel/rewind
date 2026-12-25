@@ -78,3 +78,32 @@ label.veld input, label.veld select { width: 100%; font-weight: 400; }
 .fout { color: var(--oranje); font-weight: 700; }
 a { color: var(--turkoois); }
 @media (prefers-reduced-motion: reduce) { .gsm { animation: none; } #rad { transition-duration: .3s; } }
+
+/* video verbergen: animatie over de speler */
+.spelervak { position: relative; }
+.spelervak.verberg { border-radius: 28px; overflow: hidden; }
+.deksel { display: none; }
+.verberg .speler { aspect-ratio: 1; max-height: 56vh; }
+.verberg .deksel { display: block; position: absolute; inset: 0; overflow: hidden;
+  background: radial-gradient(circle at 20% 15%, #5a2457, transparent 55%), radial-gradient(circle at 85% 90%, #10545f, transparent 55%), #1d1739; }
+.verberg.wacht .deksel { pointer-events: none; }
+.deksel i { display: block; }
+.ringen i { position: absolute; left: 50%; top: 43%; width: 46%; aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--roze); transform: translate(-50%,-50%); opacity: 0; animation: golf 3s ease-out infinite; }
+.ringen i:nth-child(2) { border-color: var(--paars); animation-delay: 1s; }
+.ringen i:nth-child(3) { border-color: var(--turkoois); animation-delay: 2s; }
+.plaat { position: absolute; left: 50%; top: 43%; width: 46%; aspect-ratio: 1; margin: -23% 0 0 -23%; border-radius: 50%; display: grid; place-items: center;
+  background: repeating-radial-gradient(circle, #0d0a1c 0 3px, #241d42 4px 6px); box-shadow: 0 12px 40px rgba(0,0,0,.5); animation: draai 4s linear infinite reverse; }
+.plaat img { width: 48%; }
+.tik { display: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 84px; height: 84px; border-radius: 50%; background: var(--koraal); font-size: 2rem; place-items: center; }
+.wacht .tik { display: grid; }
+.wacht .plaat, .wacht .ringen { display: none; }
+.balken { position: absolute; left: 0; right: 0; bottom: 7%; height: 16%; display: flex; justify-content: center; align-items: flex-end; gap: 7px; }
+.balken i { width: 9px; height: 100%; border-radius: 6px; background: linear-gradient(var(--oranje), var(--roze)); transform-origin: bottom; transform: scaleY(.15); animation: dans .9s ease-in-out infinite alternate; }
+.balken i:nth-child(3n+2) { animation-duration: .65s; animation-delay: -.3s; background: linear-gradient(var(--turkoois), var(--paars)); }
+.balken i:nth-child(3n) { animation-duration: 1.15s; animation-delay: -.6s; }
+.deksel .ringen i, .deksel .plaat, .deksel .balken i { animation-play-state: paused; }
+.speelt .deksel .ringen i, .speelt .deksel .plaat, .speelt .deksel .balken i { animation-play-state: running; }
+@keyframes draai { to { transform: rotate(360deg); } }
+@keyframes golf { 0% { width: 46%; opacity: .9; } 100% { width: 100%; opacity: 0; } }
+@keyframes dans { to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .deksel * { animation: none !important; } }

@@ -2,7 +2,7 @@
 const $ = id => document.getElementById(id);
 
 /* ---------- instellingen ---------- */
-const standaard = { duur: 0, aftel: 3, metRad: false, wakker: true };
+const standaard = { duur: 0, aftel: 3, metRad: false, wakker: true, verberg: true };
 let inst = { ...standaard };
 try { inst = { ...standaard, ...JSON.parse(localStorage.getItem('rewind.inst')) }; } catch {}
 function bewaar() { try { localStorage.setItem('rewind.inst', JSON.stringify(inst)); } catch {} }
@@ -11,7 +11,7 @@ for (const k of ['duur', 'aftel']) {
   $(k).value = inst[k];
   $(k).onchange = () => { inst[k] = Number($(k).value); bewaar(); };
 }
-for (const k of ['metRad', 'wakker']) {
+for (const k of ['metRad', 'wakker', 'verberg']) {
   $(k).checked = inst[k];
   $(k).onchange = () => { inst[k] = $(k).checked; bewaar(); houdWakker(); };
 }
@@ -181,6 +181,8 @@ $('radVerder').onclick = () => telAf();
 function telAf() {
   if (!inst.aftel) return speel();
   toonScherm('aftellen');
+  $('draaiTekst').textContent = inst.verberg ? 'Luister goed…' : 'Draai je gsm om';
+  document.querySelector('.gsm').hidden = inst.verberg;
   const mijn = beurt;
   let n = inst.aftel;
   (function tik() {
@@ -201,6 +203,17 @@ function laadYouTube() {
     s.onerror = () => { s.remove(); apiBelofte = null; nee(new Error('api')); };
     document.head.append(s);
   });
+}
+/* ---------- video verbergen ---------- */
+function verbergVideo(aan) {
+  $('vak').classList.toggle('verberg', aan);
+  $('kijk').textContent = aan ? 'Reclame? Toon de speler' : 'Verberg de speler';
+}
+$('kijk').onclick = () => verbergVideo(!$('vak').classList.contains('verberg'));
+// wacht: een tik gaat door het deksel heen naar de startknop van YouTube
+function vakStaat(staat) {
+  $('vak').classList.toggle('speelt', staat === 'speelt');
+  $('vak').classList.toggle('wacht', staat === 'wacht');
 }
 function speelFout(tekst) {
   clearTimeout(wacht);
@@ -225,6 +238,11 @@ function bewaakStart() {
   }, 2500);
 }
 function toonStartknop() {
+  if (inst.verberg) {
+    vakStaat('wacht');
+    $('status').textContent = 'Tik op ▶ in het midden';
+    return;
+  }
   $('grootStart').hidden = false;
   $('status').textContent = 'Tik om te starten (of tik op ▶ in de speler)';
 }
@@ -232,6 +250,7 @@ function laadEnSpeel() {
   $('grootStart').hidden = true;
   $('speelMelding').hidden = true;
   $('status').textContent = 'Laden…';
+  vakStaat();
   speler.loadVideoById(opties());
   bewaakStart();
 }
@@ -239,6 +258,9 @@ async function speel() {
   toonScherm('spelen');
   const mijn = beurt;
   $('antwoord').hidden = true;
+  verbergVideo(inst.verberg);
+  $('kijk').hidden = !inst.verberg;
+  vakStaat();
   $('toon').hidden = false;
   $('grootStart').hidden = true;
   $('speelMelding').hidden = true;
@@ -263,10 +285,11 @@ async function speel() {
       },
       onStateChange: e => {
         if (huidig !== 'spelen') return;
+        if (e.data === 1 || e.data === 2 || e.data === 0) vakStaat(e.data === 1 ? 'speelt' : '');
         if (e.data === 1) {
           $('grootStart').hidden = true;
           $('speelMelding').hidden = true;
-          $('status').textContent = 'Draai je gsm om en luister';
+          $('status').textContent = inst.verberg ? 'Luister maar…' : 'Draai je gsm om en luister';
           $('pauze').textContent = 'Pauze';
         } else if (e.data === 2) {
           $('status').textContent = 'Gepauzeerd';
@@ -318,5 +341,7 @@ $('toon').onclick = () => {
   );
   vak.hidden = false;
   $('toon').hidden = true;
+  verbergVideo(false); // na het antwoord mag de clip zichtbaar zijn
+  $('kijk').hidden = true;
   vak.scrollIntoView({ block: 'nearest' });
 };
