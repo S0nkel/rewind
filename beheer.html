@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Rewind · Beheer</title>
+<link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/stijl.css">
+</head>
+<body>
+<main>
+<section>
+  <h1 class="logo" style="font-size:2rem"><img src="icons/logo.svg" alt="" style="width:52px;height:52px">Rewind</h1>
+  <h2 id="kop">Liedje toevoegen</h2>
+  <form id="form" class="paneel" novalidate>
+    <label class="veld">YouTube-link <input id="link" type="url" placeholder="https://youtu.be/…" autocomplete="off"></label>
+    <label class="veld">Titel <input id="titel" autocomplete="off"></label>
+    <label class="veld">Artiest <input id="artiest" autocomplete="off"></label>
+    <label class="veld">Jaar <input id="jaar" inputmode="numeric" maxlength="4"></label>
+    <label class="veld">Solo of groep <select id="soloOfGroep"><option value="solo">Solo</option><option value="groep">Groep</option></select></label>
+    <label class="veld">Startseconde <input id="startseconde" type="number" min="0" step="1" value="0"></label>
+    <p id="fout" class="fout" role="alert" hidden></p>
+    <button class="primair" id="bewaarKnop">Toevoegen</button>
+    <button type="button" id="annuleer" hidden>Annuleren</button>
+  </form>
+
+  <div class="melding" id="concept" hidden>
+    <p>Je hebt wijzigingen die nog niet online staan. Download <b>songs.json</b> en zet het bestand in je GitHub-project.</p>
+    <p style="margin-top:10px"><button type="button" class="klein" id="weg">Wijzigingen weggooien</button></p>
+  </div>
+  <button class="primair" id="download">songs.json downloaden</button>
+
+  <h2>Liedjes (<span id="aantal">0</span>)</h2>
+  <div class="paneel" id="testvak" hidden>
+    <p id="testinfo"></p>
+    <div class="speler"><div id="test"></div></div>
+  </div>
+  <div id="lijst" style="display:flex;flex-direction:column;gap:12px"></div>
+  <a class="knop" href="./">Naar het spel</a>
+</section>
+</main>
+<script src="vendor/qrcode.js"></script>
+<script src="js/beheer.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17122E">
+<title>Rewind</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="css/stijl.css">
+</head>
+<body>
+<main>
+  <section id="start">
+    <h1 class="logo"><img src="icons/logo.svg" alt="">Rewind</h1>
+    <p class="sub">Het muziekkaartspel voor de hele familie</p>
+    <button class="primair groot" id="naarScan">Scan kaart</button>
+    <button data-naar="regels">Spelregels</button>
+    <button data-naar="instellingen">Instellingen</button>
+  </section>
+
+  <section id="regels" hidden>
+    <h2>Spelregels</h2>
+    <div class="paneel">
+      <ol>
+        <li>Schud de kaarten en leg ze met de QR-code naar boven.</li>
+        <li>Iedere speler of ploeg krijgt één startkaart met een jaartal. Dat is het begin van je tijdlijn.</li>
+        <li>Om de beurt scan je een kaart. Draai daarna je gsm om, zodat niemand het scherm ziet.</li>
+        <li>Luister en leg de kaart op de juiste plaats in je tijdlijn: vroeger of later?</li>
+        <li>Tik op <b>Toon antwoord</b>. Juist geplaatst? Dan hou je de kaart. Fout? Dan gaat ze weg.</li>
+        <li>Wie als eerste 10 kaarten in de juiste volgorde heeft, wint.</li>
+      </ol>
+    </div>
+    <div class="paneel">
+      <p><b>Met het kleurenrad</b> draai je eerst aan het rad. Beantwoord je de vraag ook juist, dan verdien je een muntje. Met 3 muntjes mag je een liedje overslaan.</p>
+      <ul>
+        <li style="color:var(--roze)">Roze: noem de titel</li>
+        <li style="color:#6FB0FF">Blauw: noem de artiest</li>
+        <li style="color:#4BE08A">Groen: solo of groep?</li>
+        <li style="color:#FFD93D">Geel: zing of neurie mee</li>
+      </ul>
+    </div>
+    <button data-naar="start">Terug</button>
+  </section>
+
+  <section id="instellingen" hidden>
+    <h2>Instellingen</h2>
+    <label class="paneel optie">Speelduur
+      <select id="duur"><option value="0">Heel liedje</option><option value="30">30 seconden</option></select></label>
+    <label class="paneel optie">Aftellen
+      <select id="aftel"><option value="0">0 seconden</option><option value="3">3 seconden</option><option value="5">5 seconden</option></select></label>
+    <label class="paneel optie">Kleurenrad <input type="checkbox" id="metRad"></label>
+    <label class="paneel optie">Scherm aan houden <input type="checkbox" id="wakker"></label>
+    <p id="wakkerNiet" class="fout" hidden>Deze browser kan het scherm niet aan houden.</p>
+    <button data-naar="start" class="primair">Klaar</button>
+    <a href="beheer.html" class="knop">Liedjes beheren</a>
+  </section>
+
+  <section id="scan" hidden>
+    <h2>Scan een kaart</h2>
+    <div class="zoeker"><video id="camera" playsinline muted></video></div>
+    <p id="scanMelding" class="melding" hidden role="alert"></p>
+    <button id="opnieuwScannen" class="primair" hidden>Opnieuw scannen</button>
+    <form id="handmatig" class="rij">
+      <input id="nummer" inputmode="numeric" maxlength="4" placeholder="Kaartnummer" aria-label="Kaartnummer">
+      <button>Speel</button>
+    </form>
+    <button data-naar="start">Terug</button>
+  </section>
+
+  <section id="radscherm" hidden>
+    <h2>Draai aan het rad</h2>
+    <div class="radvak"><svg id="rad" viewBox="-100 -100 200 200" aria-hidden="true"></svg></div>
+    <p class="uitslag" id="uitslag" aria-live="polite"></p>
+    <button class="primair groot" id="draaiRad">Draai</button>
+    <button class="primair groot" id="radVerder" hidden>Start muziek</button>
+    <button data-naar="start">Stoppen</button>
+  </section>
+
+  <section id="aftellen" hidden>
+    <div class="gsm" aria-hidden="true"></div>
+    <p class="draai">Draai je gsm om</p>
+    <p class="cijfer" id="cijfer" aria-live="assertive"></p>
+  </section>
+
+  <section id="spelen" hidden>
+    <p class="status" id="status" aria-live="polite"></p>
+    <button class="primair groot" id="grootStart" hidden>▶ Start muziek</button>
+    <div class="speler"><div id="yt"></div></div>
+    <p id="speelMelding" class="melding" hidden role="alert"></p>
+    <div class="rij">
+      <button id="pauze">Pauze</button>
+      <button id="opnieuw">Opnieuw</button>
+    </div>
+    <button id="toon">Toon antwoord</button>
+    <div class="paneel antwoord" id="antwoord" hidden></div>
+    <button class="primair" id="volgende">Volgende kaart</button>
+    <button class="klein" data-naar="start" style="align-self:center">Naar start</button>
+  </section>
+</main>
+<script src="vendor/jsQR.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
