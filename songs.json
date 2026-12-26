@@ -935,5 +935,213 @@
       "nl",
       "film"
     ]
+  },
+  {
+    "id": "0085",
+    "youtubeId": "OQlByoPdG6c",
+    "startseconde": 0,
+    "artiest": "The Tokens",
+    "titel": "The Lion Sleeps Tonight (Wimoweh)",
+    "jaar": 1961,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0086",
+    "youtubeId": "Ln31raI2ezY",
+    "startseconde": 0,
+    "artiest": "Plastic Bertrand",
+    "titel": "Ça plane pour moi",
+    "jaar": 1977,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0087",
+    "youtubeId": "pIgZ7gMze7A",
+    "startseconde": 0,
+    "artiest": "Wham!",
+    "titel": "Zoolander (Wake Me Up Before You Go-Go)",
+    "jaar": 1984,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0088",
+    "youtubeId": "iPUmE-tne5U",
+    "startseconde": 0,
+    "artiest": "Katrina & The Waves",
+    "titel": "Walking On Sunshine",
+    "jaar": 1985,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0089",
+    "youtubeId": "jrL_LzX5wv4",
+    "startseconde": 0,
+    "artiest": "House of Pain",
+    "titel": "Mrs. Doubtfire (Jump Around)",
+    "jaar": 1992,
+    "soloOfGroep": "groep",
+    "themas": [
+      "hiphop",
+      "film"
+    ]
+  },
+  {
+    "id": "0090",
+    "youtubeId": "8uIxoCs7iv8",
+    "startseconde": 0,
+    "artiest": "LIZZO",
+    "titel": "Barbie (Pink)",
+    "jaar": 2023,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0091",
+    "youtubeId": "jSPpbOGnFgk",
+    "startseconde": 0,
+    "artiest": "The Ronettes",
+    "titel": "Dirty Dancing (Be My Baby)",
+    "jaar": 1963,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0092",
+    "youtubeId": "W-rn7i_ETYc",
+    "startseconde": 0,
+    "artiest": "James Brown",
+    "titel": "Good Morning, Vietnam (I Feel Good)",
+    "jaar": 1965,
+    "soloOfGroep": "solo",
+    "themas": [
+      "soul",
+      "film"
+    ]
+  },
+  {
+    "id": "0093",
+    "youtubeId": "oNokl8jUdw4",
+    "startseconde": 0,
+    "artiest": "Jackson 5",
+    "titel": "Guardians of the Galaxy (I Want You Back)",
+    "jaar": 1969,
+    "soloOfGroep": "groep",
+    "themas": [
+      "soul",
+      "film"
+    ]
+  },
+  {
+    "id": "0094",
+    "youtubeId": "6dYWe1c3OyU",
+    "startseconde": 0,
+    "artiest": "Gloria Gaynor",
+    "titel": "The Martian (I Will Survive)",
+    "jaar": 1978,
+    "soloOfGroep": "solo",
+    "themas": [
+      "soul",
+      "film"
+    ]
+  },
+  {
+    "id": "0095",
+    "youtubeId": "god7hAPv8f0",
+    "startseconde": 0,
+    "artiest": "Earth, Wind & Fire",
+    "titel": "Intouchables (Boogie Wonderland)",
+    "jaar": 1979,
+    "soloOfGroep": "groep",
+    "themas": [
+      "kerst",
+      "soul",
+      "film"
+    ]
+  },
+  {
+    "id": "0096",
+    "youtubeId": "QGJuMBdaqIw",
+    "startseconde": 0,
+    "artiest": "Katy Perry",
+    "titel": "Madagascar 3 (Firework)",
+    "jaar": 2010,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0097",
+    "youtubeId": "3GwjfUFyY6M",
+    "startseconde": 0,
+    "artiest": "Kool & The Gang",
+    "titel": "Trolls (Celebration)",
+    "jaar": 1980,
+    "soloOfGroep": "groep",
+    "themas": [
+      "soul",
+      "film"
+    ]
+  },
+  {
+    "id": "0098",
+    "youtubeId": "ojULkWEUsPs",
+    "startseconde": 0,
+    "artiest": "Baha Men",
+    "titel": "Rugrats in Paris: The Movie (Who Let the Dogs Out)",
+    "jaar": 2000,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0099",
+    "youtubeId": "0vxgEpPCKpE",
+    "startseconde": 0,
+    "artiest": "Anna Kendrick",
+    "titel": "Pitch Perfect (Cups)",
+    "jaar": 2012,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0100",
+    "youtubeId": "nfWlot6h_JM",
+    "startseconde": 0,
+    "artiest": "Taylor Swift",
+    "titel": "Sing (Shake It Off)",
+    "jaar": 2014,
+    "soloOfGroep": "solo",
+    "themas": [
+      "film"
+    ]
   }
 ]
