@@ -1199,6 +1199,9 @@
     "artiest": "Jack Black",
     "titel": "A Minecraft Movie (Steve's Lava Chicken)",
     "jaar": 2025,
-    "soloOfGroep": "solo"
+    "soloOfGroep": "solo",
+    "themas": [
+      "film"
+    ]
   }
 ]
