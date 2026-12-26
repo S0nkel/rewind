@@ -1143,5 +1143,44 @@
     "themas": [
       "film"
     ]
+  },
+  {
+    "id": "0101",
+    "youtubeId": "8iwBM_YB1sE",
+    "startseconde": 0,
+    "artiest": "The Pointer Sisters",
+    "titel": "Hot Shots! Part Deux (I'm So Excited)",
+    "jaar": 1982,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0102",
+    "youtubeId": "PIb6AZdTr-A",
+    "startseconde": 0,
+    "artiest": "Cyndi Lauper",
+    "titel": "Girls Just Want to Have Fun",
+    "jaar": 1983,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0103",
+    "youtubeId": "Rj8k5oync78",
+    "startseconde": 0,
+    "artiest": "Spice Girls",
+    "titel": "Spice World (Wannabe)",
+    "jaar": 1996,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop",
+      "film"
+    ]
   }
 ]
