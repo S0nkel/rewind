@@ -53,5 +53,14 @@
     "jaar": 2026,
     "soloOfGroep": "solo",
     "muziek": true
+  },
+  {
+    "id": "0007",
+    "youtubeId": "3H80jKoKCTs",
+    "startseconde": 0,
+    "artiest": "Kinderen voor Kinderen",
+    "titel": "Niets is cooler dan Kerstmis",
+    "jaar": 2016,
+    "soloOfGroep": "groep"
   }
 ]
