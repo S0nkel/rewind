@@ -6,6 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#17122E">
+<meta name="apple-mobile-web-app-title" content="Rewind">
 <title>Rewind</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
@@ -13,72 +14,147 @@
 <link rel="stylesheet" href="stijl.css">
 </head>
 <body>
+<svg hidden>
+  <symbol id="i-terug" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 8h3v3H8zM13 13h3v3h-3zM13 8h3M8 13v3"/></symbol>
+  <symbol id="i-ploeg" viewBox="0 0 24 24"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.4-4 3-6 6.5-6s6.1 2 6.5 6M16 4.5a3.5 3.5 0 0 1 0 6M18 14.5c2 .8 3.2 2.7 3.5 5.5"/></symbol>
+  <symbol id="i-dobbel" viewBox="0 0 24 24"><path d="M3 7h4c5 0 5 10 10 10h4M3 17h4c1.8 0 3-1.3 4-3M13.5 9.5C14.4 8 15.5 7 17 7h4M18.5 4L21 7l-2.5 3M18.5 14l2.5 3-2.5 3"/></symbol>
+  <symbol id="i-noot" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></symbol>
+  <symbol id="i-boek" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></symbol>
+  <symbol id="i-regel" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9M16 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8 20a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></symbol>
+  <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></symbol>
+  <symbol id="i-opnieuw" viewBox="0 0 24 24"><path d="M4 5v5h5M4.5 10a8 8 0 1 1-.5 4"/></symbol>
+  <symbol id="i-speel" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></symbol>
+  <symbol id="i-pauze" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+</svg>
 <main>
+
   <section id="start">
     <h1 class="logo"><img src="logo.svg" alt="">Rewind</h1>
-    <p class="sub">Het muziekkaartspel voor de hele familie</p>
-    <button class="primair groot" id="naarScan">Scan kaart</button>
-    <button data-naar="regels">Spelregels</button>
-    <button data-naar="instellingen">Instellingen</button>
+    <div class="held" aria-hidden="true"><div class="ringen"><i></i><i></i><i></i></div><div class="plaat"><img src="logo.svg" alt=""></div></div>
+    <button class="primair groot" id="verderSpel" hidden>Spel hervatten</button>
+    <button class="primair groot" id="naarScan"><svg><use href="#i-scan"/></svg>Scan kaart</button>
+    <div class="rij">
+      <button class="tegel" id="naarPloegen"><svg><use href="#i-ploeg"/></svg>Spel met ploegen</button>
+      <button class="tegel" id="verras"><svg><use href="#i-dobbel"/></svg>Zonder kaart</button>
+    </div>
+    <p id="startMelding" class="melding" hidden role="alert"></p>
+    <nav class="menu">
+      <button data-naar="muziek"><svg><use href="#i-noot"/></svg>Zonder reclame</button>
+      <button data-naar="regels"><svg><use href="#i-boek"/></svg>Spelregels</button>
+      <button data-naar="instellingen"><svg><use href="#i-regel"/></svg>Instellingen</button>
+    </nav>
   </section>
 
   <section id="regels" hidden>
-    <h2>Spelregels</h2>
+    <header><button class="rond" data-terug aria-label="Terug"><svg><use href="#i-terug"/></svg></button><h2>Spelregels</h2></header>
     <div class="paneel">
+      <h3>Zo speel je</h3>
       <ol>
-        <li>Schud de kaarten en leg ze met de QR-code naar boven.</li>
-        <li>Iedere speler of ploeg krijgt één startkaart met een jaartal. Dat is het begin van je tijdlijn.</li>
-        <li>Om de beurt scan je een kaart. Staat <i>Video verbergen</i> uit? Draai dan je gsm om, zodat niemand het scherm ziet.</li>
-        <li>Luister en leg de kaart op de juiste plaats in je tijdlijn: vroeger of later?</li>
-        <li>Tik op <b>Toon antwoord</b>. Juist geplaatst? Dan hou je de kaart. Fout? Dan gaat ze weg.</li>
-        <li>Wie als eerste 10 kaarten in de juiste volgorde heeft, wint.</li>
+        <li>Kies <b>Spel met ploegen</b>. Elke ploeg krijgt een startjaar: het begin van haar tijdlijn.</li>
+        <li>Scan een kaart, of tik op <b>Zonder kaart</b> voor een willekeurig liedje.</li>
+        <li>Luister. Komt het liedje vroeger of later dan de jaren in je tijdlijn? Tik op de juiste plek.</li>
+        <li>Juist? Dan komt de kaart in je tijdlijn. Fout? Dan ben je ze kwijt.</li>
+        <li>Wie als eerste genoeg kaarten heeft, wint.</li>
       </ol>
     </div>
     <div class="paneel">
-      <p><b>Met het kleurenrad</b> draai je eerst aan het rad. Beantwoord je de vraag ook juist, dan verdien je een muntje. Met 3 muntjes mag je een liedje overslaan.</p>
-      <ul>
-        <li style="color:var(--roze)">Roze: noem de titel</li>
-        <li style="color:#6FB0FF">Blauw: noem de artiest</li>
-        <li style="color:#4BE08A">Groen: solo of groep?</li>
-        <li style="color:#FFD93D">Geel: zing of neurie mee</li>
+      <h3>Muntjes</h3>
+      <p>Beantwoord je ook de extra vraag juist, dan verdien je een muntje. Voor 3 muntjes sla je een liedje over.</p>
+      <p>Met het <b>kleurenrad</b> bepaalt het lot de vraag:</p>
+      <ul class="kleuren">
+        <li style="--k:var(--roze)">Noem de titel</li>
+        <li style="--k:#2F80FF">Noem de artiest</li>
+        <li style="--k:#1FAE5B">Solo of groep?</li>
+        <li style="--k:#FFD93D">Zing of neurie mee</li>
       </ul>
     </div>
-    <button data-naar="start">Terug</button>
+    <div class="paneel">
+      <h3>Liever op tafel?</h3>
+      <p>Met <b>Scan kaart</b> op het startscherm speel je vrij: de app speelt de muziek en toont het antwoord, jullie leggen de kaarten zelf.</p>
+    </div>
   </section>
 
   <section id="instellingen" hidden>
-    <h2>Instellingen</h2>
-    <label class="paneel optie">Speelduur
-      <select id="duur"><option value="0">Heel liedje</option><option value="30">30 seconden</option></select></label>
-    <label class="paneel optie">Aftellen
-      <select id="aftel"><option value="0">0 seconden</option><option value="3">3 seconden</option><option value="5">5 seconden</option></select></label>
-    <label class="paneel optie"><span>Video verbergen<br><small>Gsm niet omdraaien</small></span> <input type="checkbox" id="verberg"></label>
-    <label class="paneel optie">Kleurenrad <input type="checkbox" id="metRad"></label>
-    <label class="paneel optie">Scherm aan houden <input type="checkbox" id="wakker"></label>
-    <p id="wakkerNiet" class="fout" hidden>Deze browser kan het scherm niet aan houden.</p>
-    <button data-naar="start" class="primair">Klaar</button>
-    <a href="beheer.html" class="knop">Liedjes beheren</a>
+    <header><button class="rond" data-terug aria-label="Terug"><svg><use href="#i-terug"/></svg></button><h2>Instellingen</h2></header>
+    <div class="paneel lijst">
+      <div class="optie"><span>Speelduur</span><div class="keuze" data-keuze="duur"><button value="0">Heel liedje</button><button value="30">30 sec</button></div></div>
+      <div class="optie"><span>Aftellen</span><div class="keuze" data-keuze="aftel"><button value="0">0</button><button value="3">3</button><button value="5">5</button></div></div>
+    </div>
+    <div class="paneel lijst">
+      <label class="optie"><span>Video verbergen<small>Gsm niet omdraaien</small></span><input type="checkbox" id="verberg"></label>
+      <label class="optie"><span>Kleurenrad<small>Draai voor elk liedje een vraag</small></span><input type="checkbox" id="metRad"></label>
+      <label class="optie"><span>Geluidjes<small>Bij juist, fout en winst</small></span><input type="checkbox" id="geluid"></label>
+      <label class="optie"><span>Scherm aan houden<small id="wakkerNiet" class="fout" hidden>Kan niet in deze browser</small></span><input type="checkbox" id="wakker"></label>
+      <label class="optie"><span>Alleen reclamevrije liedjes<small>Voor "Zonder kaart"</small></span><input type="checkbox" id="alleenEigen"></label>
+    </div>
+    <a href="beheer.html" class="knop">Liedjes en kaarten beheren</a>
+  </section>
+
+  <section id="muziek" hidden>
+    <header><button class="rond" data-terug aria-label="Terug"><svg><use href="#i-terug"/></svg></button><h2>Zonder reclame</h2></header>
+    <div class="paneel">
+      <p class="teller"><b id="eigenAantal">0</b> van <span id="totaalAantal">0</span> liedjes reclamevrij</p>
+      <div class="meter"><i id="eigenMeter"></i></div>
+      <p>Voeg muziekbestanden toe die je zelf hebt, zoals gekochte downloads of je eigen cd's. Rewind speelt dan je eigen bestand in plaats van YouTube: <b>volledig, zonder reclame en zonder internet</b>.</p>
+    </div>
+    <p id="iosTip" class="melding" hidden><b>iPhone:</b> zet Rewind eerst op je beginscherm (deelknop, dan "Zet op beginscherm") en open het daar. Anders kan Safari je muziek na een tijd wissen.</p>
+    <label class="knop primair groot bestand">Muziek toevoegen<input type="file" id="bestanden" multiple accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg"></label>
+    <p class="klein-tekst">Kies gerust alles tegelijk. Rewind herkent de liedjes aan de bestandsnaam. De bestanden blijven op dit toestel en komen nooit online.</p>
+    <p id="importMelding" class="melding" hidden role="status"></p>
+    <div id="eigenLijst" class="paneel lijst"></div>
+    <div class="paneel">
+      <h3>Of met YouTube Premium</h3>
+      <p>Heb je Premium, log dan in op youtube.com in dezelfde browser als Rewind en laat cookies van YouTube toe. Zie je toch reclame, dan blokkeert je browser die cookies.</p>
+    </div>
+  </section>
+
+  <section id="ploegen" hidden>
+    <header><button class="rond" data-terug aria-label="Terug"><svg><use href="#i-terug"/></svg></button><h2>Wie speelt er mee?</h2></header>
+    <div id="ploegLijst" class="ploeglijst"></div>
+    <button id="ploegErbij">+ Ploeg toevoegen</button>
+    <div class="paneel optie"><span>Kaarten om te winnen</span><div class="keuze" id="doelKeuze"><button value="5">5</button><button value="7">7</button><button value="10">10</button></div></div>
+    <p id="ploegTip" class="klein-tekst"></p>
+    <button class="primair groot" id="beginSpel">Begin het spel</button>
+  </section>
+
+  <section id="bord" hidden>
+    <header><button class="rond" data-terug aria-label="Naar start"><svg><use href="#i-terug"/></svg></button><h2 id="bordTitel"></h2></header>
+    <div class="paneel"><p class="klein-tekst">Jouw tijdlijn</p><div id="bordLijn" class="tijdlijn"></div></div>
+    <button class="primair groot" id="spelScan"><svg><use href="#i-scan"/></svg>Scan kaart</button>
+    <button id="spelVerras"><svg><use href="#i-dobbel"/></svg>Zonder kaart</button>
+    <p id="bordMelding" class="melding" hidden role="alert"></p>
+    <h3>Stand</h3>
+    <div id="stand" class="paneel lijst"></div>
+    <button class="klein" id="stopSpel">Spel stoppen</button>
+  </section>
+
+  <section id="winst" hidden>
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+    <p class="sub">En de winnaar is</p>
+    <h2 id="winnaar"></h2>
+    <div class="paneel"><div id="winLijn" class="tijdlijn"></div></div>
+    <button class="primair groot" id="nogEens">Nog een keer</button>
+    <button data-naar="start">Naar start</button>
   </section>
 
   <section id="scan" hidden>
-    <h2>Scan een kaart</h2>
+    <header><button class="rond" data-terug aria-label="Terug"><svg><use href="#i-terug"/></svg></button><h2>Scan een kaart</h2><button class="rond" id="lamp" aria-label="Zaklamp" aria-pressed="false" hidden><svg><use href="#i-lamp"/></svg></button></header>
     <div class="zoeker"><video id="camera" playsinline muted></video></div>
     <p id="scanMelding" class="melding" hidden role="alert"></p>
     <button id="opnieuwScannen" class="primair" hidden>Opnieuw scannen</button>
-    <form id="handmatig" class="rij">
-      <input id="nummer" inputmode="numeric" maxlength="4" placeholder="Kaartnummer" aria-label="Kaartnummer">
+    <form id="handmatig">
+      <input id="nummer" inputmode="numeric" maxlength="4" placeholder="Of typ het kaartnummer" aria-label="Kaartnummer">
       <button>Speel</button>
     </form>
-    <button data-naar="start">Terug</button>
   </section>
 
   <section id="radscherm" hidden>
-    <h2>Draai aan het rad</h2>
+    <header><button class="rond" data-terug aria-label="Terug"><svg><use href="#i-terug"/></svg></button><h2>Draai aan het rad</h2></header>
     <div class="radvak"><svg id="rad" viewBox="-100 -100 200 200" aria-hidden="true"></svg></div>
     <p class="uitslag" id="uitslag" aria-live="polite"></p>
     <button class="primair groot" id="draaiRad">Draai</button>
     <button class="primair groot" id="radVerder" hidden>Start muziek</button>
-    <button data-naar="start">Stoppen</button>
   </section>
 
   <section id="aftellen" hidden>
@@ -88,7 +164,7 @@
   </section>
 
   <section id="spelen" hidden>
-    <p class="status" id="status" aria-live="polite"></p>
+    <header><button class="rond" data-terug aria-label="Terug"><svg><use href="#i-terug"/></svg></button><p class="status" id="status" aria-live="polite"></p><span class="merk" id="bronMerk"></span></header>
     <button class="primair groot" id="grootStart" hidden>▶ Start muziek</button>
     <div class="spelervak" id="vak">
       <div class="speler"><div id="yt"></div></div>
@@ -99,19 +175,31 @@
         <div class="balken"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
     </div>
-    <button class="klein" id="kijk" style="align-self:center" hidden></button>
+    <div class="voortgang"><span id="tijdNu">0:00</span><div class="meter"><i id="tijdMeter"></i></div><span id="tijdTot">0:00</span></div>
     <p id="speelMelding" class="melding" hidden role="alert"></p>
-    <div class="rij">
-      <button id="pauze">Pauze</button>
-      <button id="opnieuw">Opnieuw</button>
+    <div class="bediening">
+      <button class="rond" id="opnieuw" aria-label="Opnieuw vanaf het begin"><svg><use href="#i-opnieuw"/></svg></button>
+      <button class="rond hoofd" id="pauze" aria-label="Pauze"><svg><use href="#i-pauze"/></svg></button>
+      <button class="rond" id="kijk" aria-label="Toon de speler" hidden></button>
     </div>
-    <button id="toon">Toon antwoord</button>
+    <div id="plaatsen" hidden>
+      <p class="vraagtekst" id="plaatsVraag"></p>
+      <div id="plaatsLijn" class="tijdlijn kies"></div>
+    </div>
     <div class="paneel antwoord" id="antwoord" hidden></div>
-    <button class="primair" id="volgende">Volgende kaart</button>
-    <button class="klein" data-naar="start" style="align-self:center">Naar start</button>
+    <button id="extra" hidden></button>
+    <button id="heel" class="klein" hidden>Speel het hele liedje</button>
+    <div class="onder">
+      <button id="overslaan" class="klein" hidden>Overslaan voor 3 muntjes</button>
+      <button class="primair groot" id="toon">Toon antwoord</button>
+      <button class="primair groot" id="leg" hidden disabled>Kies een plek</button>
+      <button class="primair groot" id="volgende" hidden>Volgende kaart</button>
+    </div>
   </section>
 </main>
 <script src="jsQR.js"></script>
+<script src="muziek.js"></script>
 <script src="app.js"></script>
+<script src="ploegen.js"></script>
 </body>
 </html>

@@ -43,7 +43,9 @@ function knop(tekst, doe) {
 
 function teken() {
   $('aantal').textContent = lijst.length;
-  $('lijst').replaceChildren(...lijst.map(l => {
+  const zoek = $('zoek').value.trim().toLowerCase();
+  $('tot').placeholder = lijst.length ? Number(lijst.at(-1).id) : '';
+  $('lijst').replaceChildren(...lijst.filter(l => `${l.id} ${l.titel} ${l.artiest} ${l.jaar}`.toLowerCase().includes(zoek)).map(l => {
     const div = document.createElement('div');
     div.className = 'paneel lied';
     const kop = document.createElement('p');
@@ -99,6 +101,9 @@ $('form').onsubmit = e => {
   if (!Number.isInteger(jaar) || jaar < 1900 || jaar > 2100) return meld('Vul een geldig jaartal in.');
   if (!Number.isInteger(start) || start < 0) return meld('De startseconde moet 0 of meer zijn.');
   const nieuw = { id: bewerkId || vrijId(), youtubeId: id, startseconde: start, artiest, titel, jaar, soloOfGroep: $('soloOfGroep').value };
+  const dubbel = lijst.find(l => l.id !== nieuw.id && (l.youtubeId === id
+    || (l.titel.toLowerCase() === titel.toLowerCase() && l.artiest.toLowerCase() === artiest.toLowerCase())));
+  if (dubbel && !confirm(`Dit lijkt op kaart ${dubbel.id} (${dubbel.titel}). Toch opslaan?`)) return;
   if (!bewerkId && Number(nieuw.id) > 9999) return meld('Er is geen kaartnummer meer vrij.');
   if (bewerkId) lijst = lijst.map(l => l.id === bewerkId ? nieuw : l);
   else lijst.push(nieuw);
@@ -127,12 +132,12 @@ $('weg').onclick = () => {
 /* ---------- QR-code: foutcorrectie H met logo in het midden ---------- */
 const logo = new Image();
 logo.src = 'logo.svg';
-async function maakQR(id) {
+async function maakQR(id, cel = 40) {
   await logo.decode();
   const qr = qrcode(0, 'H');
   qr.addData('rewind:' + id);
   qr.make();
-  const n = qr.getModuleCount(), rand = 4, cel = 40, maat = (n + rand * 2) * cel;
+  const n = qr.getModuleCount(), rand = 4, maat = (n + rand * 2) * cel;
   const c = document.createElement('canvas');
   c.width = c.height = maat;
   const x = c.getContext('2d');
@@ -154,6 +159,40 @@ async function downloadQR(id) {
   const c = await maakQR(id);
   c.toBlob(b => download(`rewind-${id}.png`, URL.createObjectURL(b)), 'image/png');
 }
+
+/* ---------- kaarten afdrukken: 12 per A4, voor- en achterkant ---------- */
+const KLEUREN = ['#FF4F8B', '#E8741A', '#7B5CFF', '#0E9C96', '#2F80FF'];
+$('druk').onclick = async () => {
+  const van = Number($('van').value) || 1, tot = Number($('tot').value) || 9999;
+  const keuze = lijst.filter(l => Number(l.id) >= van && Number(l.id) <= tot);
+  $('drukFout').hidden = keuze.length > 0;
+  $('drukFout').textContent = 'Geen kaarten in dit bereik.';
+  if (!keuze.length) return;
+  const vellen = [];
+  const deel = (klasse, tekst) => { const d = document.createElement('div'); d.className = klasse; d.textContent = tekst; return d; };
+  for (let i = 0; i < keuze.length; i += 12) {
+    const groep = keuze.slice(i, i + 12), voor = deel('vel', ''), achter = deel('vel', '');
+    const ruggen = [];
+    for (const l of groep) {
+      const v = deel('druk voor', ''), img = new Image();
+      img.src = (await maakQR(l.id, 12)).toDataURL();
+      await img.decode();
+      v.append(img);
+      voor.append(v);
+      const a = deel('druk achter', '');
+      a.style.background = KLEUREN[Number(l.id) % KLEUREN.length];
+      a.append(deel('d-artiest', l.artiest), deel('d-jaar', l.jaar), deel('d-titel', l.titel), deel('d-nr', l.id));
+      ruggen.push(a);
+    }
+    // achterkant per rij spiegelen, zodat ze achter de juiste QR-code komt
+    while (ruggen.length % 3) ruggen.push(deel('druk leeg', ''));
+    for (let r = 0; r < ruggen.length; r += 3) achter.append(...ruggen.slice(r, r + 3).reverse());
+    vellen.push(voor, achter);
+  }
+  $('vellen').replaceChildren(...vellen);
+  window.print();
+};
+$('zoek').oninput = teken;
 
 /* ---------- video testen ---------- */
 let api = null, speler = null, testLied = null;

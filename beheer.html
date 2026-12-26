@@ -12,8 +12,7 @@
 <body>
 <main>
 <section>
-  <h1 class="logo" style="font-size:2rem"><img src="logo.svg" alt="" style="width:52px;height:52px">Rewind</h1>
-  <h2 id="kop">Liedje toevoegen</h2>
+  <header><a class="rond" href="./" aria-label="Naar het spel"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2 id="kop">Liedje toevoegen</h2></header>
   <form id="form" class="paneel" novalidate>
     <label class="veld">YouTube-link <input id="link" type="url" placeholder="https://youtu.be/…" autocomplete="off"></label>
     <label class="veld">Titel <input id="titel" autocomplete="off"></label>
@@ -32,15 +31,27 @@
   </div>
   <button class="primair" id="download">songs.json downloaden</button>
 
+  <div class="paneel">
+    <h3>Kaarten afdrukken</h3>
+    <p class="klein-tekst">QR-code op de voorkant, jaar en liedje op de achterkant. Druk dubbelzijdig af op A4 (omslaan langs de lange zijde), op 100%, en knip uit.</p>
+    <div class="rij">
+      <label class="veld">Van kaart <input id="van" inputmode="numeric" maxlength="4" value="1"></label>
+      <label class="veld">Tot kaart <input id="tot" inputmode="numeric" maxlength="4"></label>
+    </div>
+    <button id="druk" style="margin-top:12px">Afdrukken</button>
+    <p id="drukFout" class="fout" role="alert" hidden></p>
+  </div>
+
   <h2>Liedjes (<span id="aantal">0</span>)</h2>
+  <input id="zoek" type="search" placeholder="Zoek op titel, artiest of jaar" aria-label="Zoek een liedje">
   <div class="paneel" id="testvak" hidden>
     <p id="testinfo"></p>
     <div class="speler"><div id="test"></div></div>
   </div>
   <div id="lijst" style="display:flex;flex-direction:column;gap:12px"></div>
-  <a class="knop" href="./">Naar het spel</a>
 </section>
 </main>
+<div id="vellen"></div>
 <script src="qrcode.js"></script>
 <script src="beheer.js"></script>
 </body>
