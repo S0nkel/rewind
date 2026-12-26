@@ -826,5 +826,75 @@
       "pop",
       "film"
     ]
+  },
+  {
+    "id": "0076",
+    "youtubeId": "hwZNL7QVJjE",
+    "startseconde": 0,
+    "artiest": "Ben E. King",
+    "titel": "Stand By Me",
+    "jaar": 1961,
+    "soloOfGroep": "solo",
+    "themas": [
+      "soul",
+      "film"
+    ]
+  },
+  {
+    "id": "0077",
+    "youtubeId": "3YxaaGgTQYM",
+    "startseconde": 0,
+    "artiest": "Evanescence",
+    "titel": "Daredevil (Bring Me to Life)",
+    "jaar": 2003,
+    "soloOfGroep": "groep",
+    "themas": [
+      "rock",
+      "film"
+    ]
+  },
+  {
+    "id": "0078",
+    "youtubeId": "aVlpy5USN-E",
+    "startseconde": 0,
+    "artiest": "Christina Aguilera & Missy Elliott",
+    "titel": "Shark Tale (Car Wash)",
+    "jaar": 2004,
+    "soloOfGroep": "groep",
+    "themas": [
+      "hiphop",
+      "film"
+    ]
+  },
+  {
+    "id": "0079",
+    "youtubeId": "o_1aF54DO60",
+    "startseconde": 0,
+    "artiest": "Lana Del Rey",
+    "titel": "Young and Beautiful",
+    "jaar": 2013,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0080",
+    "youtubeId": "IQDJyKmqej8",
+    "startseconde": 0,
+    "artiest": "ABBA",
+    "titel": "Mamma Mia! Here We Go Again (Waterloo)",
+    "jaar": 1974,
+    "soloOfGroep": "groep"
+  },
+  {
+    "id": "0081",
+    "youtubeId": "Sr3X0DCXI-M",
+    "startseconde": 0,
+    "artiest": "Hugh Jackman & Michelle Williams",
+    "titel": "The Greatest Showman (A Million Dreams)",
+    "jaar": 2017,
+    "soloOfGroep": "groep"
   }
 ]
