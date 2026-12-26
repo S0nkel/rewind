@@ -36,17 +36,21 @@ const GitHub = (() => {
       token = t.trim();
       try { token ? localStorage.setItem(SLEUTEL, token) : localStorage.removeItem(SLEUTEL); } catch {}
     },
-    async leesLijst() {
-      return JSON.parse(vanB64((await api(`contents/songs.json?ref=${TAK}`)).content));
+    async leesLijst(pad = 'songs.json') {
+      return JSON.parse(vanB64((await api(`contents/${pad}?ref=${TAK}`)).content));
     },
-    // bestanden: [{ pad, bytes }] ; alles komt in één commit, of helemaal niet
+    // bestanden: [{ pad, bytes }], bytes mag een functie zijn (dan zit er maar één liedje tegelijk in het geheugen) ; alles komt in één commit, of helemaal niet
     async zetOnline(bestanden, bericht, voortgang = () => {}) {
       const kop = (await api(`git/ref/heads/${TAK}`)).object.sha;
       const basis = (await api('git/commits/' + kop)).tree.sha;
       const tree = [];
       for (const [i, b] of bestanden.entries()) {
         voortgang(i + 1, bestanden.length);
-        const blob = await api('git/blobs', { content: await b64(b.bytes), encoding: 'base64' });
+        const inhoud = { content: await b64(typeof b.bytes === 'function' ? await b.bytes() : b.bytes), encoding: 'base64' };
+        let blob;
+        for (let keer = 1; !blob; keer++) { // het internet op een gsm valt al eens weg
+          try { blob = await api('git/blobs', inhoud); } catch (x) { if (keer === 3) throw x; await new Promise(r => setTimeout(r, keer * 3000)); }
+        }
         tree.push({ path: b.pad, mode: '100644', type: 'blob', sha: blob.sha });
       }
       const boom = await api('git/trees', { base_tree: basis, tree });

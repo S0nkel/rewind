@@ -5,16 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#17122E">
+<meta name="theme-color" content="#FFC94D">
 <meta name="apple-mobile-web-app-title" content="Rewind">
 <title>Rewind</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="stijl.css">
+<link rel="stylesheet" href="show.css">
 </head>
 <body>
 <svg hidden>
+  <symbol id="i-thuis" viewBox="0 0 24 24"><path d="M7 4.5l12 7.5-12 7.5z"/></symbol>
+  <symbol id="i-kaart" viewBox="0 0 24 24"><path d="M8 3h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM4 8v11a2 2 0 0 0 2 2h10M13 7v6M10 10h6"/></symbol>
   <symbol id="i-terug" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 8h3v3H8zM13 13h3v3h-3zM13 8h3M8 13v3"/></symbol>
   <symbol id="i-ploeg" viewBox="0 0 24 24"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.4-4 3-6 6.5-6s6.1 2 6.5 6M16 4.5a3.5 3.5 0 0 1 0 6M18 14.5c2 .8 3.2 2.7 3.5 5.5"/></symbol>
@@ -23,85 +26,150 @@
   <symbol id="i-boek" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></symbol>
   <symbol id="i-regel" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9M16 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8 20a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></symbol>
   <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></symbol>
+  <symbol id="i-lijn" viewBox="0 0 24 24"><path d="M2 19h20M4 6h4v8H4zM10 4h4v10h-4zM16 6h4v8h-4zM6 19v-2M12 19v-2M18 19v-2"/></symbol>
+  <symbol id="i-micro" viewBox="0 0 24 24"><path d="M12 3a3.5 3.5 0 0 1 3.5 3.5v5a3.5 3.5 0 0 1-7 0v-5A3.5 3.5 0 0 1 12 3zM5 11.5a7 7 0 0 0 14 0M12 18.5V22M8.5 22h7"/></symbol>
+  <symbol id="i-wereld" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3 3 3.5 6 3.5 9s-.5 6-3.5 9c-3-3-3.5-6-3.5-9s.5-6 3.5-9z"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM8 21h8M12 17v4"/></symbol>
   <symbol id="i-opnieuw" viewBox="0 0 24 24"><path d="M4 5v5h5M4.5 10a8 8 0 1 1-.5 4"/></symbol>
   <symbol id="i-speel" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></symbol>
   <symbol id="i-pauze" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-3M7 14h10v7H7z"/></symbol>
+  <symbol id="i-gsm" viewBox="0 0 24 24"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 8v6M9 11h6"/></symbol>
+  <symbol id="i-deel" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM12 8v8M8 12h8"/></symbol>
+  <symbol id="i-vink" viewBox="0 0 24 24"><path d="M4 12.500l5.500 5.500L20 7"/></symbol>
+  <symbol id="i-punten" viewBox="0 0 24 24"><path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="4"/></symbol>
+  <symbol id="i-liggend" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></symbol>
+  <symbol id="i-kruis" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 </svg>
 <main>
 
   <section id="start">
-    <h1 class="logo"><img src="logo.svg" alt="">Rewind</h1>
-    <div class="held" aria-hidden="true"><div class="ringen"><i></i><i></i><i></i></div><div class="plaat"><img src="logo.svg" alt=""></div></div>
-    <button class="primair groot" id="verderSpel" hidden>Spel hervatten</button>
-    <button class="primair groot" id="naarScan"><svg><use href="#i-scan"/></svg>Scan kaart</button>
-    <div class="rij">
-      <button class="tegel" id="naarPloegen"><svg><use href="#i-ploeg"/></svg>Spel met ploegen</button>
-      <button class="tegel" id="verras"><svg><use href="#i-dobbel"/></svg>Zonder kaart</button>
+    <div class="held">
+      <h1 class="woordmerk"><img src="logo.svg" alt="">Rewind</h1>
+      <div id="casThuis"></div>
     </div>
-    <p id="startMelding" class="melding" hidden role="alert"></p>
-    <nav class="menu">
-      <button data-naar="muziek"><svg><use href="#i-noot"/></svg>Zonder reclame</button>
-      <button data-naar="regels"><svg><use href="#i-boek"/></svg>Spelregels</button>
-      <button data-naar="instellingen"><svg><use href="#i-regel"/></svg>Instellingen</button>
-    </nav>
+    <div class="blad">
+      <button class="primair groot" id="verderSpel" hidden>Spel hervatten</button>
+      <div class="modi">
+        <button class="modus" data-naar="offline"><b>Speel offline</b><small>Samen in één kamer</small><span class="plaatje waaier" id="waaier" aria-hidden="true"></span></button>
+        <a class="modus knop" id="naarOnline" href="online.html" style="--tint:var(--lucht)"><b>Speel online</b><small>Elk op zijn eigen gsm</small><span class="plaatje codeplaat" aria-hidden="true">ABC-123</span></a>
+      </div>
+      <div class="rij">
+        <button id="naarScan"><svg><use href="#i-scan"/></svg>Scan kaart</button>
+        <button id="verras"><svg><use href="#i-dobbel"/></svg>Zonder kaart</button>
+      </div>
+      <a class="knop drukknop" href="beheer.html#print"><svg><use href="#i-print"/></svg><span>Kaarten afdrukken<small>Alles of één thema, zoals Kerst</small></span></a>
+      <p id="startMelding" class="melding" hidden role="alert"></p>
+    </div>
+  </section>
+
+  <section id="offline" hidden>
+    <header><button class="rond" data-terug aria-label="Terug"><svg><use href="#i-terug"/></svg></button><h2>Speel offline</h2></header>
+    <div class="spelkeuze">
+    <h3>Met één gsm of tablet</h3>
+    <button class="modus breed" id="naarTijdlijn" style="--tint:var(--boter)"><b>Tijdlijn</b><small>Leg elk liedje op zijn plek in de tijd</small><span class="plaatje p-lijn" id="plaatLijn" aria-hidden="true"></span></button>
+    <button class="modus breed" id="naarRaad"><b>Raad &amp; zing</b><small>Druk af, draai aan het rad en verdien een punt</small><span class="plaatje p-rad" aria-hidden="true"><svg id="plaatRad"></svg></span></button>
+    <h3>Met de tv en jullie gsm's</h3>
+    <a class="modus knop breed" href="online.html?soort=samen" style="--tint:var(--lucht)"><b>Samen rond de tv</b><small>Cas presenteert op tv, jullie gsm is de rode knop</small><span class="plaatje p-tv" id="plaatTv" aria-hidden="true"></span></a>
+    </div>
+    <p class="klein-tekst">Kaarten vergeten? Kies tijdens het spel gewoon Zonder kaart.</p>
   </section>
 
   <section id="regels" hidden>
-    <header><button class="rond" data-terug aria-label="Terug"><svg><use href="#i-terug"/></svg></button><h2>Spelregels</h2></header>
-    <div class="paneel">
-      <h3>Zo speel je</h3>
-      <ol>
-        <li>Kies <b>Spel met ploegen</b>. Elke ploeg krijgt een startjaar: het begin van haar tijdlijn.</li>
-        <li>Scan een kaart, of tik op <b>Zonder kaart</b> voor een willekeurig liedje.</li>
-        <li>Luister. Komt het liedje vroeger of later dan de jaren in je tijdlijn? Tik op de juiste plek.</li>
-        <li>Juist? Dan komt de kaart in je tijdlijn. Fout? Dan ben je ze kwijt.</li>
-        <li>Wie als eerste genoeg kaarten heeft, wint.</li>
-      </ol>
-    </div>
-    <div class="paneel">
-      <h3>Muntjes</h3>
-      <p>Beantwoord je ook de extra vraag juist, dan verdien je een muntje. Voor 3 muntjes sla je een liedje over.</p>
-      <p>Met het <b>kleurenrad</b> bepaalt het lot de vraag:</p>
-      <ul class="kleuren">
-        <li style="--k:var(--roze)">Noem de titel</li>
-        <li style="--k:#2F80FF">Noem de artiest</li>
-        <li style="--k:#1FAE5B">Solo of groep?</li>
-        <li style="--k:#FFD93D">Zing of neurie mee</li>
-      </ul>
-    </div>
-    <div class="paneel">
-      <h3>Liever op tafel?</h3>
-      <p>Met <b>Scan kaart</b> op het startscherm speel je vrij: de app speelt de muziek en toont het antwoord, jullie leggen de kaarten zelf.</p>
-    </div>
+    <h2 class="paginakop">Spelregels</h2>
+    <div class="tweeluik"><div class="deel">
+    <button class="filmknop" id="naarFilm"><span class="casvak" id="casFilm"></span><span class="rond"><svg><use href="#i-speel"/></svg></span><b id="filmNaam">Tijdlijn</b><small>Bekijk de video</small></button>
+    <div class="keuze breed" id="regelKeuze"><button value="0">Tijdlijn</button><button value="1">Raad &amp; zing</button><button value="2">Tv en online</button></div>
+    <button class="primair groot" id="proef">Probeer met Stop The Wedding</button>
+    </div><div class="deel">
+    <ol class="stappen" id="regels0">
+      <li><b>Leg de kaarten klaar</b>Met de QR-code naar boven. Elke ploeg krijgt in de app een startjaar.</li>
+      <li><b>Scan een kaart</b>De muziek start vanzelf. Niemand draait de kaart om.</li>
+      <li><b>Kies de juiste plek</b>Is het liedje ouder of nieuwer dan wat er al ligt? Tik op de plek in je tijdlijn.</li>
+      <li><b>Draai de kaart om</b>Juist? Dan is ze van jullie. Raad je ook titel en artiest, dan krijg je een muntje. Voor 3 muntjes sla je een liedje over.</li>
+      <li><b>Win</b>De eerste ploeg met genoeg kaarten wint.</li>
+    </ol>
+    <ol class="stappen" id="regels1" hidden>
+      <li><b>Speel een liedje</b>Scan een kaart of kies Zonder kaart. Iedereen luistert.</li>
+      <li><b>Druk af</b>Weet je het? Druk dan als eerste op de rode knop, of vang de echte Flying Mic.</li>
+      <li><b>Draai aan het rad</b>De kleur bepaalt je opdracht.
+        <span class="opdrachten"><i style="--k:#FF82BE">Titel</i><i style="--k:#7FB0FF">Artiest</i><i style="--k:#6FDB9F">Solo of groep</i><i style="--k:#FFC94D">Zing of neurie</i></span></li>
+      <li><b>Controleer samen</b>Tik op Toon antwoord. Gelukt? Dan krijg je een punt.</li>
+      <li><b>Win</b>De eerste ploeg met genoeg punten wint.</li>
+      <li><b>Omgekeerd</b>Kies bij Volgorde voor Eerst het rad. Dan ken je je opdracht al voor de muziek start.</li>
+    </ol>
+    <ol class="stappen" id="regels2" hidden>
+      <li><b>Zet de tv klaar</b>Open Rewind op de tv of op een laptop met HDMI-kabel. Kies Speel online en dan Dit is het tv-scherm. Zonder tv maakt één iemand het spel op zijn gsm.</li>
+      <li><b>Doe mee</b>Scan de QR-code of typ de code, zoals ABC-123. Speel voor jezelf of in teams.</li>
+      <li><b>Druk af en vang de micro</b>Wie afdrukt, heeft de micro. Zolang hij door de lucht vliegt, kan iedereen hem afpakken door erop te tikken.</li>
+      <li><b>Antwoord</b>Rond de tv zeg je het luidop. Online kies of typ je het. Is het bijna juist, dan beslissen de anderen.</li>
+      <li><b>Niemand weet het?</b>Tikt iedereen op Overslaan, dan komt het antwoord meteen.</li>
+    </ol>
+    </div></div>
+  </section>
+
+  <section id="film" hidden>
+    <header><button class="rond" data-terug aria-label="Terug"><svg><use href="#i-terug"/></svg></button><h2 id="filmTitel">Tijdlijn</h2></header>
+    <video id="video" src="uitleg.mp4" poster="uitleg.jpg" controls playsinline preload="none"></video>
+    <div class="filmrij" id="filmrij"></div>
+    <button class="primair groot" id="proef2">Probeer het zelf</button>
   </section>
 
   <section id="instellingen" hidden>
-    <header><button class="rond" data-terug aria-label="Terug"><svg><use href="#i-terug"/></svg></button><h2>Instellingen</h2></header>
-    <div class="paneel lijst">
-      <div class="optie"><span>Speelduur</span><div class="keuze" data-keuze="duur"><button value="0">Heel liedje</button><button value="30">30 sec</button></div></div>
-      <div class="optie"><span>Aftellen</span><div class="keuze" data-keuze="aftel"><button value="0">0</button><button value="3">3</button><button value="5">5</button></div></div>
+    <h2 class="paginakop">Opties</h2>
+    <div class="kolommen">
+      <div class="deel">
+        <h3>Kaarten en liedjes</h3>
+        <div class="menulijst">
+          <a class="knop" href="beheer.html"><svg><use href="#i-kaart"/></svg><span>Kaarten en thema's<small>Bekijk alle liedjes, voeg er toe</small></span></a>
+          <a class="knop" href="beheer.html#print"><svg><use href="#i-print"/></svg><span>Kaarten afdrukken<small>Alles of één thema</small></span></a>
+          <button data-naar="muziek"><svg><use href="#i-noot"/></svg><span>Muziek zonder reclame<small>Speel je eigen muziekbestanden</small></span></button>
+          <button id="naarBeginscherm"><svg><use href="#i-gsm"/></svg><span>Zet op je beginscherm<small>Speel op volledig scherm</small></span></button>
+        </div>
+        <h3>Spelen zonder kaart</h3>
+        <div class="paneel lijst">
+          <details class="optieblok"><summary>Thema: <span id="vrijThemaTekst"></span></summary><div id="vrijThema"></div></details>
+          <label class="optie"><span>Alleen zonder reclame<small>Enkel liedjes met een eigen muziekbestand</small></span><input type="checkbox" id="alleenEigen"></label>
+        </div>
+      </div>
+      <div class="deel">
+        <h3>Tijdens het spel</h3>
+        <div class="paneel lijst">
+          <div class="optie"><span>Speelduur</span><div class="keuze" data-keuze="duur"><button value="0">Heel liedje</button><button value="30">30 sec</button></div></div>
+          <div class="optie"><span>Aftellen<small>Seconden voor de muziek start</small></span><div class="keuze" data-keuze="aftel"><button value="0">0</button><button value="3">3</button><button value="5">5</button></div></div>
+          <label class="optie"><span>Kleurenrad<small>Bij losse kaarten: draai eerst een vraag</small></span><input type="checkbox" id="metRad"></label>
+        </div>
+        <h3>Scherm en geluid</h3>
+        <div class="paneel lijst">
+          <label class="optie"><span>Video verbergen<small>Zo verklapt het scherm niets</small></span><input type="checkbox" id="verberg"></label>
+          <label class="optie"><span>Geluidjes<small>Bij juist, fout en winst</small></span><input type="checkbox" id="geluid"></label>
+          <label class="optie"><span>Scherm aan houden<small id="wakkerNiet" class="fout" hidden>Kan niet in deze browser</small></span><input type="checkbox" id="wakker"></label>
+        </div>
+      </div>
     </div>
-    <div class="paneel lijst">
-      <label class="optie"><span>Video verbergen<small>Gsm niet omdraaien</small></span><input type="checkbox" id="verberg"></label>
-      <label class="optie"><span>Kleurenrad<small>Draai voor elk liedje een vraag</small></span><input type="checkbox" id="metRad"></label>
-      <label class="optie"><span>Geluidjes<small>Bij juist, fout en winst</small></span><input type="checkbox" id="geluid"></label>
-      <label class="optie"><span>Scherm aan houden<small id="wakkerNiet" class="fout" hidden>Kan niet in deze browser</small></span><input type="checkbox" id="wakker"></label>
-      <label class="optie"><span>Alleen reclamevrije liedjes<small>Voor "Zonder kaart"</small></span><input type="checkbox" id="alleenEigen"></label>
-    </div>
-    <a href="beheer.html" class="knop">Liedjes en kaarten beheren</a>
   </section>
 
   <section id="muziek" hidden>
-    <header><button class="rond" data-terug aria-label="Terug"><svg><use href="#i-terug"/></svg></button><h2>Zonder reclame</h2></header>
+    <header><button class="rond" data-terug aria-label="Terug"><svg><use href="#i-terug"/></svg></button><h2>Muziek zonder reclame</h2></header>
     <div class="paneel">
       <p class="teller"><b id="eigenAantal">0</b> van <span id="totaalAantal">0</span> liedjes reclamevrij</p>
       <div class="meter"><i id="eigenMeter"></i></div>
       <p>Voeg muziekbestanden toe die je zelf hebt, zoals gekochte downloads of je eigen cd's. Rewind speelt dan je eigen bestand in plaats van YouTube: <b>volledig, zonder reclame en zonder internet</b>.</p>
     </div>
-    <p id="iosTip" class="melding" hidden><b>iPhone:</b> zet Rewind eerst op je beginscherm (deelknop, dan "Zet op beginscherm") en open het daar. Anders kan Safari je muziek na een tijd wissen.</p>
+    <form id="kluis" class="paneel" hidden>
+      <h3>Familiekluis</h3>
+      <p class="klein-tekst">De muziek van jullie familie staat klaar. Typ één keer het familiewachtwoord en ze komt op deze gsm.</p>
+      <input id="wachtwoord" type="password" autocomplete="current-password" placeholder="Familiewachtwoord" aria-label="Familiewachtwoord">
+      <button class="primair" id="kluisKnop">Muziek ophalen</button>
+      <p id="kluisMelding" class="klein-tekst" role="status" hidden></p>
+    </form>
+    <p id="iosTip" class="melding" hidden><b>Tip:</b> zet Rewind eerst op je beginscherm en open het daar. Anders kan Safari je muziek na een tijd wissen.</p>
     <label class="knop primair groot bestand">Muziek toevoegen<input type="file" id="bestanden" multiple accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg"></label>
-    <p class="klein-tekst">Kies gerust alles tegelijk. Rewind herkent de liedjes aan de bestandsnaam. De bestanden blijven op dit toestel en komen nooit online.</p>
+    <p class="klein-tekst">Kies gerust al je liedjes tegelijk. Rewind koppelt ze aan de juiste kaart via de bestandsnaam en de gegevens in het bestand. Wat niet zeker is, kijk je zelf na.</p>
     <p id="importMelding" class="melding" hidden role="status"></p>
+    <div id="nakijken" class="paneel" hidden><h3 id="nakijkKop"></h3><div id="nakijkLijst" class="deel"></div><button class="primair" id="nakijkKnop">Koppel deze liedjes</button></div>
+    <a class="knop" id="naarDelen" href="beheer.html#delen" hidden>Zet ook op de andere gsm's</a>
     <div id="eigenLijst" class="paneel lijst"></div>
     <div class="paneel">
       <h3>Of met YouTube Premium</h3>
@@ -110,43 +178,53 @@
   </section>
 
   <section id="ploegen" hidden>
-    <header><button class="rond" data-terug aria-label="Terug"><svg><use href="#i-terug"/></svg></button><h2>Wie speelt er mee?</h2></header>
+    <header><button class="rond" data-terug aria-label="Terug"><svg><use href="#i-terug"/></svg></button><h2 id="opzetTitel"></h2></header>
+    <p id="opzetUitleg" class="klein-tekst"></p>
+    <div class="speelveld"><div class="links">
+    <h3>Wie speelt er mee?</h3>
     <div id="ploegLijst" class="ploeglijst"></div>
     <button id="ploegErbij">+ Ploeg toevoegen</button>
-    <div class="paneel optie"><span>Kaarten om te winnen</span><div class="keuze" id="doelKeuze"><button value="5">5</button><button value="7">7</button><button value="10">10</button></div></div>
+    </div><div class="rechts">
+    <div class="paneel" id="volgordeRij"><p class="veldkop">Volgorde</p><div class="keuze breed" id="volgordeKeuze"><button value="0">Eerst afdrukken</button><button value="1">Eerst het rad</button></div><p class="klein-tekst" id="volgordeTekst"></p></div>
+    <label class="paneel optie" id="micRij"><span>Met Flying Mic<small>De echte micro in plaats van de rode knop</small></span><input type="checkbox" id="mic"></label>
+    <div class="paneel optie"><span id="doelTekst"></span><div class="keuze" id="doelKeuze"><button value="5">5</button><button value="7">7</button><button value="10">10</button></div></div>
+    <details class="paneel" id="themaRij"><summary>Thema: <span id="themaTekst"></span></summary><p class="klein-tekst">Voor liedjes zonder kaart.</p><div id="themaKeuze"></div></details>
     <p id="ploegTip" class="klein-tekst"></p>
     <button class="primair groot" id="beginSpel">Begin het spel</button>
+    </div></div>
   </section>
 
   <section id="bord" hidden>
     <header><button class="rond" data-terug aria-label="Naar start"><svg><use href="#i-terug"/></svg></button><h2 id="bordTitel"></h2></header>
-    <div class="paneel"><p class="klein-tekst">Jouw tijdlijn</p><div id="bordLijn" class="tijdlijn"></div></div>
+    <div class="speelveld"><div class="links">
+    <div id="casBord" class="casrij"></div>
+    <div class="paneel" id="bordVak"><p class="klein-tekst">Jouw tijdlijn</p><div id="bordLijn" class="tijdlijn"></div></div>
     <button class="primair groot" id="spelScan"><svg><use href="#i-scan"/></svg>Scan kaart</button>
     <button id="spelVerras"><svg><use href="#i-dobbel"/></svg>Zonder kaart</button>
     <p id="bordMelding" class="melding" hidden role="alert"></p>
+    </div><div class="rechts">
     <h3>Stand</h3>
-    <div id="stand" class="paneel lijst"></div>
+    <div id="stand"></div>
     <button class="klein" id="stopSpel">Spel stoppen</button>
+    </div></div>
   </section>
 
   <section id="winst" hidden>
-    <div class="confetti" id="confetti" aria-hidden="true"></div>
-    <p class="sub">En de winnaar is</p>
+    <div id="casWinst"></div>
     <h2 id="winnaar"></h2>
-    <div class="paneel"><div id="winLijn" class="tijdlijn"></div></div>
+    <p class="sub" id="winTekst"></p>
+    <div class="paneel" id="winVak"><div id="winLijn" class="tijdlijn"></div></div>
     <button class="primair groot" id="nogEens">Nog een keer</button>
     <button data-naar="start">Naar start</button>
   </section>
 
   <section id="scan" hidden>
     <header><button class="rond" data-terug aria-label="Terug"><svg><use href="#i-terug"/></svg></button><h2>Scan een kaart</h2><button class="rond" id="lamp" aria-label="Zaklamp" aria-pressed="false" hidden><svg><use href="#i-lamp"/></svg></button></header>
-    <div class="zoeker"><video id="camera" playsinline muted></video></div>
+    <div class="zoeker" id="zoekvak"><video id="camera" playsinline muted></video></div>
     <p id="scanMelding" class="melding" hidden role="alert"></p>
     <button id="opnieuwScannen" class="primair" hidden>Opnieuw scannen</button>
-    <form id="handmatig">
-      <input id="nummer" inputmode="numeric" maxlength="4" placeholder="Of typ het kaartnummer" aria-label="Kaartnummer">
-      <button>Speel</button>
-    </form>
+    <p class="klein-tekst midden">Hou de QR-code in het kader</p>
+    <button id="scanZonder"><svg><use href="#i-dobbel"/></svg>Speel zonder kaart</button>
   </section>
 
   <section id="radscherm" hidden>
@@ -158,6 +236,7 @@
   </section>
 
   <section id="aftellen" hidden>
+    <div id="casTel"></div>
     <div class="gsm" aria-hidden="true"></div>
     <p class="draai" id="draaiTekst">Draai je gsm om</p>
     <p class="cijfer" id="cijfer" aria-live="assertive"></p>
@@ -166,14 +245,12 @@
   <section id="spelen" hidden>
     <header><button class="rond" data-terug aria-label="Terug"><svg><use href="#i-terug"/></svg></button><p class="status" id="status" aria-live="polite"></p><span class="merk" id="bronMerk"></span></header>
     <button class="primair groot" id="grootStart" hidden>▶ Start muziek</button>
+    <div class="speelveld"><div class="links">
+    <p class="opdracht" id="opdracht" hidden></p>
     <div class="spelervak" id="vak">
       <div class="speler"><div id="yt"></div></div>
-      <div class="deksel" id="deksel" aria-hidden="true">
-        <div class="ringen"><i></i><i></i><i></i></div>
-        <div class="plaat"><img src="logo.svg" alt=""></div>
-        <span class="tik">▶</span>
-        <div class="balken"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      </div>
+      <div class="deksel" id="deksel" aria-hidden="true"></div><span class="tik">▶</span>
+      <div class="omdraai" id="omdraai" hidden></div>
     </div>
     <div class="voortgang"><span id="tijdNu">0:00</span><div class="meter"><i id="tijdMeter"></i></div><span id="tijdTot">0:00</span></div>
     <p id="speelMelding" class="melding" hidden role="alert"></p>
@@ -182,11 +259,22 @@
       <button class="rond hoofd" id="pauze" aria-label="Pauze"><svg><use href="#i-pauze"/></svg></button>
       <button class="rond" id="kijk" aria-label="Toon de speler" hidden></button>
     </div>
+    </div><div class="rechts">
+    <div id="drukVak"></div>
     <div id="plaatsen" hidden>
       <p class="vraagtekst" id="plaatsVraag"></p>
       <div id="plaatsLijn" class="tijdlijn kies"></div>
     </div>
-    <div class="paneel antwoord" id="antwoord" hidden></div>
+    <div id="micro" hidden>
+      <p class="vraagtekst" id="microVraag"></p>
+      <div id="microKeuze" class="kleurknoppen"></div>
+    </div>
+    <form id="jaarVraag" class="paneel" hidden>
+      <label class="veld">Draai de kaart om. Welk jaar staat er?<input id="jaarIn" inputmode="numeric" maxlength="4"></label>
+      <button class="primair">Controleer</button>
+    </form>
+    <div class="antwoord" id="antwoord" aria-live="polite" hidden></div>
+    <div id="oordeel" class="oordeel" hidden><button id="mislukt">Niet gelukt</button><button class="primair" id="gelukt"></button></div>
     <button id="extra" hidden></button>
     <button id="heel" class="klein" hidden>Speel het hele liedje</button>
     <div class="onder">
@@ -195,11 +283,37 @@
       <button class="primair groot" id="leg" hidden disabled>Kies een plek</button>
       <button class="primair groot" id="volgende" hidden>Volgende kaart</button>
     </div>
+    </div></div>
   </section>
 </main>
+<div id="thuisTip" role="dialog" aria-labelledby="tipTitel" hidden>
+  <img src="icon-192.png" alt="" width="60" height="60">
+  <div><b id="tipTitel">Speel Rewind als app</b><small>Zet Rewind op je beginscherm</small></div>
+  <button class="klein primair" id="tipJa">Toon hoe</button>
+  <button class="rond" id="tipNee" aria-label="Sluiten"><svg><use href="#i-kruis"/></svg></button>
+</div>
+<dialog id="thuisUitleg" aria-labelledby="thuisTitel">
+  <button class="rond sluit" id="thuisDicht" aria-label="Sluiten"><svg><use href="#i-kruis"/></svg></button>
+  <img src="icon-192.png" alt="" class="appicoon">
+  <h2 id="thuisTitel">Rewind op je beginscherm</h2>
+  <p class="klein-tekst midden">Dan open je het als een echte app: op volledig scherm en zonder adresbalk.</p>
+  <ol id="thuisStappen"></ol>
+  <button class="primair groot" id="thuisKlaar">Klaar</button>
+</dialog>
+<nav class="balk" id="balk" aria-label="Menu">
+  <button data-naar="start"><svg><use href="#i-thuis"/></svg>Spelen</button>
+  <button data-naar="regels"><svg><use href="#i-boek"/></svg>Regels</button>
+  <button data-naar="instellingen"><svg><use href="#i-regel"/></svg>Opties</button>
+</nav>
 <script src="jsQR.js"></script>
+<script src="qrcode.js"></script>
+<script src="kaart.js"></script>
 <script src="muziek.js"></script>
+<script src="themas.js"></script>
+<script src="mascotte.js"></script>
+<script src="show.js"></script>
 <script src="app.js"></script>
 <script src="ploegen.js"></script>
+<script src="beginscherm.js"></script>
 </body>
 </html>

@@ -30,12 +30,12 @@ const Show = (() => {
       c.fillStyle = g;
       c.fillRect(0, 0, B, B);
     };
-    function mesh(c, B, t, slag) {
+    function mesh(c, B, t) {
       c.fillStyle = kl[3];
       c.fillRect(0, 0, B, B);
       for (let i = 0; i < 6; i++) {
         const h = t * (.35 + i * .07) + i * 2.1;
-        vlek(c, B, B * (.5 + .42 * Math.sin(h) * Math.cos(t * .21 + i)), B * (.5 + .42 * Math.cos(h * .83 + i)), B * (.42 + .1 * Math.sin(t * .6 + i) + slag * .12), kl[i % 3]);
+        vlek(c, B, B * (.5 + .42 * Math.sin(h) * Math.cos(t * .21 + i)), B * (.5 + .42 * Math.cos(h * .83 + i)), B * (.42 + .1 * Math.sin(t * .6 + i)), kl[i % 3]);
       }
     }
     function beeld(nu) {
@@ -43,11 +43,9 @@ const Show = (() => {
       const dt = Math.min(.05, (nu - vorig) / 1000 || .016);
       vorig = nu;
       kracht += (doel - kracht) * Math.min(1, dt * 4);
-      fase += dt * (.25 + kracht * .95);
-      const s = nu / 1000, tel = s * 2 % 1; // zachte puls op 120 tellen per minuut
-      const slag = kracht * (Math.exp(-tel * 5) * .8 + .2 * Math.max(0, Math.sin(s * 9.7) * Math.sin(s * 3.1)));
-      mesh(m, 64, fase, slag);
-      danser.style.transform = `translateY(${(-slag * 5).toFixed(2)}%) scale(${(.94 + .06 * kracht + slag * .05).toFixed(4)})`;
+      fase += dt * (.08 + kracht * .22); // bewust traag: je moet kunnen luisteren en nadenken
+      mesh(m, 64, fase);
+      danser.style.transform = `scale(${(.96 + .04 * kracht).toFixed(4)})`;
       // de tape loopt als één dikke geluidsgolf van links naar rechts
       const d = Math.min(2, devicePixelRatio || 1), B = Math.round(vak.clientWidth * d), H = Math.round(vak.clientHeight * d);
       if (lint.width !== B || lint.height !== H) { lint.width = B; lint.height = H; }
@@ -58,8 +56,8 @@ const Show = (() => {
       l.beginPath();
       for (let i = 0; i <= 120; i++) {
         const x = i / 120, bol = .35 + .65 * Math.sin(x * Math.PI);
-        const golfje = Math.sin(x * 26 - fase * 6) * (.55 + .45 * Math.sin(x * 9 + fase * 2.3)) + .35 * Math.sin(x * 11 + fase * 3.7);
-        const y = .56 + bol * (.012 + kracht * (.1 + slag * .16)) * golfje;
+        const golfje = Math.sin(x * 13 - fase * 5) * (.7 + .3 * Math.sin(x * 5 + fase * 1.7));
+        const y = .56 + bol * (.012 + kracht * .07) * golfje;
         i ? l.lineTo(x * B, y * H) : l.moveTo(-l.lineWidth, y * H);
       }
       l.stroke();

@@ -55,7 +55,12 @@ function doeMee(rol) {
   binnen({ code, rol });
 }
 $('mee').onsubmit = e => { e.preventDefault(); doeMee('speler'); };
-$('alsScherm').onclick = () => doeMee('scherm');
+// zonder code start dit toestel zelf een spel als groot scherm, met code sluit het aan bij een spel
+$('alsScherm').onclick = () => {
+  if ($('code').value.trim()) doeMee('scherm');
+  else if (samen) $('maak').click();
+  else location.href = 'online.html?soort=samen#nieuw';
+};
 const oud = lees(BEWAAR, null);
 if (oud && Date.now() - oud.t < 6 * 3600e3) {
   $('verder').hidden = false;
@@ -90,6 +95,7 @@ $('maak').onclick = async () => {
   Themas.kiezer($('oThemas'), lijst, opzet.themas, t => { opzet.themas = t; });
 };
 $('nieuwTerug').onclick = () => toonDeur('keuze');
+if (location.hash === '#nieuw') { history.replaceState(null, '', location.pathname + location.search); $('maak').click(); }
 $('start').onclick = async () => {
   if (rol === 'speler' && !zetNaam($('naam2').value)) return fout('nieuwFout', 'Vul je naam in.');
   await geladen;

@@ -79,12 +79,21 @@ const Themas = (() => {
 
   // pakket met bekende liedjes; eigen liedjes met dezelfde video gaan voor
   const json = async (naam, anders) => { try { const r = await fetch(naam, { cache: 'no-cache' }); return r.ok ? await r.json() : anders; } catch { return anders; } };
-  // staat het startpakket aan? de keuze op dit toestel gaat voor tot ze online staat
-  async function pakketAan() {
+  // startpakket: aan of uit, en welke liedjes eruit gehaald zijn (weg). De keuze op dit toestel gaat voor tot ze online staat.
+  const netjes = p => ({ aan: p?.aan !== false, weg: Array.isArray(p?.weg) ? p.weg : [], muziek: p?.muziek && typeof p.muziek === 'object' && !Array.isArray(p.muziek) ? p.muziek : {} }); // muziek: liedjes in de familiekluis
+  const pakketOnline = async () => netjes(await json('pakket.json', { aan: true }));
+  async function pakketStand(daar) {
     let hier = null;
+    daar ||= await pakketOnline();
     try { hier = localStorage.getItem('rewind.pakket'); } catch {}
-    return hier ? hier === 'aan' : (await json('pakket.json', { aan: true })).aan !== false;
+    if (hier === 'aan' || hier === 'uit') return { ...daar, aan: hier === 'aan' }; // zo bewaarde een vorige versie het
+    try { if (hier) return { ...netjes(JSON.parse(hier)), muziek: daar.muziek }; } catch {}
+    return daar;
   }
-  const pakket = async altijd => (altijd || await pakketAan() ? (await json('themas.json', [])).map(l => ({ ...l, pakket: true })) : []);
-  return { raad, van, alle, past, naam, kleur, kiezer, eigen, pakket, pakketAan, decennium };
+  const heelPakket = async () => (await json('themas.json', [])).map(l => ({ ...l, pakket: true }));
+  async function pakket() {
+    const { aan, weg, muziek } = await pakketStand();
+    return aan ? (await heelPakket()).filter(l => !weg.includes(l.youtubeId)).map(l => (muziek[l.youtubeId] ? { ...l, muziek: muziek[l.youtubeId] } : l)) : [];
+  }
+  return { raad, van, alle, past, naam, kleur, kiezer, eigen, pakket, heelPakket, pakketStand, pakketOnline, netjes, decennium };
 })();

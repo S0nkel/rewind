@@ -112,3 +112,4 @@
   .tvlobby .caspop { width: min(100%, 38vh); } .tv[data-fase=wachtzaal] #laag :is(.primair, .klein) { min-height: 48px; } .tv .team { padding: 1.4vh 1.2vw; }
 }
 .vol #lijnen { padding-left: 4px; }
+.verberg:has(.omdraai:not([hidden])) :is(.mist, .lint, .danser) { visibility: hidden; } .verberg:has(.omdraai:not([hidden])) .deksel { background: var(--bg); }
