@@ -1182,5 +1182,23 @@
       "pop",
       "film"
     ]
+  },
+  {
+    "id": "0104",
+    "youtubeId": "HgzGwKwLmgM",
+    "startseconde": 0,
+    "artiest": "Queen",
+    "titel": "Bohemian Rhapsody (Don't Stop Me Now)",
+    "jaar": 1978,
+    "soloOfGroep": "groep"
+  },
+  {
+    "id": "0105",
+    "youtubeId": "FI7wHhepoEU",
+    "startseconde": 0,
+    "artiest": "Jack Black",
+    "titel": "A Minecraft Movie (Steve's Lava Chicken)",
+    "jaar": 2025,
+    "soloOfGroep": "solo"
   }
 ]
