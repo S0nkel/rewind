@@ -129,5 +129,359 @@
     "titel": "Shake Up Christmas",
     "jaar": 2010,
     "soloOfGroep": "groep"
+  },
+  {
+    "id": "0015",
+    "youtubeId": "YiadNVhaGwk",
+    "startseconde": 0,
+    "artiest": "Chuck Berry",
+    "titel": "Run Rudolph Run",
+    "jaar": 1958,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0016",
+    "youtubeId": "vf4ZXBzbAio",
+    "startseconde": 0,
+    "artiest": "Darlene Love",
+    "titel": "Christmas (Baby Please Come Home)",
+    "jaar": 1963,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0017",
+    "youtubeId": "E_hcT51Fo-8",
+    "startseconde": 0,
+    "artiest": "Gene Autry",
+    "titel": "Here Comes Santa Claus (Right Down Santa Claus Lane)",
+    "jaar": 1947,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0018",
+    "youtubeId": "k85mRPqvMbE",
+    "startseconde": 0,
+    "artiest": "Crazy Frog",
+    "titel": "Beverly Hills Cop (Axel F)",
+    "jaar": 2005,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0019",
+    "youtubeId": "ru0K8uYEZWw",
+    "startseconde": 0,
+    "artiest": "Justin Timberlake",
+    "titel": "Trolls (Can't Stop the Feeling!)",
+    "jaar": 2016,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0020",
+    "youtubeId": "btPJPFnesV4",
+    "startseconde": 0,
+    "artiest": "Survivor",
+    "titel": "Rocky III (Eye of the Tiger)",
+    "jaar": 1982,
+    "soloOfGroep": "groep"
+  },
+  {
+    "id": "0021",
+    "youtubeId": "ltrMfT4Qz5Y",
+    "startseconde": 0,
+    "artiest": "Kenny Loggins",
+    "titel": "Footloose",
+    "jaar": 1984,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0022",
+    "youtubeId": "ZbZSe6N_BXs",
+    "startseconde": 0,
+    "artiest": "Pharrell Williams",
+    "titel": "Despicable Me 2 (Happy)",
+    "jaar": 2013,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0023",
+    "youtubeId": "3JWTaaS7LdU",
+    "startseconde": 0,
+    "artiest": "Whitney Houston",
+    "titel": "The Bodyguard (I Will Always Love You)",
+    "jaar": 1992,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0024",
+    "youtubeId": "L0MK7qz13bU",
+    "startseconde": 0,
+    "artiest": "Idina Menzel",
+    "titel": "Frozen (Let It Go)",
+    "jaar": 2013,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0025",
+    "youtubeId": "F2RnxZnubCM",
+    "startseconde": 0,
+    "artiest": "Celine Dion",
+    "titel": "Titanic (My Heart Will Go On)",
+    "jaar": 1997,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0026",
+    "youtubeId": "RgKAFK5djSk",
+    "startseconde": 0,
+    "artiest": "Wiz Khalifa & Charlie Puth",
+    "titel": "Furious 7 (See You Again)",
+    "jaar": 2015,
+    "soloOfGroep": "groep"
+  },
+  {
+    "id": "0027",
+    "youtubeId": "bo_efYhYU2A",
+    "startseconde": 0,
+    "artiest": "Lady Gaga & Bradley Cooper",
+    "titel": "A Star Is Born (Shallow)",
+    "jaar": 2018,
+    "soloOfGroep": "groep"
+  },
+  {
+    "id": "0028",
+    "youtubeId": "DeumyOzKqgI",
+    "startseconde": 0,
+    "artiest": "Adele",
+    "titel": "Skyfall",
+    "jaar": 2012,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0029",
+    "youtubeId": "I_izvAbhExY",
+    "startseconde": 0,
+    "artiest": "Bee Gees",
+    "titel": "Saturday Night Fever (Stayin' Alive)",
+    "jaar": 1977,
+    "soloOfGroep": "groep"
+  },
+  {
+    "id": "0030",
+    "youtubeId": "T76JbEDmdCw",
+    "startseconde": 0,
+    "artiest": "Jodi Benson",
+    "titel": "Diep In De Zee (De Kleine Zeemeermin)",
+    "jaar": 1989,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0031",
+    "youtubeId": "VKU9D8h4n1o",
+    "startseconde": 0,
+    "artiest": "De Leeuwenkoning",
+    "titel": "De Leeuwenkoning (Hakuna Matata)",
+    "jaar": 1994,
+    "soloOfGroep": "groep"
+  },
+  {
+    "id": "0032",
+    "youtubeId": "1MPZRcyTrcU",
+    "startseconde": 0,
+    "artiest": "Randy Newman",
+    "titel": "Toy Story (You've Got a Friend in Me)",
+    "jaar": 1995,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0033",
+    "youtubeId": "TiV2iSLfU0g",
+    "startseconde": 0,
+    "artiest": "Smash Mouth",
+    "titel": "Shrek (All Star)",
+    "jaar": 1999,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0034",
+    "youtubeId": "hdcTmpvDO0I",
+    "startseconde": 0,
+    "artiest": "Sacha Baron Cohen",
+    "titel": "Madagascar (I Like to Move It)",
+    "jaar": 2005,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0035",
+    "youtubeId": "cPAbx5kgCJo",
+    "startseconde": 0,
+    "artiest": "Auli'i Cravalho",
+    "titel": "Moana (How Far I'll Go)",
+    "jaar": 2016,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0036",
+    "youtubeId": "bvWRMAU6V-c",
+    "startseconde": 0,
+    "artiest": "Encanto Cast",
+    "titel": "Encanto (We Don't Talk About Bruno)",
+    "jaar": 2021,
+    "soloOfGroep": "groep"
+  },
+  {
+    "id": "0037",
+    "youtubeId": "yebNIHKAC4A",
+    "startseconde": 0,
+    "artiest": "HUNTR/X",
+    "titel": "KPop Demon Hunters (Golden)",
+    "jaar": 2025,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0038",
+    "youtubeId": "LwfnXM5wzxo",
+    "startseconde": 0,
+    "artiest": "John Travolta & Olivia Newton-John",
+    "titel": "Grease (You're the One That I Want)",
+    "jaar": 1978,
+    "soloOfGroep": "groep"
+  },
+  {
+    "id": "0039",
+    "youtubeId": "fPO76Jlnz6c",
+    "startseconde": 0,
+    "artiest": "Coolio",
+    "titel": "Dangerous Minds (Gangsta's Paradise)",
+    "jaar": 1995,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0040",
+    "youtubeId": "OiC1rgCPmUQ",
+    "startseconde": 0,
+    "artiest": "Dua Lipa",
+    "titel": "Barbie (Dance The Night)",
+    "jaar": 2023,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0041",
+    "youtubeId": "c6rP-YP4c5I",
+    "startseconde": 0,
+    "artiest": "Shakira",
+    "titel": "Zootropolis (Try Everything)",
+    "jaar": 2016,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0042",
+    "youtubeId": "79DijItQXMM",
+    "startseconde": 0,
+    "artiest": "Dwayne Johnson",
+    "titel": "Vaiana (You're Welcome)",
+    "jaar": 2016,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0043",
+    "youtubeId": "CjxugyZCfuw",
+    "startseconde": 0,
+    "artiest": "Keala Settle",
+    "titel": "The Greatest Showman (This Is Me)",
+    "jaar": 2017,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0044",
+    "youtubeId": "ApXoWvfEYVU",
+    "startseconde": 0,
+    "artiest": "Post Malone & Swae Lee",
+    "titel": "Spider-Man: Into the Spider-Verse (Sunflower)",
+    "jaar": 2018,
+    "soloOfGroep": "groep",
+    "themas": [
+      "hiphop",
+      "film"
+    ]
+  },
+  {
+    "id": "0045",
+    "youtubeId": "A0azOIk0Kvg",
+    "startseconde": 0,
+    "artiest": "Miguel & Mama Coco",
+    "titel": "Coco (Remember Me)",
+    "jaar": 2017,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0046",
+    "youtubeId": "O2CIAKVTOrc",
+    "startseconde": 0,
+    "artiest": "Lady Gaga",
+    "titel": "Top Gun: Maverick (Hold My Hand)",
+    "jaar": 2022,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0047",
+    "youtubeId": "imSefM4GPpE",
+    "startseconde": 0,
+    "artiest": "Jack Black",
+    "titel": "The Super Mario Bros. Movie (Peaches)",
+    "jaar": 2023,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0048",
+    "youtubeId": "cW8VLC9nnTo",
+    "startseconde": 0,
+    "artiest": "Billie Eilish",
+    "titel": "Barbie (What Was I Made For?)",
+    "jaar": 2023,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
   }
 ]
