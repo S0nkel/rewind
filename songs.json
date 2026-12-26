@@ -483,5 +483,70 @@
       "pop",
       "film"
     ]
+  },
+  {
+    "id": "0049",
+    "youtubeId": "Xry6B0I3pT8",
+    "startseconde": 0,
+    "artiest": "Shakira",
+    "titel": "Zootropolis 2 (Zoo)",
+    "jaar": 2025,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0050",
+    "youtubeId": "OOM6TiWJdps",
+    "startseconde": 0,
+    "artiest": "Prince",
+    "titel": "Purple Rain (Purple Rain)",
+    "jaar": 1984,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0051",
+    "youtubeId": "yvOh7vVqlaE",
+    "startseconde": 0,
+    "artiest": "Kendrick Lamar & SZA",
+    "titel": "Black Panther (All the Stars)",
+    "jaar": 2018,
+    "soloOfGroep": "solo",
+    "themas": [
+      "hiphop",
+      "film"
+    ]
+  },
+  {
+    "id": "0052",
+    "youtubeId": "NFk1WoXmsM8",
+    "startseconde": 0,
+    "artiest": "Lady Gaga",
+    "titel": "A Star Is Born (Always Remember Us This Way)",
+    "jaar": 2018,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0053",
+    "youtubeId": "qT_sCreLlRA",
+    "startseconde": 0,
+    "artiest": "K3",
+    "titel": "K3 en het IJsprinsesje (Trouwen)",
+    "jaar": 2006,
+    "soloOfGroep": "groep",
+    "themas": [
+      "nl",
+      "film"
+    ]
   }
 ]
