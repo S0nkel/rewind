@@ -191,7 +191,7 @@ $('form').onsubmit = async e => {
   const jaar = Number($('jaar').value), start = Number($('startseconde').value || 0), bestand = $('bestand').files[0];
   if (!id) return meld('Dat lijkt geen geldige YouTube-link.');
   if (!titel || !artiest) return meld('Vul artiest en titel in.');
-  if (!Number.isInteger(jaar) || jaar < 1900 || jaar > 2100) return meld('Vul een geldig jaartal in.');
+  if (!Number.isInteger(jaar) || jaar < 1000 || jaar > 2100) return meld('Vul een geldig jaartal in.');
   if (!Number.isInteger(start) || start < 0 || start > 99999) return meld('De startseconde moet 0 of meer zijn.');
   const oud = alles().find(l => l.id === bewerkId), eigen = oud && !oud.pakket;
   if (alles().some(l => l !== oud && l.youtubeId === id && l.id !== oud?.id)) return meld('Er is al een kaart met deze video.');

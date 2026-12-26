@@ -200,7 +200,7 @@ $('leg').onclick = () => {
 $('jaarVraag').onsubmit = e => {
   e.preventDefault();
   const j = Number($('jaarIn').value);
-  if (!Number.isInteger(j) || j < 1900 || j > 2100) return;
+  if (!Number.isInteger(j) || j < 1000 || j > 2100) return;
   $('jaarVraag').hidden = true;
   lied = { ...lied, onbekend: false, jaar: j, titel: 'Jullie kaart', artiest: '', soloOfGroep: 'solo' };
   beoordeel(j);
