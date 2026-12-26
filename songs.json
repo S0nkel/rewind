@@ -548,5 +548,283 @@
       "nl",
       "film"
     ]
+  },
+  {
+    "id": "0054",
+    "youtubeId": "JzMMkQJs9qE",
+    "startseconde": 0,
+    "artiest": "Berlin",
+    "titel": "Top Gun (Take My Breath Away)",
+    "jaar": 1986,
+    "soloOfGroep": "groep"
+  },
+  {
+    "id": "0055",
+    "youtubeId": "NdYWuo9OFAw",
+    "startseconde": 0,
+    "artiest": "Goo Goo Dolls",
+    "titel": "City of Angels (Iris)",
+    "jaar": 1998,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0056",
+    "youtubeId": "Jnq9wPDoDKg",
+    "startseconde": 0,
+    "artiest": "Sixpence None The Richer",
+    "titel": "She's All That (Kiss Me)",
+    "jaar": 1998,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0057",
+    "youtubeId": "AJtDXIazrMo",
+    "startseconde": 0,
+    "artiest": "Ellie Goulding",
+    "titel": "Fifty Shades of Grey (Love Me Like You Do)",
+    "jaar": 2015,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0058",
+    "youtubeId": "on9TXY8kYyk",
+    "startseconde": 0,
+    "artiest": "Inner Circle",
+    "titel": "Bad Boys (Bad Boys)",
+    "jaar": 1987,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0059",
+    "youtubeId": "sniX7lOcfZk",
+    "startseconde": 0,
+    "artiest": "Angela Lansbury",
+    "titel": "Beauty and the Beast",
+    "jaar": 1991,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0060",
+    "youtubeId": "1nCqRmx3Dnw",
+    "startseconde": 0,
+    "artiest": "DJ Jazzy Jeff & The Fresh Prince",
+    "titel": "The Fresh Prince of Bel-Air",
+    "jaar": 1990,
+    "soloOfGroep": "groep",
+    "themas": [
+      "hiphop",
+      "film"
+    ]
+  },
+  {
+    "id": "0061",
+    "youtubeId": "UuPb1J_RCJM",
+    "startseconde": 0,
+    "artiest": "John Williams",
+    "titel": "Harry Potter (Prologue)",
+    "jaar": 2001,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0062",
+    "youtubeId": "ayMPmc0_2r8",
+    "startseconde": 0,
+    "artiest": "Randy Newman",
+    "titel": "Monsters, Inc.",
+    "jaar": 2001,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0063",
+    "youtubeId": "DykVJl6wr_4",
+    "startseconde": 0,
+    "artiest": "High School Musical Cast",
+    "titel": "High School Musical (We're All in This Together)",
+    "jaar": 2006,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0064",
+    "youtubeId": "-RcPZdihrp4",
+    "startseconde": 0,
+    "artiest": "Kyle Dixon & Michael Stein",
+    "titel": "Stranger Things",
+    "jaar": 2016,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0065",
+    "youtubeId": "aip90VTUiGM",
+    "startseconde": 0,
+    "artiest": "Twenty One Pilots",
+    "titel": "Suicide Squad (Heathens)",
+    "jaar": 2016,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0066",
+    "youtubeId": "QwxYiVXYyVs",
+    "startseconde": 0,
+    "artiest": "Richard Strauss",
+    "titel": "2001: A Space Odyssey (Also sprach Zarathustra)",
+    "jaar": 1968,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0067",
+    "youtubeId": "UbxUSsFXYo4",
+    "startseconde": 0,
+    "artiest": "Dolly Parton",
+    "titel": "9 To 5",
+    "jaar": 1980,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0068",
+    "youtubeId": "324it5DKoXU",
+    "startseconde": 0,
+    "artiest": "Michael Sembello",
+    "titel": "Flashdance (Maniac)",
+    "jaar": 1983,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0069",
+    "youtubeId": "bWcASV2sey0",
+    "startseconde": 0,
+    "artiest": "Bonnie Tyler",
+    "titel": "Footloose (Holding Out for a Hero)",
+    "jaar": 1984,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0070",
+    "youtubeId": "NI6aOFI7hms",
+    "startseconde": 0,
+    "artiest": "The Cardigans",
+    "titel": "Romeo + Juliet (Lovefool)",
+    "jaar": 1996,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0071",
+    "youtubeId": "OqhJ5-MpOh4",
+    "startseconde": 0,
+    "artiest": "Moulin Rouge! Cast",
+    "titel": "Moulin Rouge! (Lady Marmalade)",
+    "jaar": 2001,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0072",
+    "youtubeId": "0mYBSayCsH0",
+    "startseconde": 0,
+    "artiest": "Smash Mouth",
+    "titel": "Shrek (I'm a Believer)",
+    "jaar": 2001,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0073",
+    "youtubeId": "5tXh_MfrMe0",
+    "startseconde": 0,
+    "artiest": "Rascal Flatts",
+    "titel": "Cars (Life Is a Highway)",
+    "jaar": 2006,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0074",
+    "youtubeId": "pRfmrE0ToTo",
+    "startseconde": 0,
+    "artiest": "James Arthur & Anne-Marie",
+    "titel": "The Greatest Showman (Rewrite the Stars)",
+    "jaar": 2018,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0075",
+    "youtubeId": "6jZVsr7q-tE",
+    "startseconde": 0,
+    "artiest": "Loren Allred",
+    "titel": "The Greatest Showman (Never Enough)",
+    "jaar": 2017,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
   }
 ]
