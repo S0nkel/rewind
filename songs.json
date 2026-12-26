@@ -71,5 +71,63 @@
     "titel": "Holly Jolly Christmas",
     "jaar": 1964,
     "soloOfGroep": "solo"
+  },
+  {
+    "id": "0009",
+    "youtubeId": "kORRidv-p0Y",
+    "startseconde": 0,
+    "artiest": "Nat King Cole",
+    "titel": "Deck The Halls",
+    "jaar": 1862,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0010",
+    "youtubeId": "AN_R4pR1hck",
+    "startseconde": 0,
+    "artiest": "Andy Williams",
+    "titel": "It's the Most Wonderful Time of the Year",
+    "jaar": 1963,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "kerst"
+    ]
+  },
+  {
+    "id": "0011",
+    "youtubeId": "Rnil5LyK_B0",
+    "startseconde": 0,
+    "artiest": "Dean Martin",
+    "titel": "Let It Snow! Let It Snow! Let It Snow!",
+    "jaar": 1945,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0012",
+    "youtubeId": "DkXIJe8CaIc",
+    "startseconde": 0,
+    "artiest": "The Ronettes",
+    "titel": "Sleigh Ride",
+    "jaar": 1948,
+    "soloOfGroep": "groep"
+  },
+  {
+    "id": "0013",
+    "youtubeId": "HTCFi4l3nkY",
+    "startseconde": 0,
+    "artiest": "Eartha Kitt",
+    "titel": "Santa Baby",
+    "jaar": 1953,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0014",
+    "youtubeId": "JxaOIgEczpY",
+    "startseconde": 0,
+    "artiest": "Train",
+    "titel": "Shake Up Christmas",
+    "jaar": 2010,
+    "soloOfGroep": "groep"
   }
 ]
