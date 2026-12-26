@@ -896,5 +896,31 @@
     "titel": "The Greatest Showman (A Million Dreams)",
     "jaar": 2017,
     "soloOfGroep": "groep"
+  },
+  {
+    "id": "0082",
+    "youtubeId": "ZHwVBirqD2s",
+    "startseconde": 0,
+    "artiest": "Taron Egerton",
+    "titel": "Sing (I'm Still Standing)",
+    "jaar": 2016,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0083",
+    "youtubeId": "CS9OO0S5w2k",
+    "startseconde": 0,
+    "artiest": "Village People",
+    "titel": "Despicable Me 2 (Y.M.C.A.)",
+    "jaar": 1978,
+    "soloOfGroep": "groep",
+    "themas": [
+      "soul",
+      "film"
+    ]
   }
 ]
