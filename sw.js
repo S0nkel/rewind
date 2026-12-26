@@ -1,7 +1,7 @@
 // Altijd eerst het net (zo zie je updates meteen), de bewaarde versie als je offline bent.
-const NAAM = 'rewind-app-3';
+const NAAM = 'rewind-app-5';
 const BESTANDEN = ['./', 'index.html', 'beheer.html', 'stijl.css', 'app.js', 'muziek.js', 'ploegen.js', 'kaart.js', 'github.js', 'beheer.js', 'jsQR.js', 'qrcode.js',
-  'songs.json', 'logo.svg', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png',
+  'songs.json', 'themas.json', 'pakket.json', 'themas.js', 'show.js', 'mascotte.js', 'show.css', 'online.html', 'online.js', 'kamer.js', 'speler.js', 'logo.svg', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png',
   'bricolage-grotesque-latin-opsz-normal.woff2', 'bricolage-grotesque-latin-ext-opsz-normal.woff2', 'uitleg.jpg',
   'poppins-latin-700-normal.woff2', 'poppins-latin-ext-700-normal.woff2'];
 self.addEventListener('install', e => {

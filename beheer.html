@@ -5,15 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#17122E">
+<meta name="theme-color" content="#FFF6EE">
 <title>Rewind · Beheer</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="stijl.css">
+<link rel="stylesheet" href="show.css">
 </head>
-<body>
+<body class="metbalk">
 <main>
 <section>
-  <header><a class="rond" href="./" aria-label="Naar het spel"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2 id="kop">Kaart maken</h2></header>
+  <h2 class="paginakop">Kaarten</h2>
+  <div class="openstaand" id="openstaand" hidden><span>Nog niet online</span><button class="klein" data-deel="delen">Bekijk</button></div>
+  <div class="keuze breed" id="delen"><button data-deel="kaarten" aria-pressed="true">Kaarten</button><button data-deel="themas">Thema's</button><button data-deel="print">Print</button><button data-deel="delen">Delen</button></div>
+  <div class="deel" id="deel-kaarten">
+  <button class="primair groot" id="nieuweKaart">Nieuwe kaart</button>
+  <div id="maker" class="deel" hidden>
+  <header id="bovenaan"><h3 id="kop" style="flex:1">Nieuwe kaart</h3><button class="rond" id="sluitMaker" aria-label="Sluiten"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <div class="voorbeeld" aria-label="Voorbeeld van de kaart"><div id="vbVoor"></div><div id="vbAchter"></div></div>
   <form id="form" class="paneel" novalidate>
     <label class="veld">YouTube-link <input id="link" type="url" placeholder="https://youtu.be/…" autocomplete="off"></label>
@@ -24,12 +31,64 @@
       <label class="veld">Startseconde <input id="startseconde" type="number" inputmode="numeric" min="0" step="1" value="0"></label>
     </div>
     <label class="veld">Solo of groep <select id="soloOfGroep"><option value="solo">Solo</option><option value="groep">Groep of duet</option></select></label>
+    <div class="veld"><span>Thema's <small id="themaUitleg"></small></span><div id="themaVak" class="themas"></div></div>
     <label class="veld"><span>Eigen muziekbestand <small>Hoeft niet. Hiermee speelt de kaart zonder reclame.</small></span><input id="bestand" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg"></label>
     <p id="fout" class="fout" role="alert" hidden></p>
     <button class="primair groot" id="bewaarKnop">Kaart bewaren</button>
-    <button type="button" id="annuleer" hidden>Annuleren</button>
+    <button type="button" id="annuleer">Annuleren</button>
   </form>
 
+  </div>
+  <h3>Mijn kaarten (<span id="aantal">0</span>)</h3>
+  <p id="filterTekst" class="klein-tekst" hidden></p>
+  <input id="zoek" type="search" placeholder="Zoek op titel, artiest of jaar" aria-label="Zoek een kaart">
+  <div class="paneel" id="testvak" hidden>
+    <p id="testinfo"></p>
+    <div class="speler"><div id="test"></div></div>
+  </div>
+  <div id="lijst" class="ploeglijst"></div>
+
+  </div>
+  <div class="deel" id="deel-themas" hidden>
+  <div class="paneel" id="themaPaneel">
+    <h3>Thema's</h3>
+    <p class="klein-tekst">Rewind sorteert je liedjes zelf. Tik op een thema om de liedjes te zien of er toe te voegen, of maak een nieuw thema.</p>
+    <div id="themaLijst" class="themas"></div>
+    <form id="nieuwThema" class="rij"><input id="themaNaam" maxlength="24" placeholder="Nieuw thema" aria-label="Naam van het nieuwe thema" autocomplete="off"><button class="primair">Maak</button></form>
+    <div id="themaOpen" hidden>
+      <h3 id="themaTitel"></h3>
+      <button type="button" class="primair" id="themaKaart">Nieuw liedje in dit thema</button>
+      <details id="themaVink"><summary>Bestaande liedjes aanvinken</summary><div id="vinkjes" class="vinkjes"></div></details>
+      <button type="button" class="klein" id="themaWeg">Thema verwijderen</button>
+    </div>
+  </div>
+
+  <div class="paneel">
+    <h3>Startpakket</h3>
+    <p class="klein-tekst" id="pakketTekst"></p>
+    <button type="button" id="pakketKnop"></button>
+    <details><summary>Bekijk de liedjes</summary>
+      <p class="klein-tekst">Handig als aankooplijst. Koop ze als mp3 of m4a, bijvoorbeeld in iTunes of bij Amazon. Bestanden uit Spotify of Apple Music werken niet, want die zijn vergrendeld.</p>
+      <button type="button" class="klein" id="kopieer">Kopieer de lijst</button>
+      <ol id="pakketLijst" class="pakketlijst"></ol></details>
+  </div>
+
+  </div>
+  <div class="deel" id="deel-print" hidden>
+  <div class="paneel">
+    <h3>Afdrukken</h3>
+    <p class="klein-tekst">12 kaarten per A4, dubbelzijdig, <b>omslaan op lange zijde</b>. Druk af op <b>100 %</b> (niet "passend maken") en test eerst één blad.</p>
+    <label class="veld">Welke kaarten <select id="drukBron"></select></label>
+    <div class="rij">
+      <label class="veld">Van kaart <input id="van" inputmode="numeric" maxlength="4" value="1"></label>
+      <label class="veld">Tot kaart <input id="tot" inputmode="numeric" maxlength="4"></label>
+    </div>
+    <button id="druk" class="primair" style="margin-top:12px">Kaarten afdrukken</button>
+    <p id="drukFout" class="fout" role="alert" hidden></p>
+  </div>
+
+  </div>
+  <div class="deel" id="deel-delen" hidden>
   <div class="paneel" id="publiceer">
     <h3>Online zetten</h3>
     <p id="stand" class="klein-tekst"></p>
@@ -52,38 +111,29 @@
     </details>
   </div>
 
-  <h2>Kaarten (<span id="aantal">0</span>)</h2>
-  <input id="zoek" type="search" placeholder="Zoek op titel, artiest of jaar" aria-label="Zoek een kaart">
-  <div class="paneel" id="testvak" hidden>
-    <p id="testinfo"></p>
-    <div class="speler"><div id="test"></div></div>
-  </div>
-  <div id="lijst" style="display:flex;flex-direction:column;gap:12px"></div>
-
-  <div class="paneel">
-    <h3>Afdrukken</h3>
-    <p class="klein-tekst">12 kaarten per A4, dubbelzijdig, <b>omslaan op lange zijde</b>. Druk af op <b>100 %</b> (niet "passend maken") en test eerst één blad.</p>
-    <div class="rij">
-      <label class="veld">Van kaart <input id="van" inputmode="numeric" maxlength="4" value="1"></label>
-      <label class="veld">Tot kaart <input id="tot" inputmode="numeric" maxlength="4"></label>
-    </div>
-    <button id="druk" class="primair" style="margin-top:12px">Kaarten afdrukken</button>
-    <p id="drukFout" class="fout" role="alert" hidden></p>
-  </div>
-
   <div class="paneel">
     <h3>Reservekopie</h3>
     <div class="rij"><button id="download">Exporteren</button><label class="knop bestand">Importeren<input type="file" id="importeer" accept=".json,application/json"></label></div>
     <p id="importMelding" class="klein-tekst" role="status" hidden></p>
     <button type="button" class="klein" id="weg" hidden>Wijzigingen op dit toestel weggooien</button>
   </div>
+  </div>
 </section>
 </main>
+<nav class="balk" aria-label="Menu">
+  <a class="knop" href="./"><svg viewBox="0 0 24 24"><path d="M7 4.5l12 7.5-12 7.5z"/></svg>Spelen</a>
+  <a class="knop" href="beheer.html" aria-current="page"><svg viewBox="0 0 24 24"><path d="M8 3h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM4 8v11a2 2 0 0 0 2 2h10M13 7v6M10 10h6"/></svg>Kaarten</a>
+  <a class="knop" href="./#muziek"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>Muziek</a>
+  <a class="knop" href="./#regels"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></svg>Regels</a>
+  <a class="knop" href="./#instellingen"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9M16 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8 20a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>Opties</a>
+</nav>
+
 <div id="vellen"></div>
 <script src="qrcode.js"></script>
 <script src="kaart.js"></script>
 <script src="muziek.js"></script>
 <script src="github.js"></script>
+<script src="themas.js"></script>
 <script src="beheer.js"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const icoon = naam => `<svg><use href="#i-${naam}"/></svg>`;
 
 /* ---------- instellingen ---------- */
-const standaard = { duur: 0, aftel: 3, metRad: false, wakker: true, verberg: true, geluid: true, alleenEigen: false };
+const standaard = { duur: 0, aftel: 3, metRad: false, wakker: true, verberg: true, geluid: true, alleenEigen: false, themas: [] };
 let inst = { ...standaard };
 try { inst = { ...standaard, ...JSON.parse(localStorage.getItem('rewind.inst')) }; } catch {}
 function bewaar() { try { localStorage.setItem('rewind.inst', JSON.stringify(inst)); } catch {} }
@@ -24,24 +24,7 @@ for (const k of ['metRad', 'wakker', 'verberg', 'geluid', 'alleenEigen']) {
 }
 
 /* ---------- geluidjes ---------- */
-let ac = null;
-function effect(noten) {
-  if (!inst.geluid) return;
-  try {
-    ac ||= new (window.AudioContext || window.webkitAudioContext)();
-    ac.resume();
-    noten.forEach((f, i) => {
-      const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * 0.12;
-      o.type = 'triangle';
-      o.frequency.value = f;
-      g.gain.setValueAtTime(0.25, t);
-      g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
-      o.connect(g).connect(ac.destination);
-      o.start(t);
-      o.stop(t + 0.32);
-    });
-  } catch {}
-}
+const effect = noten => { if (inst.geluid) Show.effect(noten); };
 
 /* ---------- scherm aan houden ---------- */
 let slot = null;
@@ -64,6 +47,17 @@ document.addEventListener('click', houdWakker);
 let huidig = 'start';
 let modus = 'vrij'; // 'vrij' of 'spel' (met ploegen)
 let beurt = 0; // maakt oude timers en scans ongeldig
+const TABS = ['start', 'muziek', 'regels', 'instellingen'], DONKER = ['scan', 'radscherm', 'aftellen', 'spelen', 'film'];
+// lichte pagina's, donker zodra er gespeeld wordt; de menubalk staat enkel op de hoofdpagina's
+function kleed(naam) {
+  const h = document.documentElement;
+  h.classList.toggle('donker', DONKER.includes(naam));
+  h.classList.toggle('vol', naam === 'winst');
+  document.body.classList.toggle('metbalk', TABS.includes(naam));
+  $('balk').hidden = !TABS.includes(naam);
+  $('balk').querySelectorAll('button').forEach(b => (b.dataset.naar === naam ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
+  document.querySelector('meta[name=theme-color]').content = naam === 'start' ? '#FFC94D' : DONKER.includes(naam) ? '#17122E' : '#FFF6EE';
+}
 function toonScherm(naam) {
   beurt++;
   if (huidig === 'scan') stopCamera();
@@ -73,6 +67,8 @@ function toonScherm(naam) {
   window.scrollTo(0, 0);
   if (naam === 'start') toonStart();
   if (naam === 'muziek') tekenMuziek();
+  if (naam === 'instellingen') tekenVrijThema();
+  kleed(naam);
   if (naam !== 'film') $('video').pause();
   // zo gaat de terugknop van de gsm naar het startscherm in plaats van uit de app
   if (naam !== 'start' && !history.state?.rewind) history.pushState({ rewind: true }, '');
@@ -81,6 +77,7 @@ function toonScherm(naam) {
 window.addEventListener('popstate', () => { if (huidig !== 'start') toonScherm('start'); });
 function terug() {
   if (huidig === 'film') return toonScherm('regels');
+  if (huidig === 'ploegen') return toonScherm('offline');
   const inBeurt = ['scan', 'radscherm', 'spelen'].includes(huidig);
   if (modus === 'spel' && inBeurt) toonBord(); else toonScherm('start');
 }
@@ -90,9 +87,9 @@ document.querySelectorAll('[data-terug]').forEach(b => { b.onclick = terug; });
 /* ---------- liedjes: de online lijst, aangevuld met wat op dit toestel nog niet online staat ---------- */
 let liedjes = null; // YouTube-id -> liedje
 async function laadLiedjes() {
-  const r = await fetch('songs.json', { cache: 'no-cache' });
+  const [r, pakket] = await Promise.all([fetch('songs.json', { cache: 'no-cache' }), Themas.pakket()]);
   if (!r.ok) throw new Error(r.status);
-  liedjes = new Map((await r.json()).map(l => [l.youtubeId, l]));
+  liedjes = new Map(pakket.concat(await r.json()).map(l => [l.youtubeId, l])); // eigen liedjes gaan voor
   try { (JSON.parse(localStorage.getItem('rewind.concept')) || []).forEach(l => liedjes.set(l.youtubeId, l)); } catch {}
 }
 const letters = Promise.all(["800 56px 'Bricolage Grotesque'", "700 44px 'Bricolage Grotesque'", "700 60px Poppins"].map(f => document.fonts.load(f))).catch(() => {});
@@ -105,8 +102,15 @@ const kaartRug = l => achterkant({ artiest: l.artiest, titel: l.titel, jaar: l.j
 
 /* ---------- willekeurig liedje, zonder kaart ---------- */
 let gespeeld = new Set(); // dit bezoek, in vrije modus
+const speelbaar = themas => [...(liedjes?.values() || [])].filter(l => (!inst.alleenEigen || Muziek.heeft(l.youtubeId)) && Themas.past(l, themas));
+const themaNamen = t => (t.length ? t.map(Themas.naam).join(', ') : 'alles');
+async function tekenVrijThema() {
+  await geladen;
+  $('vrijThemaTekst').textContent = themaNamen(inst.themas);
+  Themas.kiezer($('vrijThema'), [...(liedjes?.values() || [])], inst.themas, t => { inst.themas = t; bewaar(); $('vrijThemaTekst').textContent = themaNamen(t); });
+}
 function kiesWillekeurig(al) {
-  const alles = [...liedjes.values()].filter(l => !inst.alleenEigen || Muziek.heeft(l.youtubeId));
+  const alles = speelbaar(modus === 'spel' ? spel.themas : inst.themas);
   const nieuw = alles.filter(l => !al.has(l.youtubeId));
   const pot = nieuw.length ? nieuw : alles; // alles gehad? dan opnieuw
   return pot[Math.floor(Math.random() * pot.length)];
@@ -116,7 +120,7 @@ async function speelWillekeurig(al, meld) {
   if (!liedjes) await laadLiedjes().catch(() => {});
   const l = liedjes && kiesWillekeurig(al);
   if (!l) {
-    meld.textContent = liedjes ? 'Er zijn nog geen reclamevrije liedjes. Voeg muziek toe, of zet "Alleen reclamevrije liedjes" uit.'
+    meld.textContent = liedjes ? 'Er zijn geen liedjes voor deze keuze. Kies een ander thema, of zet "Alleen reclamevrije liedjes" uit.'
       : 'De liedjeslijst kon niet geladen worden. Controleer je internet.';
     meld.hidden = false;
     return;
@@ -224,31 +228,24 @@ function start(l, metKaart = false) {
 }
 
 /* ---------- kleurenrad ---------- */
-const vakken = [
-  { naam: 'Titel', kleur: '#FF4F8B', zin: 'Noem de titel' },
-  { naam: 'Artiest', kleur: '#2F80FF', zin: 'Noem de artiest' },
-  { naam: 'Solo of groep', kleur: '#1FAE5B', zin: 'Solo of groep?' },
-  { naam: 'Zing of neurie', kleur: '#FFD93D', zin: 'Zing of neurie mee' },
-];
-(function tekenRad() {
-  const punt = (graden, r) => [r * Math.sin(graden * Math.PI / 180), -r * Math.cos(graden * Math.PI / 180)];
-  $('rad').innerHTML = vakken.map((v, i) => {
-    const [x1, y1] = punt(i * 90, 96), [x2, y2] = punt(i * 90 + 90, 96);
-    const woorden = v.naam.length > 8 ? v.naam.replace(' of ', ' of|').split('|') : [v.naam];
-    const tekst = woorden.map((w, j) => `<tspan x="0" dy="${j ? 13 : 0}">${w}</tspan>`).join('');
-    return `<path d="M0 0L${x1} ${y1}A96 96 0 0 1 ${x2} ${y2}Z" fill="${v.kleur}" stroke="#fff" stroke-width="2"/>
-      <g transform="rotate(${i * 90 + 45})"><text y="-62" text-anchor="middle" font-size="12" font-weight="800" fill="${i === 3 ? '#17122E' : '#fff'}">${tekst}</text></g>`;
-  }).join('') + '<circle r="14" fill="#fff"/>';
-})();
+const vakken = Show.VAKKEN;
+Show.tekenRad($('plaatRad'));
+$('plaatTv').innerHTML = Cas.svg('presenteer');
+Cas.zet($('casThuis'), 'hoi', Cas.groet());
+Cas.zet($('casFilm'), 'presenteer');
+Show.tekenRad($('rad'));
 let hoek = 0;
-// draait het rad in de app? (bij de Flying Mic kiest de basis de kleur)
-const metOpdracht = () => (modus === 'spel' && spel.soort === 'raad' ? !spel.mic : inst.metRad);
-function startRad() {
+// draait het rad in de app? (origineel: pas na het afdrukken)
+const metOpdracht = () => (modus === 'spel' && spel.soort === 'raad' ? spel.volgorde === 'rad' : inst.metRad);
+let naHetRad = null; // na het afdrukken gaat het verder met het antwoord, niet met de muziek
+function startRad(daarna = null) {
+  naHetRad = daarna;
   toonScherm('radscherm');
   $('uitslag').textContent = '';
   $('draaiRad').hidden = false;
   $('draaiRad').disabled = false;
   $('radVerder').hidden = true;
+  $('radVerder').textContent = daarna ? 'Verder' : 'Start muziek';
 }
 $('draaiRad').onclick = () => {
   const mijn = beurt, i = Math.floor(Math.random() * 4);
@@ -261,12 +258,12 @@ $('draaiRad').onclick = () => {
     vraag = vakken[i];
     $('uitslag').textContent = vraag.zin;
     effect([660, 880]);
-    $('uitslag').style.color = i === 1 ? '#6FB0FF' : vraag.kleur;
+    $('uitslag').style.color = vraag.kleur;
     $('draaiRad').hidden = true;
     $('radVerder').hidden = false;
   }, 3100);
 };
-$('radVerder').onclick = () => telAf();
+$('radVerder').onclick = () => { const d = naHetRad; naHetRad = null; d ? d() : telAf(); };
 
 /* ---------- aftellen ---------- */
 function telAf() {
@@ -274,6 +271,8 @@ function telAf() {
   toonScherm('aftellen');
   $('draaiTekst').textContent = verborgen() ? 'Luister goed…' : 'Draai je gsm om';
   document.querySelector('.gsm').hidden = verborgen();
+  $('casTel').hidden = !verborgen();
+  Cas.zet($('casTel'), 'luister');
   const mijn = beurt;
   let n = inst.aftel;
   (function tik() {
@@ -291,11 +290,13 @@ let volledig = false; // na het antwoord toch het hele liedje
 const maxDuur = () => (volledig ? 0 : inst.duur);
 
 let staat = 'laden';
+const golf = Show.golven($('deksel'));
 const teksten = { laden: 'Laden…', pauze: 'Gepauzeerd', klaar: 'Afgelopen' };
 function zetStaat(nieuw) {
   staat = nieuw;
   const speelt = nieuw === 'speelt';
   $('vak').classList.toggle('speelt', speelt);
+  golf.speel(speelt);
   $('vak').classList.toggle('wacht', nieuw === 'wacht' && !lokaal() && inst.verberg);
   $('status').textContent = speelt ? (verborgen() ? 'Luister maar…' : 'Draai je gsm om en luister')
     : nieuw === 'wacht' ? (lokaal() || !inst.verberg ? 'Tik om te starten' : 'Tik op ▶ in het midden')
@@ -420,7 +421,15 @@ async function speel() {
     onderweg = null;
     if (mijn !== beurt) return;
   }
+  golf.nieuw();
+  maakVakLeeg();
+  if (modus === 'spel') beginBeurt();
+  begin();
+}
+// het speelscherm klaarzetten, zonder knoppen van een vorig liedje
+function maakVakLeeg() {
   sluitAntwoord();
+  $('drukVak').replaceChildren();
   volledig = false;
   $('extra').hidden = true;
   $('heel').hidden = true;
@@ -434,8 +443,6 @@ async function speel() {
   verbergVideo(verborgen());
   $('volgende').classList.add('primair');
   $('jaarVraag').hidden = true;
-  if (modus === 'spel') beginBeurt();
-  begin();
 }
 function stopSpeler() {
   clearTimeout(wacht);
@@ -536,6 +543,7 @@ async function voegToe(paren) {
 async function tekenMuziek() {
   await geladen;
   const lijst = [...(liedjes?.values() || [])];
+  lijst.sort((x, y) => !!x.pakket - !!y.pakket); // eigen liedjes eerst
   const n = lijst.filter(l => Muziek.heeft(l.youtubeId)).length;
   $('eigenAantal').textContent = n;
   $('totaalAantal').textContent = lijst.length;
@@ -611,7 +619,7 @@ $('kluis').onsubmit = async e => {
 };
 
 /* ---------- uitleg ---------- */
-keuzeKnoppen($('regelKeuze'), 0, w => { $('regels0').hidden = w !== 0; $('regels1').hidden = w !== 1; });
+keuzeKnoppen($('regelKeuze'), 0, w => { $('regels0').hidden = w !== 0; $('regels1').hidden = w !== 1; $('regels2').hidden = w !== 2; });
 $('naarFilm').onclick = () => { toonScherm('film'); $('video').play().catch(() => {}); };
 $('proef').onclick = $('proef2').onclick = async () => {
   await geladen;
@@ -624,7 +632,9 @@ geladen.then(() => {
   const kaarten = [achterkant({ artiest: 'ABBA', titel: 'Dancing Queen', jaar: 1976, groep: true }),
     achterkant({ artiest: 'Rick Astley', titel: 'Never Gonna Give You Up', jaar: 1987, groep: false }), voorkant('rewind:yt:mdm3amYnkFc:0')];
   $('waaier').innerHTML = kaarten.map(k => `<div>${k}</div>`).join('');
-  $('waaier').classList.add('open');
+  $('plaatLijn').innerHTML = kaarten.slice(0, 2).map(k => `<div>${k}</div>`).join('');
+  const waaier = $('waaier');
+  requestAnimationFrame(() => requestAnimationFrame(() => waaier.classList.add('open')));
 });
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

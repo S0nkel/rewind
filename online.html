@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#9CC2FF">
+<title>Rewind · Samen spelen</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stijl.css">
+<link rel="stylesheet" href="show.css">
+</head>
+<body>
+<main id="deur">
+  <section id="keuze">
+    <div class="held">
+      <header><a class="rond" href="./" aria-label="Terug"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a></header>
+      <h2 id="keuzeTitel">Speel online</h2>
+      <div id="casDeur"></div>
+    </div>
+    <div class="blad">
+      <button class="primair groot" id="verder" hidden></button>
+      <button class="primair groot" id="maak">Maak een nieuw spel</button>
+      <form id="mee" class="paneel">
+        <h3>Heb je een code?</h3>
+        <input id="code" class="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="7" placeholder="ABC-123" aria-label="Spelcode">
+        <input id="naam" autocomplete="nickname" maxlength="14" placeholder="Jouw naam" aria-label="Jouw naam">
+        <p id="deurFout" class="fout" role="alert" hidden></p>
+        <button class="primair">Doe mee</button>
+        <button type="button" id="alsScherm">Dit is het tv-scherm</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="nieuw" hidden>
+    <header><button class="rond" id="nieuwTerug" aria-label="Terug"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Nieuw spel</h2></header>
+    <div class="paneel"><p class="veldkop">Spel</p><div class="keuze breed" data-o="soort"><button value="raad">Raad &amp; zing</button><button value="tijdlijn">Tijdlijn</button></div></div>
+    <div class="paneel" data-bij="raad"><p class="veldkop">Volgorde</p><div class="keuze breed" data-o="volgorde"><button value="eerst">Eerst afdrukken</button><button value="rad">Eerst het rad</button></div><p class="klein-tekst" id="volgordeUitleg"></p></div>
+    <div class="paneel" data-bij="raad"><p class="veldkop">Antwoorden</p><div class="keuze breed" data-o="antwoord"><button value="luidop">Luidop zeggen</button><button value="gsm">Op je gsm</button></div><p class="klein-tekst" id="antwoordUitleg"></p></div>
+    <div class="paneel"><p class="veldkop">Muziek klinkt op</p><div class="keuze breed" data-o="muziek"><button value="scherm">Eén toestel</button><button value="iedereen">Elke gsm</button></div><p class="klein-tekst" id="muziekUitleg"></p></div>
+    <div class="paneel lijst">
+      <label class="optie" data-bij="raad"><span>Vang de micro<small>Na het afdrukken kan je hem uit de lucht pakken</small></span><input type="checkbox" id="oMicro"></label>
+      <label class="optie"><span>In teams spelen<small>Anders speelt iedereen voor zichzelf</small></span><input type="checkbox" id="oTeams"></label>
+      <div class="optie"><span id="oDoelTekst">Punten om te winnen</span><div class="keuze" data-o="doel"><button value="5">5</button><button value="7">7</button><button value="10">10</button></div></div>
+    </div>
+    <div class="paneel"><p class="veldkop">Thema</p><div id="oThemas"></div></div>
+    <div class="paneel"><p class="veldkop">Dit toestel is</p><div class="keuze breed" id="oRol"><button value="speler">Mijn gsm</button><button value="scherm">Het grote scherm</button></div>
+      <input id="naam2" maxlength="14" placeholder="Jouw naam" aria-label="Jouw naam" autocomplete="nickname"></div>
+    <p id="nieuwFout" class="fout" role="alert" hidden></p>
+    <button class="primair groot" id="start">Maak spel</button>
+  </section>
+</main>
+
+<div id="kamer" hidden>
+  <header class="kop"><button class="rond" id="weg" aria-label="Spel verlaten"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><p id="kopTekst" class="status" aria-live="polite"></p><span class="codechip" id="kopCode"></span></header>
+  <p id="net" class="melding" role="status" hidden></p>
+  <div id="podium" class="spelervak verberg"><div class="speler"><div class="yt"></div></div><div class="deksel" aria-hidden="true"></div><span class="tik">▶</span><div id="over"></div></div>
+  <div id="laag"></div>
+  <aside id="zij"><div id="stand"></div><div id="casTv"></div></aside>
+  <div id="lijnen"></div>
+</div>
+<script src="qrcode.js"></script>
+<script src="kaart.js"></script>
+<script src="muziek.js"></script>
+<script src="themas.js"></script>
+<script src="mascotte.js"></script>
+<script src="show.js"></script>
+<script src="speler.js"></script>
+<script src="kamer.js"></script>
+<script src="online.js"></script>
+</body>
+</html>
