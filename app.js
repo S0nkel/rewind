@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const icoon = naam => `<svg><use href="#i-${naam}"/></svg>`;
 
 /* ---------- instellingen ---------- */
-const standaard = { duur: 0, aftel: 3, metRad: false, wakker: true, verberg: true, geluid: true, alleenEigen: false, themas: [] };
+const standaard = { duur: 0, aftel: 3, metRad: false, wakker: true, verberg: true, geluid: true, alleenEigen: false };
 let inst = { ...standaard };
 try { inst = { ...standaard, ...JSON.parse(localStorage.getItem('rewind.inst')) }; } catch {}
 function bewaar() { try { localStorage.setItem('rewind.inst', JSON.stringify(inst)); } catch {} }
@@ -24,7 +24,24 @@ for (const k of ['metRad', 'wakker', 'verberg', 'geluid', 'alleenEigen']) {
 }
 
 /* ---------- geluidjes ---------- */
-const effect = noten => { if (inst.geluid) Show.effect(noten); };
+let ac = null;
+function effect(noten) {
+  if (!inst.geluid) return;
+  try {
+    ac ||= new (window.AudioContext || window.webkitAudioContext)();
+    ac.resume();
+    noten.forEach((f, i) => {
+      const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * 0.12;
+      o.type = 'triangle';
+      o.frequency.value = f;
+      g.gain.setValueAtTime(0.25, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+      o.connect(g).connect(ac.destination);
+      o.start(t);
+      o.stop(t + 0.32);
+    });
+  } catch {}
+}
 
 /* ---------- scherm aan houden ---------- */
 let slot = null;
@@ -47,17 +64,6 @@ document.addEventListener('click', houdWakker);
 let huidig = 'start';
 let modus = 'vrij'; // 'vrij' of 'spel' (met ploegen)
 let beurt = 0; // maakt oude timers en scans ongeldig
-const TABS = ['start', 'muziek', 'regels', 'instellingen'], DONKER = ['scan', 'radscherm', 'aftellen', 'spelen', 'film'];
-// lichte pagina's, donker zodra er gespeeld wordt; de menubalk staat enkel op de hoofdpagina's
-function kleed(naam) {
-  const h = document.documentElement;
-  h.classList.toggle('donker', DONKER.includes(naam));
-  h.classList.toggle('vol', naam === 'winst');
-  document.body.classList.toggle('metbalk', TABS.includes(naam));
-  $('balk').hidden = !TABS.includes(naam);
-  $('balk').querySelectorAll('button').forEach(b => (b.dataset.naar === naam ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
-  document.querySelector('meta[name=theme-color]').content = naam === 'start' ? '#FFC94D' : DONKER.includes(naam) ? '#17122E' : '#FFF6EE';
-}
 function toonScherm(naam) {
   beurt++;
   if (huidig === 'scan') stopCamera();
@@ -67,51 +73,32 @@ function toonScherm(naam) {
   window.scrollTo(0, 0);
   if (naam === 'start') toonStart();
   if (naam === 'muziek') tekenMuziek();
-  if (naam === 'instellingen') tekenVrijThema();
-  kleed(naam);
-  if (naam !== 'film') $('video').pause();
   // zo gaat de terugknop van de gsm naar het startscherm in plaats van uit de app
   if (naam !== 'start' && !history.state?.rewind) history.pushState({ rewind: true }, '');
   else if (naam === 'start' && history.state?.rewind) history.back();
 }
 window.addEventListener('popstate', () => { if (huidig !== 'start') toonScherm('start'); });
 function terug() {
-  if (huidig === 'film') return toonScherm('regels');
-  if (huidig === 'ploegen') return toonScherm('offline');
   const inBeurt = ['scan', 'radscherm', 'spelen'].includes(huidig);
   if (modus === 'spel' && inBeurt) toonBord(); else toonScherm('start');
 }
 document.querySelectorAll('[data-naar]').forEach(b => { b.onclick = () => toonScherm(b.dataset.naar); });
 document.querySelectorAll('[data-terug]').forEach(b => { b.onclick = terug; });
 
-/* ---------- liedjes: de online lijst, aangevuld met wat op dit toestel nog niet online staat ---------- */
-let liedjes = null; // YouTube-id -> liedje
+/* ---------- liedjes ---------- */
+let liedjes = null;
 async function laadLiedjes() {
-  const [r, pakket] = await Promise.all([fetch('songs.json', { cache: 'no-cache' }), Themas.pakket()]);
+  const r = await fetch('songs.json', { cache: 'no-cache' });
   if (!r.ok) throw new Error(r.status);
-  liedjes = new Map(pakket.concat(await r.json()).map(l => [l.youtubeId, l])); // eigen liedjes gaan voor
-  try { (JSON.parse(localStorage.getItem('rewind.concept')) || []).forEach(l => liedjes.set(l.youtubeId, l)); } catch {}
+  liedjes = new Map((await r.json()).map(l => [l.id, l]));
 }
-const letters = Promise.all(["800 56px 'Bricolage Grotesque'", "700 44px 'Bricolage Grotesque'", "700 60px Poppins"].map(f => document.fonts.load(f))).catch(() => {});
-const geladen = Promise.all([laadLiedjes().catch(() => {}), Muziek.klaar, letters]).then(async () => {
-  for (const l of liedjes?.values() || []) await Muziek.verhuis(l.id, l.youtubeId).catch(() => {});
-});
-const isGroep = l => l.soloOfGroep === 'groep';
-const kaartCode = l => `rewind:yt:${l.youtubeId}:${Number(l.startseconde) || 0}`;
-const kaartRug = l => achterkant({ artiest: l.artiest, titel: l.titel, jaar: l.jaar, groep: isGroep(l) });
+const geladen = Promise.all([laadLiedjes().catch(() => {}), Muziek.klaar]);
 
 /* ---------- willekeurig liedje, zonder kaart ---------- */
 let gespeeld = new Set(); // dit bezoek, in vrije modus
-const speelbaar = themas => [...(liedjes?.values() || [])].filter(l => (!inst.alleenEigen || Muziek.heeft(l.youtubeId)) && Themas.past(l, themas));
-const themaNamen = t => (t.length ? t.map(Themas.naam).join(', ') : 'alles');
-async function tekenVrijThema() {
-  await geladen;
-  $('vrijThemaTekst').textContent = themaNamen(inst.themas);
-  Themas.kiezer($('vrijThema'), [...(liedjes?.values() || [])], inst.themas, t => { inst.themas = t; bewaar(); $('vrijThemaTekst').textContent = themaNamen(t); });
-}
 function kiesWillekeurig(al) {
-  const alles = speelbaar(modus === 'spel' ? spel.themas : inst.themas);
-  const nieuw = alles.filter(l => !al.has(l.youtubeId));
+  const alles = [...liedjes.values()].filter(l => !inst.alleenEigen || Muziek.heeft(l.id));
+  const nieuw = alles.filter(l => !al.has(l.id));
   const pot = nieuw.length ? nieuw : alles; // alles gehad? dan opnieuw
   return pot[Math.floor(Math.random() * pot.length)];
 }
@@ -120,7 +107,7 @@ async function speelWillekeurig(al, meld) {
   if (!liedjes) await laadLiedjes().catch(() => {});
   const l = liedjes && kiesWillekeurig(al);
   if (!l) {
-    meld.textContent = liedjes ? 'Er zijn geen liedjes voor deze keuze. Kies een ander thema, of zet "Alleen reclamevrije liedjes" uit.'
+    meld.textContent = liedjes ? 'Er zijn nog geen reclamevrije liedjes. Voeg muziek toe, of zet "Alleen reclamevrije liedjes" uit.'
       : 'De liedjeslijst kon niet geladen worden. Controleer je internet.';
     meld.hidden = false;
     return;
@@ -132,7 +119,7 @@ $('verras').onclick = () => { modus = 'vrij'; speelWillekeurig(gespeeld, $('star
 /* ---------- scanner ---------- */
 let stroom = null;
 const doek = document.createElement('canvas');
-const beeldvlak = doek.getContext('2d', { willReadFrequently: true });
+const ctx = doek.getContext('2d', { willReadFrequently: true });
 
 function stopCamera() {
   $('lamp').hidden = true;
@@ -156,7 +143,7 @@ async function startScan() {
   try {
     nieuw = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
   } catch {
-    if (mijn === beurt) toonScanFout('De camera kan niet starten. Geef toestemming voor de camera in je browser, of speel zonder kaart.');
+    if (mijn === beurt) toonScanFout('De camera kan niet starten. Geef toestemming voor de camera in je browser, of typ het kaartnummer hieronder.');
     return;
   }
   if (mijn !== beurt) { nieuw.getTracks().forEach(t => t.stop()); return; }
@@ -182,8 +169,8 @@ function scanBeeld(mijn, bron) {
     const schaal = Math.min(1, 640 / v.videoWidth);
     doek.width = v.videoWidth * schaal;
     doek.height = v.videoHeight * schaal;
-    beeldvlak.drawImage(v, 0, 0, doek.width, doek.height);
-    const beeld = beeldvlak.getImageData(0, 0, doek.width, doek.height);
+    ctx.drawImage(v, 0, 0, doek.width, doek.height);
+    const beeld = ctx.getImageData(0, 0, doek.width, doek.height);
     const qr = jsQR(beeld.data, beeld.width, beeld.height, { inversionAttempts: 'attemptBoth' });
     if (qr && qr.data) { stopCamera(); verwerk(qr.data); return; }
   }
@@ -192,60 +179,65 @@ function scanBeeld(mijn, bron) {
 $('naarScan').onclick = () => { modus = 'vrij'; startScan(); };
 $('opnieuwScannen').onclick = startScan;
 $('volgende').onclick = () => { modus === 'spel' ? volgendeBeurt() : zonderKaart ? speelWillekeurig(gespeeld, $('speelMelding')) : startScan(); };
-$('scanZonder').onclick = () => (modus === 'spel' ? $('spelVerras') : $('verras')).click();
+$('handmatig').onsubmit = e => {
+  e.preventDefault();
+  const n = $('nummer').value.trim();
+  if (!/^\d{1,4}$/.test(n)) return;
+  $('nummer').value = '';
+  $('nummer').blur();
+  stopCamera();
+  verwerk('rewind:' + n.padStart(4, '0'));
+};
 
 let lied = null, vraag = null, zonderKaart = false;
 async function verwerk(code) {
   const mijn = beurt;
-  // Alles om te spelen zit in de code zelf; de lijst is enkel nodig voor het antwoord.
-  const yt = /^rewind:yt:([\w-]{11}):(\d{1,5})$/.exec(code.trim());
-  const oud = /^rewind:(\d{4})$/.exec(code.trim()); // eerste proefkaarten
-  if (!yt && !oud) return toonScanFout('Dit is geen Rewind-kaart.');
-  if (!liedjes) await laadLiedjes().catch(() => {});
+  const m = /^rewind:(\d{4})$/.exec(code.trim());
+  if (!m) return toonScanFout('Dit is geen Rewind-kaart.');
+  if (!liedjes) {
+    try { await laadLiedjes(); }
+    catch { return toonScanFout('De liedjeslijst kon niet geladen worden. Controleer je internet.'); }
+  }
   if (mijn !== beurt) return;
-  const bekend = yt ? liedjes?.get(yt[1]) : [...(liedjes?.values() || [])].find(l => l.id === oud[1]);
-  if (!yt && !bekend) return toonScanFout(`Onbekende kaart (${oud[1]}).`);
-  const l = yt ? { ...(bekend || { onbekend: true }), youtubeId: yt[1], startseconde: Number(yt[2]) } : bekend;
-  if (modus === 'spel' && alGespeeld(l.youtubeId)) return toonScanFout('Deze kaart is al gespeeld. Neem een andere.');
+  const l = liedjes.get(m[1]);
+  if (!l) return toonScanFout(`Onbekende kaart (${m[1]}). Staat dit liedje al in songs.json?`);
+  if (modus === 'spel' && alGespeeld(l.id)) return toonScanFout('Deze kaart is al gespeeld. Neem een andere.');
   navigator.vibrate?.(80);
-  $('zoekvak').classList.add('raak');
-  await new Promise(r => setTimeout(r, 350));
-  $('zoekvak').classList.remove('raak');
-  if (mijn === beurt) start(l, true);
+  start(l, true);
 }
-let onderweg = null; // muziek die uit de familiekluis komt
 function start(l, metKaart = false) {
   lied = l;
   zonderKaart = !metKaart;
-  gespeeld.add(l.youtubeId);
-  onderweg = null;
-  if (!Muziek.heeft(l.youtubeId)) {
-    if (l.muziek && Muziek.wachtwoord() && navigator.onLine) onderweg = Muziek.haal(l.youtubeId).catch(() => {});
-    laadYouTube().catch(() => {});
-  }
+  gespeeld.add(l.id);
+  if (!Muziek.heeft(l.id)) laadYouTube().catch(() => {});
   vraag = null;
-  metOpdracht() ? startRad() : telAf();
+  inst.metRad ? startRad() : telAf();
 }
 
 /* ---------- kleurenrad ---------- */
-const vakken = Show.VAKKEN;
-Show.tekenRad($('plaatRad'));
-$('plaatTv').innerHTML = Cas.svg('presenteer');
-Cas.zet($('casThuis'), 'hoi', Cas.groet());
-Cas.zet($('casFilm'), 'presenteer');
-Show.tekenRad($('rad'));
+const vakken = [
+  { naam: 'Titel', kleur: '#FF4F8B' },
+  { naam: 'Artiest', kleur: '#2F80FF' },
+  { naam: 'Solo of groep', kleur: '#1FAE5B' },
+  { naam: 'Zing of neurie', kleur: '#FFD93D' },
+];
+(function tekenRad() {
+  const punt = (graden, r) => [r * Math.sin(graden * Math.PI / 180), -r * Math.cos(graden * Math.PI / 180)];
+  $('rad').innerHTML = vakken.map((v, i) => {
+    const [x1, y1] = punt(i * 90, 96), [x2, y2] = punt(i * 90 + 90, 96);
+    const woorden = v.naam.length > 8 ? v.naam.replace(' of ', ' of|').split('|') : [v.naam];
+    const tekst = woorden.map((w, j) => `<tspan x="0" dy="${j ? 13 : 0}">${w}</tspan>`).join('');
+    return `<path d="M0 0L${x1} ${y1}A96 96 0 0 1 ${x2} ${y2}Z" fill="${v.kleur}" stroke="#fff" stroke-width="2"/>
+      <g transform="rotate(${i * 90 + 45})"><text y="-62" text-anchor="middle" font-size="12" font-weight="800" fill="${i === 3 ? '#17122E' : '#fff'}">${tekst}</text></g>`;
+  }).join('') + '<circle r="14" fill="#fff"/>';
+})();
 let hoek = 0;
-// draait het rad in de app? (origineel: pas na het afdrukken)
-const metOpdracht = () => (modus === 'spel' && spel.soort === 'raad' ? spel.volgorde === 'rad' : inst.metRad);
-let naHetRad = null; // na het afdrukken gaat het verder met het antwoord, niet met de muziek
-function startRad(daarna = null) {
-  naHetRad = daarna;
+function startRad() {
   toonScherm('radscherm');
   $('uitslag').textContent = '';
   $('draaiRad').hidden = false;
   $('draaiRad').disabled = false;
   $('radVerder').hidden = true;
-  $('radVerder').textContent = daarna ? 'Verder' : 'Start muziek';
 }
 $('draaiRad').onclick = () => {
   const mijn = beurt, i = Math.floor(Math.random() * 4);
@@ -256,14 +248,13 @@ $('draaiRad').onclick = () => {
   setTimeout(() => {
     if (mijn !== beurt) return;
     vraag = vakken[i];
-    $('uitslag').textContent = vraag.zin;
-    effect([660, 880]);
-    $('uitslag').style.color = vraag.kleur;
+    $('uitslag').textContent = vraag.naam + '!';
+    $('uitslag').style.color = i === 1 ? '#6FB0FF' : vraag.kleur;
     $('draaiRad').hidden = true;
     $('radVerder').hidden = false;
   }, 3100);
 };
-$('radVerder').onclick = () => { const d = naHetRad; naHetRad = null; d ? d() : telAf(); };
+$('radVerder').onclick = () => telAf();
 
 /* ---------- aftellen ---------- */
 function telAf() {
@@ -271,8 +262,6 @@ function telAf() {
   toonScherm('aftellen');
   $('draaiTekst').textContent = verborgen() ? 'Luister goed…' : 'Draai je gsm om';
   document.querySelector('.gsm').hidden = verborgen();
-  $('casTel').hidden = !verborgen();
-  Cas.zet($('casTel'), 'luister');
   const mijn = beurt;
   let n = inst.aftel;
   (function tik() {
@@ -284,19 +273,17 @@ function telAf() {
 }
 
 /* ---------- afspelen: eigen bestand als het er is, anders YouTube ---------- */
-const lokaal = () => !!lied && Muziek.heeft(lied.youtubeId);
+const lokaal = () => !!lied && Muziek.heeft(lied.id);
 const verborgen = () => inst.verberg || lokaal();
 let volledig = false; // na het antwoord toch het hele liedje
 const maxDuur = () => (volledig ? 0 : inst.duur);
 
 let staat = 'laden';
-const golf = Show.golven($('deksel'));
 const teksten = { laden: 'Laden…', pauze: 'Gepauzeerd', klaar: 'Afgelopen' };
 function zetStaat(nieuw) {
   staat = nieuw;
   const speelt = nieuw === 'speelt';
   $('vak').classList.toggle('speelt', speelt);
-  golf.speel(speelt);
   $('vak').classList.toggle('wacht', nieuw === 'wacht' && !lokaal() && inst.verberg);
   $('status').textContent = speelt ? (verborgen() ? 'Luister maar…' : 'Draai je gsm om en luister')
     : nieuw === 'wacht' ? (lokaal() || !inst.verberg ? 'Tik om te starten' : 'Tik op ▶ in het midden')
@@ -378,7 +365,7 @@ async function speelYouTube() {
       },
       onAutoplayBlocked: () => { if (huidig === 'spelen' && !lokaal()) zetStaat('wacht'); },
       onError: () => {
-        if (huidig === 'spelen' && !lokaal()) speelFout(`Deze video speelt niet af. Ze is misschien verwijderd of mag niet buiten YouTube gespeeld worden.` + tip);
+        if (huidig === 'spelen' && !lokaal()) speelFout(`Deze video speelt niet af (kaart ${lied.id}). Ze is misschien verwijderd of mag niet buiten YouTube gespeeld worden.` + tip);
       },
     },
   });
@@ -396,7 +383,7 @@ function startGeluid() {
 }
 async function speelEigen() {
   const mijn = beurt;
-  try { await Muziek.laad(lied.youtubeId); }
+  try { await Muziek.laad(lied.id); }
   catch { if (mijn === beurt) speelFout('Je muziekbestand is niet meer gevonden. Voeg het opnieuw toe bij "Zonder reclame".'); return; }
   if (mijn !== beurt) { Muziek.ruim(); return; }
   Muziek.zetEinde(maxDuur());
@@ -412,37 +399,21 @@ function begin() {
   $('speelMelding').hidden = true;
   lokaal() ? speelEigen() : speelYouTube();
 }
-async function speel() {
+function speel() {
   toonScherm('spelen');
-  if (onderweg) {
-    const mijn = beurt;
-    $('status').textContent = 'Laden…';
-    await Promise.race([onderweg, new Promise(r => setTimeout(r, 9000))]);
-    onderweg = null;
-    if (mijn !== beurt) return;
-  }
-  golf.nieuw();
-  maakVakLeeg();
-  if (modus === 'spel') beginBeurt();
-  begin();
-}
-// het speelscherm klaarzetten, zonder knoppen van een vorig liedje
-function maakVakLeeg() {
-  sluitAntwoord();
-  $('drukVak').replaceChildren();
   volledig = false;
+  $('antwoord').hidden = true;
   $('extra').hidden = true;
   $('heel').hidden = true;
   $('volgende').hidden = true;
   $('volgende').textContent = modus === 'spel' ? 'Volgende beurt' : zonderKaart ? 'Volgend liedje' : 'Volgende kaart';
   $('toon').hidden = modus === 'spel';
-  $('leg').hidden = $('plaatsen').hidden = $('overslaan').hidden = $('micro').hidden = $('oordeel').hidden = true;
-  toonOpdracht();
+  $('leg').hidden = $('plaatsen').hidden = $('overslaan').hidden = true;
   $('kijk').hidden = lokaal() || !inst.verberg;
   $('bronMerk').textContent = lokaal() ? 'Reclamevrij' : '';
   verbergVideo(verborgen());
-  $('volgende').classList.add('primair');
-  $('jaarVraag').hidden = true;
+  if (modus === 'spel') toonPlaatsen();
+  begin();
 }
 function stopSpeler() {
   clearTimeout(wacht);
@@ -485,45 +456,30 @@ setInterval(() => {
   $('tijdMeter').style.width = tot ? Math.min(100, nu / tot * 100) + '%' : '0';
 }, 300);
 
-/* ---------- antwoord: de kaart draait om ---------- */
+/* ---------- antwoord ---------- */
 function regel(klasse, tekst) {
   const p = document.createElement('p');
   p.className = klasse;
   p.textContent = tekst;
   return p;
 }
-function toonOpdracht() {
-  $('opdracht').hidden = !vraag;
-  if (!vraag) return;
-  $('opdracht').textContent = vraag.zin;
-  $('opdracht').style.setProperty('--k', vraag.kleur);
-  $('opdracht').classList.toggle('donker', vraag.kleur === '#FFD93D');
-}
-function sluitAntwoord() {
-  $('antwoord').hidden = true;
-  $('omdraai').hidden = true;
-  $('omdraai').replaceChildren();
-  $('vak').classList.remove('onthuld');
-}
 function toonAntwoord(uitslag) {
-  $('antwoord').replaceChildren(...(uitslag ? [uitslag] : []));
-  if (lied.onbekend) $('antwoord').append(regel('titel', 'Draai je kaart om: het antwoord staat op de achterkant.'));
-  else {
-    const flip = document.createElement('div');
-    flip.className = 'flip';
-    flip.setAttribute('role', 'img');
-    flip.setAttribute('aria-label', `${lied.artiest}, ${lied.titel}, ${lied.jaar}, ${isGroep(lied) ? 'groep' : 'solo'}`);
-    flip.innerHTML = `<div>${voorkant(kaartCode(lied))}</div><div>${kaartRug(lied)}</div>`;
-    $('omdraai').replaceChildren(flip);
-    $('omdraai').hidden = false;
-    if (verborgen()) $('vak').classList.add('onthuld');
-  }
-  $('antwoord').hidden = !$('antwoord').childElementCount;
-  $('toon').hidden = $('kijk').hidden = true;
+  const vak = $('antwoord');
+  vak.replaceChildren(
+    ...(uitslag ? [uitslag] : vraag ? [regel('gevraagd', 'Vraag: ' + vraag.naam)] : []),
+    regel('jaar', lied.jaar),
+    regel('titel', lied.titel),
+    regel('artiest', `${lied.artiest} · ${lied.soloOfGroep === 'groep' ? 'groep' : 'solo'}`),
+  );
+  vak.hidden = false;
+  $('toon').hidden = true;
   $('volgende').hidden = false;
   $('heel').hidden = !inst.duur;
+  if (!lokaal()) verbergVideo(false); // na het antwoord mag de clip zichtbaar zijn
+  $('kijk').hidden = true;
+  vak.scrollIntoView({ block: 'center', behavior: 'smooth' });
 }
-$('toon').onclick = () => { toonAntwoord(); if (modus === 'spel') naAntwoord(); };
+$('toon').onclick = () => toonAntwoord();
 
 /* ---------- zonder reclame: eigen muziek beheren ---------- */
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -543,27 +499,24 @@ async function voegToe(paren) {
 async function tekenMuziek() {
   await geladen;
   const lijst = [...(liedjes?.values() || [])];
-  lijst.sort((x, y) => !!x.pakket - !!y.pakket); // eigen liedjes eerst
-  const n = lijst.filter(l => Muziek.heeft(l.youtubeId)).length;
+  const n = lijst.filter(l => Muziek.heeft(l.id)).length;
   $('eigenAantal').textContent = n;
   $('totaalAantal').textContent = lijst.length;
   $('eigenMeter').style.width = lijst.length ? n / lijst.length * 100 + '%' : '0';
-  $('kluis').hidden = !lijst.some(l => l.muziek && !Muziek.heeft(l.youtubeId));
-  if (!$('wachtwoord').value) $('wachtwoord').value = Muziek.wachtwoord();
   $('eigenLijst').replaceChildren(...lijst.map(l => {
     const rij = document.createElement('div');
     rij.className = 'optie';
     const tekst = document.createElement('span');
     tekst.textContent = l.titel;
     const klein = document.createElement('small');
-    klein.textContent = Muziek.heeft(l.youtubeId) ? 'Reclamevrij · ' + Muziek.ids.get(l.youtubeId) : l.artiest + (l.muziek ? ' · in de familiekluis' : ' · via YouTube');
+    klein.textContent = Muziek.heeft(l.id) ? 'Reclamevrij · ' + Muziek.ids.get(l.id) : l.artiest + ' · via YouTube';
     tekst.append(klein);
     let knop;
-    if (Muziek.heeft(l.youtubeId)) {
+    if (Muziek.heeft(l.id)) {
       knop = document.createElement('button');
       knop.className = 'klein';
       knop.textContent = 'Verwijder';
-      knop.onclick = async () => { await Muziek.wis(l.youtubeId); tekenMuziek(); };
+      knop.onclick = async () => { await Muziek.wis(l.id); tekenMuziek(); };
     } else {
       knop = document.createElement('label');
       knop.className = 'knop klein bestand';
@@ -572,7 +525,7 @@ async function tekenMuziek() {
       inp.type = 'file';
       inp.accept = $('bestanden').accept;
       inp.setAttribute('aria-label', 'Kies muziekbestand voor ' + l.titel);
-      inp.onchange = () => { if (inp.files[0]) voegToe([[l.youtubeId, inp.files[0]]]); };
+      inp.onchange = () => { if (inp.files[0]) voegToe([[l.id, inp.files[0]]]); };
       knop.append(inp);
     }
     rij.append(tekst, knop);
@@ -587,54 +540,12 @@ $('bestanden').onchange = async () => {
   const lijst = [...(liedjes?.values() || [])], paren = new Map(), rest = [];
   for (const f of files) {
     const l = Muziek.herken(f.name, lijst);
-    l && !paren.has(l.youtubeId) ? paren.set(l.youtubeId, f) : rest.push(f.name);
+    l && !paren.has(l.id) ? paren.set(l.id, f) : rest.push(f.name);
   }
   const goed = await voegToe([...paren]);
   $('bestanden').value = '';
   if (goed) meldImport(`${paren.size} ${paren.size === 1 ? 'liedje' : 'liedjes'} toegevoegd.` + (rest.length
     ? ` Niet gekoppeld: ${rest.slice(0, 5).join(', ')}${rest.length > 5 ? ` en ${rest.length - 5} andere` : ''}. Kies die hieronder zelf bij het juiste liedje.` : ''));
 };
-
-$('kluis').onsubmit = async e => {
-  e.preventDefault();
-  const ww = $('wachtwoord').value.trim();
-  if (!ww) return;
-  const knop = $('kluisKnop'), meld = $('kluisMelding');
-  const lijst = [...liedjes.values()].filter(l => l.muziek && !Muziek.heeft(l.youtubeId));
-  knop.disabled = true;
-  let n = 0, fout = '';
-  for (const l of lijst) {
-    meld.hidden = false;
-    meld.textContent = `Liedje ${n + 1} van ${lijst.length} downloaden…`;
-    try { await Muziek.haal(l.youtubeId, ww); Muziek.zetWachtwoord(ww); n++; }
-    catch (x) {
-      fout = x.message === 'wachtwoord' ? 'Dat wachtwoord klopt niet.' : 'Downloaden lukt nu niet. Controleer je internet en probeer opnieuw.';
-      break;
-    }
-  }
-  knop.disabled = false;
-  await tekenMuziek();
-  $('kluis').hidden = false;
-  meld.textContent = fout || `Klaar! ${n} ${n === 1 ? 'liedje staat' : 'liedjes staan'} nu op dit toestel.`;
-};
-
-/* ---------- uitleg ---------- */
-keuzeKnoppen($('regelKeuze'), 0, w => { $('regels0').hidden = w !== 0; $('regels1').hidden = w !== 1; $('regels2').hidden = w !== 2; });
-$('naarFilm').onclick = () => { toonScherm('film'); $('video').play().catch(() => {}); };
-$('proef').onclick = $('proef2').onclick = async () => {
-  await geladen;
-  modus = 'vrij';
-  const l = liedjes?.get('mdm3amYnkFc') || { youtubeId: 'mdm3amYnkFc', startseconde: 0, artiest: 'Ashe', titel: 'Stop The Wedding!', jaar: 2026, soloOfGroep: 'solo' };
-  start(l);
-};
-geladen.then(() => {
-  // echte kaarten op het startscherm en bij de uitleg
-  const kaarten = [achterkant({ artiest: 'ABBA', titel: 'Dancing Queen', jaar: 1976, groep: true }),
-    achterkant({ artiest: 'Rick Astley', titel: 'Never Gonna Give You Up', jaar: 1987, groep: false }), voorkant('rewind:yt:mdm3amYnkFc:0')];
-  $('waaier').innerHTML = kaarten.map(k => `<div>${k}</div>`).join('');
-  $('plaatLijn').innerHTML = kaarten.slice(0, 2).map(k => `<div>${k}</div>`).join('');
-  const waaier = $('waaier');
-  requestAnimationFrame(() => requestAnimationFrame(() => waaier.classList.add('open')));
-});
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
