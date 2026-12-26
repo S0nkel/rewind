@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#17122E">
 <title>Rewind · Beheer</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="stijl.css">
@@ -12,47 +13,77 @@
 <body>
 <main>
 <section>
-  <header><a class="rond" href="./" aria-label="Naar het spel"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2 id="kop">Liedje toevoegen</h2></header>
+  <header><a class="rond" href="./" aria-label="Naar het spel"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2 id="kop">Kaart maken</h2></header>
+  <div class="voorbeeld" aria-label="Voorbeeld van de kaart"><div id="vbVoor"></div><div id="vbAchter"></div></div>
   <form id="form" class="paneel" novalidate>
     <label class="veld">YouTube-link <input id="link" type="url" placeholder="https://youtu.be/…" autocomplete="off"></label>
-    <label class="veld">Titel <input id="titel" autocomplete="off"></label>
     <label class="veld">Artiest <input id="artiest" autocomplete="off"></label>
-    <label class="veld">Jaar <input id="jaar" inputmode="numeric" maxlength="4"></label>
-    <label class="veld">Solo of groep <select id="soloOfGroep"><option value="solo">Solo</option><option value="groep">Groep</option></select></label>
-    <label class="veld">Startseconde <input id="startseconde" type="number" min="0" step="1" value="0"></label>
+    <label class="veld">Titel <input id="titel" autocomplete="off"></label>
+    <div class="rij">
+      <label class="veld">Jaar <input id="jaar" inputmode="numeric" maxlength="4"></label>
+      <label class="veld">Startseconde <input id="startseconde" type="number" inputmode="numeric" min="0" step="1" value="0"></label>
+    </div>
+    <label class="veld">Solo of groep <select id="soloOfGroep"><option value="solo">Solo</option><option value="groep">Groep of duet</option></select></label>
+    <label class="veld"><span>Eigen muziekbestand <small>Hoeft niet. Hiermee speelt de kaart zonder reclame.</small></span><input id="bestand" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg"></label>
     <p id="fout" class="fout" role="alert" hidden></p>
-    <button class="primair" id="bewaarKnop">Toevoegen</button>
+    <button class="primair groot" id="bewaarKnop">Kaart bewaren</button>
     <button type="button" id="annuleer" hidden>Annuleren</button>
   </form>
 
-  <div class="melding" id="concept" hidden>
-    <p>Je hebt wijzigingen die nog niet online staan. Download <b>songs.json</b> en zet het bestand in je GitHub-project.</p>
-    <p style="margin-top:10px"><button type="button" class="klein" id="weg">Wijzigingen weggooien</button></p>
+  <div class="paneel" id="publiceer">
+    <h3>Online zetten</h3>
+    <p id="stand" class="klein-tekst"></p>
+    <form id="online">
+      <label class="veld" id="tokenVeld">GitHub-sleutel <input id="token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+      <label class="veld" id="wwVeld"><span>Familiewachtwoord <small>Vergrendelt de muziek. Minstens 10 tekens. Geef het enkel aan je familie.</small></span><input id="ww" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+      <button class="primair">Zet alles online</button>
+    </form>
+    <p id="onlineMelding" role="status" hidden></p>
+    <details>
+      <summary>Hoe krijg ik een GitHub-sleutel?</summary>
+      <ol>
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com: nieuwe sleutel</a>.</li>
+        <li>Geef een naam, bijvoorbeeld Rewind, en kies hoelang hij geldig is.</li>
+        <li>Kies bij Repository access: Only select repositories, en dan je Rewind-repository.</li>
+        <li>Kies bij Permissions: Contents, Read and write.</li>
+        <li>Maak de sleutel, kopieer hem en plak hem hierboven. Dat hoeft maar één keer. Hij blijft op dit toestel, dus doe dit enkel op je eigen gsm of computer.</li>
+      </ol>
+      <button type="button" class="klein" id="vergeet">Sleutel van dit toestel wissen</button>
+    </details>
   </div>
-  <button class="primair" id="download">songs.json downloaden</button>
 
-  <div class="paneel">
-    <h3>Kaarten afdrukken</h3>
-    <p class="klein-tekst">QR-code op de voorkant, jaar en liedje op de achterkant. Druk dubbelzijdig af op A4 (omslaan langs de lange zijde), op 100%, en knip uit.</p>
-    <div class="rij">
-      <label class="veld">Van kaart <input id="van" inputmode="numeric" maxlength="4" value="1"></label>
-      <label class="veld">Tot kaart <input id="tot" inputmode="numeric" maxlength="4"></label>
-    </div>
-    <button id="druk" style="margin-top:12px">Afdrukken</button>
-    <p id="drukFout" class="fout" role="alert" hidden></p>
-  </div>
-
-  <h2>Liedjes (<span id="aantal">0</span>)</h2>
-  <input id="zoek" type="search" placeholder="Zoek op titel, artiest of jaar" aria-label="Zoek een liedje">
+  <h2>Kaarten (<span id="aantal">0</span>)</h2>
+  <input id="zoek" type="search" placeholder="Zoek op titel, artiest of jaar" aria-label="Zoek een kaart">
   <div class="paneel" id="testvak" hidden>
     <p id="testinfo"></p>
     <div class="speler"><div id="test"></div></div>
   </div>
   <div id="lijst" style="display:flex;flex-direction:column;gap:12px"></div>
+
+  <div class="paneel">
+    <h3>Afdrukken</h3>
+    <p class="klein-tekst">12 kaarten per A4, dubbelzijdig, <b>omslaan op lange zijde</b>. Druk af op <b>100 %</b> (niet "passend maken") en test eerst één blad.</p>
+    <div class="rij">
+      <label class="veld">Van kaart <input id="van" inputmode="numeric" maxlength="4" value="1"></label>
+      <label class="veld">Tot kaart <input id="tot" inputmode="numeric" maxlength="4"></label>
+    </div>
+    <button id="druk" class="primair" style="margin-top:12px">Kaarten afdrukken</button>
+    <p id="drukFout" class="fout" role="alert" hidden></p>
+  </div>
+
+  <div class="paneel">
+    <h3>Reservekopie</h3>
+    <div class="rij"><button id="download">Exporteren</button><label class="knop bestand">Importeren<input type="file" id="importeer" accept=".json,application/json"></label></div>
+    <p id="importMelding" class="klein-tekst" role="status" hidden></p>
+    <button type="button" class="klein" id="weg" hidden>Wijzigingen op dit toestel weggooien</button>
+  </div>
 </section>
 </main>
 <div id="vellen"></div>
 <script src="qrcode.js"></script>
+<script src="kaart.js"></script>
+<script src="muziek.js"></script>
+<script src="github.js"></script>
 <script src="beheer.js"></script>
 </body>
 </html>

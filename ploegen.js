@@ -1,31 +1,50 @@
 'use strict';
-/* Spel met ploegen: tijdlijnen, muntjes, beurten en winnaar. */
-const KLEUREN = ['#FF4F8B', '#16C7C0', '#FF9A3D', '#7B5CFF', '#2F80FF', '#1FAE5B'];
+/* Spel met ploegen, in twee soorten:
+   'tijdlijn' = kaarten op volgorde leggen, 'raad' = opdracht van het kleurenrad of de Flying Mic. */
+const KLEUREN = ['#FF4F8B', '#16C7C0', '#FF9A3D', '#9D85FF', '#4C93FF', '#35C274'];
 const SPEL = 'rewind.spel', NAMEN = 'rewind.ploegen';
 let spel = null;
-let opzet = { namen: ['Ploeg 1', 'Ploeg 2'], doel: 7 };
+let opzet = { namen: ['Ploeg 1', 'Ploeg 2'], doel: 7, soort: 'tijdlijn', mic: false };
 try { spel = JSON.parse(localStorage.getItem(SPEL)); } catch {}
 try { opzet = { ...opzet, ...JSON.parse(localStorage.getItem(NAMEN)) }; } catch {}
+if (spel && !spel.soort) spel = null; // spel van een oude versie
 function onthoud() {
   try {
     spel ? localStorage.setItem(SPEL, JSON.stringify(spel)) : localStorage.removeItem(SPEL);
     localStorage.setItem(NAMEN, JSON.stringify(opzet));
   } catch {}
 }
+const isRaad = () => spel.soort === 'raad';
 const ploeg = () => spel.ploegen[spel.beurt];
+const score = p => (isRaad() ? p.punten : p.kaarten.length);
+const totaal = () => Math.max(liedjes?.size || 0, 1);
 function alGespeeld(id) {
   // alles al gehad? dan mogen de kaarten opnieuw
-  return spel.gespeeld.includes(id) && spel.gespeeld.length < liedjes.size;
+  return spel.gespeeld.includes(id) && spel.gespeeld.length < totaal();
 }
 function toonStart() {
   $('verderSpel').hidden = !spel;
-  $('naarScan').classList.toggle('primair', !spel);
   $('startMelding').hidden = true;
 }
 $('verderSpel').onclick = () => toonBord();
 
 /* ---------- opzetten ---------- */
+async function kiesSpel(soort) {
+  if (spel && !confirm('Er loopt nog een spel. Wil je een nieuw spel beginnen?')) return;
+  await geladen;
+  opzet.soort = soort;
+  toonScherm('ploegen');
+  tekenOpzet();
+}
+$('naarTijdlijn').onclick = () => kiesSpel('tijdlijn');
+$('naarRaad').onclick = () => kiesSpel('raad');
 function tekenOpzet() {
+  const raad = opzet.soort === 'raad';
+  $('opzetTitel').textContent = raad ? 'Raad & zing' : 'Tijdlijn';
+  $('opzetUitleg').textContent = raad ? 'Luister, doe de opdracht en verdien een punt.' : 'Luister en leg elk liedje op de juiste plek in de tijd.';
+  $('micRij').hidden = !raad;
+  $('mic').checked = opzet.mic;
+  $('doelTekst').textContent = raad ? 'Punten om te winnen' : 'Kaarten om te winnen';
   $('ploegLijst').replaceChildren(...opzet.namen.map((naam, i) => {
     const rij = document.createElement('div');
     rij.className = 'ploegrij';
@@ -48,24 +67,19 @@ function tekenOpzet() {
     return rij;
   }));
   $('ploegErbij').hidden = opzet.namen.length >= KLEUREN.length;
-  const nodig = (opzet.doel - 1) * opzet.namen.length;
+  const nodig = (opzet.doel - (raad ? 0 : 1)) * opzet.namen.length;
   $('ploegTip').textContent = liedjes && liedjes.size < nodig
-    ? `Je hebt ${liedjes.size} liedjes. Voor dit spel zijn er best minstens ${nodig}, anders komen liedjes terug.` : '';
+    ? `Je hebt ${liedjes.size} liedjes. Met ${nodig} of meer hoor je geen liedjes dubbel.` : '';
 }
+$('mic').onchange = () => { opzet.mic = $('mic').checked; };
 $('ploegErbij').onclick = () => { opzet.namen.push('Ploeg ' + (opzet.namen.length + 1)); tekenOpzet(); };
-$('naarPloegen').onclick = async () => {
-  if (spel && !confirm('Er loopt nog een spel. Wil je een nieuw spel beginnen?')) return;
-  await geladen;
-  toonScherm('ploegen');
-  tekenOpzet();
-};
 keuzeKnoppen($('doelKeuze'), opzet.doel, w => { opzet.doel = w; tekenOpzet(); });
 
 function beginSpel() {
   spel = {
-    doel: opzet.doel, beurt: 0, gespeeld: [],
+    soort: opzet.soort, mic: opzet.soort === 'raad' && opzet.mic, doel: opzet.doel, beurt: 0, gespeeld: [],
     ploegen: opzet.namen.map((n, i) => ({
-      naam: n.trim() || 'Ploeg ' + (i + 1), kleur: KLEUREN[i], munten: 0,
+      naam: n.trim() || 'Ploeg ' + (i + 1), kleur: KLEUREN[i], munten: 0, punten: 0,
       kaarten: [{ jaar: 1965 + Math.floor(Math.random() * 45), titel: 'Startkaart' }],
     })),
   };
@@ -76,42 +90,54 @@ $('beginSpel').onclick = beginSpel;
 $('nogEens').onclick = beginSpel;
 
 /* ---------- bord ---------- */
-function kaartje(k, nieuw) {
+function kaartje(k) {
   const d = document.createElement('div');
-  d.className = 'kaartje' + (nieuw ? ' nieuw' : '');
-  const j = document.createElement('b');
-  j.textContent = k.jaar;
-  const t = document.createElement('small');
-  t.textContent = k.titel;
-  d.append(j, t);
+  d.className = 'kaartje';
+  d.setAttribute('role', 'img');
+  d.setAttribute('aria-label', `${k.jaar}, ${k.titel}`);
+  d.innerHTML = achterkant({ artiest: k.artiest || '', titel: k.titel, jaar: k.jaar, groep: !!k.groep });
   return d;
 }
-function toonBord() {
-  const w = spel.ploegen.find(p => p.kaarten.length >= spel.doel);
-  if (w) return toonWinst(w);
-  $('bordMelding').hidden = true;
+async function toonBord() {
   modus = 'spel';
-  toonScherm('bord');
-  const p = ploeg();
-  $('bord').style.setProperty('--k', p.kleur);
-  $('bordTitel').textContent = p.naam + ' is aan de beurt';
-  $('bordLijn').replaceChildren(...p.kaarten.map(k => kaartje(k)));
+  const w = spel.ploegen.find(p => score(p) >= spel.doel);
+  toonScherm(w ? 'winst' : 'bord');
+  await geladen;
+  if (w) return toonWinst(w);
+  if (!spel || huidig !== 'bord') return;
+  $('bordMelding').hidden = true;
+  const p = ploeg(), raad = isRaad();
+  $('bordTitel').textContent = spel.mic ? 'Klaar voor de volgende?' : p.naam + ' is aan de beurt';
+  $('bordVak').hidden = raad;
+  $('bordLijn').replaceChildren(...(raad ? [] : p.kaarten.map(k => kaartje(k))));
   $('stand').replaceChildren(...spel.ploegen.map((q, i) => {
     const rij = document.createElement('div');
-    rij.className = 'optie' + (i === spel.beurt ? ' nu' : '');
+    rij.className = 'standrij' + (i === spel.beurt && !spel.mic ? ' nu' : '');
     rij.style.setProperty('--k', q.kleur);
+    const kop = document.createElement('div');
+    kop.className = 'optie';
     const naam = document.createElement('span');
     naam.className = 'stip';
     naam.textContent = q.naam;
     const punten = document.createElement('span');
     punten.className = 'punten';
-    punten.textContent = `${q.kaarten.length}/${spel.doel} kaarten · ${q.munten} ${q.munten === 1 ? 'muntje' : 'muntjes'}`;
-    rij.append(naam, punten);
+    punten.textContent = `${score(q)}/${spel.doel}` + (raad ? '' : ` · ${q.munten} ${q.munten === 1 ? 'muntje' : 'muntjes'}`);
+    kop.append(naam, punten);
+    const meter = document.createElement('div');
+    meter.className = 'meter';
+    const vul = document.createElement('i');
+    vul.style.cssText = `width:${score(q) / spel.doel * 100}%;background:${q.kleur}`;
+    meter.append(vul);
+    rij.append(kop, meter);
     return rij;
   }));
 }
+function volgendeBeurt() {
+  if (isRaad()) { markeer(); onthoud(); } // niemand ving de micro
+  toonBord();
+}
 $('spelScan').onclick = () => startScan();
-$('spelVerras').onclick = () => speelWillekeurig(new Set(spel.gespeeld), $('bordMelding'));
+$('spelVerras').onclick = () => speelWillekeurig(new Set(spel.gespeeld), huidig === 'scan' ? $('scanMelding') : $('bordMelding'));
 $('stopSpel').onclick = () => {
   if (!confirm('Spel stoppen? De stand gaat verloren.')) return;
   spel = null;
@@ -119,13 +145,28 @@ $('stopSpel').onclick = () => {
   onthoud();
   toonScherm('start');
 };
+function markeer() {
+  if (spel.gespeeld.length >= totaal()) spel.gespeeld = [];
+  if (!spel.gespeeld.includes(lied.youtubeId)) spel.gespeeld.push(lied.youtubeId);
+}
+function schuifDoor() {
+  // meteen doorschuiven in de opslag, zodat herladen geen tweede kans geeft
+  markeer();
+  spel.vorige = spel.beurt;
+  spel.beurt = (spel.beurt + 1) % spel.ploegen.length;
+  onthoud();
+}
+function beginBeurt() {
+  if (!isRaad()) toonPlaatsen();
+  else if (spel.mic) toonMicro();
+  else $('toon').hidden = false;
+}
 
-/* ---------- kaart in de tijdlijn leggen ---------- */
+/* ---------- tijdlijn: kaart leggen ---------- */
 let plek = null;
 function toonPlaatsen() {
   plek = null;
   const p = ploeg();
-  $('spelen').style.setProperty('--k', p.kleur);
   $('plaatsVraag').textContent = `${p.naam}: waar hoort dit liedje?`;
   $('plaatsen').hidden = false;
   $('leg').hidden = false;
@@ -152,29 +193,38 @@ function toonPlaatsen() {
   }
   $('plaatsLijn').replaceChildren(...delen);
 }
-function markeer() {
-  if (spel.gespeeld.length >= liedjes.size) spel.gespeeld = [];
-  if (!spel.gespeeld.includes(lied.id)) spel.gespeeld.push(lied.id);
-}
 $('leg').onclick = () => {
   if (plek === null) return;
-  const p = ploeg(), voor = p.kaarten[plek - 1]?.jaar ?? -Infinity, na = p.kaarten[plek]?.jaar ?? Infinity;
-  const goed = lied.jaar >= voor && lied.jaar <= na;
-  if (goed) p.kaarten.splice(plek, 0, { jaar: lied.jaar, titel: lied.titel });
-  markeer();
-  // meteen doorschuiven in de opslag, zodat herladen geen tweede kans geeft
-  spel.vorige = spel.beurt;
-  spel.beurt = (spel.beurt + 1) % spel.ploegen.length;
-  onthoud();
   $('plaatsen').hidden = $('leg').hidden = $('overslaan').hidden = true;
+  if (lied.onbekend) { // kaart staat niet in de lijst: het jaar staat op de achterkant
+    $('jaarVraag').hidden = false;
+    $('jaarIn').value = '';
+    $('jaarIn').focus();
+    return;
+  }
+  beoordeel(lied.jaar);
+};
+$('jaarVraag').onsubmit = e => {
+  e.preventDefault();
+  const j = Number($('jaarIn').value);
+  if (!Number.isInteger(j) || j < 1900 || j > 2100) return;
+  $('jaarVraag').hidden = true;
+  lied = { ...lied, onbekend: false, jaar: j, titel: 'Jullie kaart', artiest: '', soloOfGroep: 'solo' };
+  beoordeel(j);
+};
+function beoordeel(jaar) {
+  const p = ploeg(), voor = p.kaarten[plek - 1]?.jaar ?? -Infinity, na = p.kaarten[plek]?.jaar ?? Infinity;
+  const goed = jaar >= voor && jaar <= na;
+  if (goed) p.kaarten.splice(plek, 0, { jaar, titel: lied.titel, artiest: lied.artiest, groep: isGroep(lied) });
+  schuifDoor();
   goed ? effect([523, 659, 784]) : effect([311, 233]);
   navigator.vibrate?.(goed ? [60, 40, 60] : 250);
-  toonAntwoord(regel(goed ? 'uitslagje goed' : 'uitslagje mis', goed ? 'Juist!' : 'Net niet'));
+  toonAntwoord(regel(goed ? 'uitslagje goed' : 'uitslagje mis', goed ? 'Juist! De kaart is van jullie.' : 'Net niet. Volgende keer beter!'));
   $('extra').hidden = false;
   $('extra').disabled = false;
   $('extra').textContent = (vraag ? `${vraag.naam} juist?` : 'Titel en artiest geraden?') + ' +1 muntje';
-  if (p.kaarten.length >= spel.doel) $('volgende').textContent = 'Naar de winnaar';
-};
+  if (score(p) >= spel.doel) $('volgende').textContent = 'Naar de winnaar';
+}
 $('extra').onclick = () => {
   spel.ploegen[spel.vorige].munten++;
   onthoud();
@@ -188,13 +238,63 @@ $('overslaan').onclick = () => {
   onthoud();
   toonBord();
 };
-const volgendeBeurt = () => toonBord();
+
+/* ---------- raad & zing, met of zonder Flying Mic ---------- */
+function toonMicro() {
+  $('micro').hidden = false;
+  $('microVraag').textContent = 'Wie ving de micro?';
+  $('microKeuze').replaceChildren(...spel.ploegen.map((p, i) => {
+    const b = document.createElement('button');
+    b.style.setProperty('--k', p.kleur);
+    b.textContent = p.naam;
+    b.onclick = () => { spel.beurt = i; toonBasis(p); };
+    return b;
+  }));
+  $('volgende').hidden = false;
+  $('volgende').textContent = 'Niemand, volgend liedje';
+  $('volgende').classList.remove('primair');
+}
+function toonBasis(p) {
+  $('volgende').hidden = true;
+  $('volgende').classList.add('primair');
+  $('microVraag').textContent = `${p.naam}: welke opdracht toont de basis?`;
+  $('microKeuze').replaceChildren(...vakken.map(v => {
+    const b = document.createElement('button');
+    b.style.setProperty('--k', v.kleur);
+    b.textContent = v.naam;
+    b.onclick = () => {
+      vraag = v;
+      $('micro').hidden = true;
+      toonOpdracht();
+      $('toon').hidden = false;
+    };
+    return b;
+  }));
+}
+function naAntwoord() {
+  $('volgende').hidden = true;
+  $('volgende').classList.add('primair');
+  $('oordeel').hidden = false;
+  $('gelukt').textContent = `${ploeg().naam}: +1 punt`;
+}
+function geefPunt(goed) {
+  if (goed) ploeg().punten++;
+  schuifDoor();
+  goed ? effect([523, 659, 784]) : effect([311, 233]);
+  navigator.vibrate?.(goed ? [60, 40, 60] : 200);
+  toonBord();
+}
+$('gelukt').onclick = () => geefPunt(true);
+$('mislukt').onclick = () => geefPunt(false);
+
+/* ---------- winnaar ---------- */
 function toonWinst(w) {
-  toonScherm('winst');
   $('winst').style.setProperty('--k', w.kleur);
   $('winnaar').textContent = w.naam;
-  $('winLijn').replaceChildren(...w.kaarten.map(k => kaartje(k)));
-  $('confetti').replaceChildren(...Array.from({ length: 50 }, (_, i) => {
+  $('winVak').hidden = isRaad();
+  $('winTekst').textContent = isRaad() ? `met ${w.punten} punten` : 'met deze tijdlijn';
+  $('winLijn').replaceChildren(...(isRaad() ? [] : w.kaarten.map(k => kaartje(k))));
+  $('confetti').replaceChildren(...Array.from({ length: 60 }, (_, i) => {
     const c = document.createElement('i');
     c.style.cssText = `left:${Math.random() * 100}%;background:${KLEUREN[i % 6]};animation-delay:${Math.random() * 2}s;animation-duration:${2.5 + Math.random() * 2}s`;
     return c;
