@@ -20,7 +20,9 @@ const Themas = (() => {
 
   // decennium: '80s', '90s', '00s'; voor 1960 is het 'Oldies'
   const decennium = jaar => (!jaar ? null : jaar < 1960 ? 'oldies' : String(Math.floor(jaar / 10) % 10) + '0s');
+  let zelfRaden = true; // op de plek van een andere maker kiest die zelf alle thema's
   function raad(l) {
+    if (l.maker || !zelfRaden) return [];
     const t = kaal(l.titel), a = kaal(l.artiest), uit = [];
     const heeft = lijst => lijst.some(x => a.includes(x));
     if (KERST.test(t.trim())) uit.push('kerst');
@@ -95,5 +97,5 @@ const Themas = (() => {
     const { aan, weg, muziek } = await pakketStand();
     return aan ? (await heelPakket()).filter(l => !weg.includes(l.youtubeId)).map(l => (muziek[l.youtubeId] ? { ...l, muziek: muziek[l.youtubeId] } : l)) : [];
   }
-  return { raad, van, alle, past, naam, kleur, kiezer, eigen, pakket, heelPakket, pakketStand, pakketOnline, netjes, decennium };
+  return { nietRaden: () => { zelfRaden = false; }, raad, van, alle, past, naam, kleur, kiezer, eigen, pakket, heelPakket, pakketStand, pakketOnline, netjes, decennium };
 })();

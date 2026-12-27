@@ -1,1 +1,290 @@
-[]
+[
+  {
+    "id": "5001",
+    "youtubeId": "EfkljK5NxqB",
+    "artiest": "Chivv & Diquenza",
+    "titel": "Ewa Ewa",
+    "jaar": 2019,
+    "soloOfGroep": "groep",
+    "kleur": 0
+  },
+  {
+    "id": "5002",
+    "youtubeId": "SQyW53WtADy",
+    "artiest": "LMFAO feat. Lauren Bennett & GoonRock",
+    "titel": "Party Rock Anthem",
+    "jaar": 2011,
+    "soloOfGroep": "groep",
+    "kleur": 0
+  },
+  {
+    "id": "5003",
+    "youtubeId": "JMPxtUXSELC",
+    "artiest": "Lil Kleine feat. Boef",
+    "titel": "Krantenwijk",
+    "jaar": 2017,
+    "soloOfGroep": "groep",
+    "kleur": 0
+  },
+  {
+    "id": "5004",
+    "youtubeId": "Zz5zHXIBlSP",
+    "artiest": "Mauvais Djo",
+    "titel": "Pilé",
+    "jaar": 2025,
+    "soloOfGroep": "solo",
+    "kleur": 0
+  },
+  {
+    "id": "5005",
+    "youtubeId": "yGrZGrjY4a3",
+    "artiest": "Dimitri Vegas, Outsiders & DJ Isaac",
+    "titel": "Face Down Ass Up",
+    "jaar": 2025,
+    "soloOfGroep": "groep",
+    "kleur": 0
+  },
+  {
+    "id": "5006",
+    "youtubeId": "sJuXkmVyZE5",
+    "artiest": "Virtual Zone",
+    "titel": "Zillion Heaven",
+    "jaar": 2022,
+    "soloOfGroep": "solo",
+    "kleur": 1
+  },
+  {
+    "id": "5007",
+    "youtubeId": "YVXphZYPASW",
+    "artiest": "Usher feat. Lil Jon & Ludacris",
+    "titel": "Yeah!",
+    "jaar": 2004,
+    "soloOfGroep": "groep",
+    "kleur": 1
+  },
+  {
+    "id": "5008",
+    "youtubeId": "imEJRyb9yy9",
+    "artiest": "DJ Sad, La Traine & Ninocess feat. Pitroipa",
+    "titel": "Il est marié",
+    "jaar": 2024,
+    "soloOfGroep": "groep",
+    "kleur": 1
+  },
+  {
+    "id": "5009",
+    "youtubeId": "hBfkB4TAWg9",
+    "artiest": "Lil Kleine",
+    "titel": "Drugsprobleem",
+    "jaar": 2026,
+    "soloOfGroep": "solo",
+    "kleur": 1
+  },
+  {
+    "id": "5010",
+    "youtubeId": "XoX3FZkJrD3",
+    "artiest": "Milk Inc.",
+    "titel": "La Vache",
+    "jaar": 1996,
+    "soloOfGroep": "groep",
+    "kleur": 1
+  },
+  {
+    "id": "5011",
+    "youtubeId": "3ps0wNFUIAa",
+    "artiest": "The Killers",
+    "titel": "Mr. Brightside",
+    "jaar": 2003,
+    "soloOfGroep": "groep",
+    "kleur": 2
+  },
+  {
+    "id": "5012",
+    "youtubeId": "MomaFbXZYeW",
+    "artiest": "Don Miguelo",
+    "titel": "Y Que Fue?",
+    "jaar": 2020,
+    "soloOfGroep": "solo",
+    "kleur": 2
+  },
+  {
+    "id": "5013",
+    "youtubeId": "W4uOOCM1umw",
+    "artiest": "Flo Rida feat. T-Pain",
+    "titel": "Low",
+    "jaar": 2007,
+    "soloOfGroep": "groep",
+    "kleur": 2
+  },
+  {
+    "id": "5014",
+    "youtubeId": "D7yaGE3rURH",
+    "artiest": "Mr. Polska, Natte Visstick & Vieze Asbak",
+    "titel": "Polska Jumpstyle",
+    "jaar": 2023,
+    "soloOfGroep": "groep",
+    "kleur": 2
+  },
+  {
+    "id": "5015",
+    "youtubeId": "OssHTNX8cvk",
+    "artiest": "Holy Priest & Netherworld",
+    "titel": "Holy Atlantis",
+    "jaar": 2025,
+    "soloOfGroep": "groep",
+    "kleur": 2
+  },
+  {
+    "id": "5016",
+    "youtubeId": "qDmtk99qYxk",
+    "artiest": "Macklemore & Ryan Lewis feat. Ray Dalton",
+    "titel": "Can’t Hold Us",
+    "jaar": 2011,
+    "soloOfGroep": "groep",
+    "kleur": 3
+  },
+  {
+    "id": "5017",
+    "youtubeId": "JyNJQhpggHy",
+    "artiest": "Sean Paul",
+    "titel": "Temperature",
+    "jaar": 2005,
+    "soloOfGroep": "solo",
+    "kleur": 3
+  },
+  {
+    "id": "5018",
+    "youtubeId": "NHL436wQJy1",
+    "artiest": "DopeNation",
+    "titel": "Kakalika",
+    "jaar": 2025,
+    "soloOfGroep": "groep",
+    "kleur": 3
+  },
+  {
+    "id": "5019",
+    "youtubeId": "mNlFsbmMy4j",
+    "artiest": "Salut C’est Cool",
+    "titel": "Techno toujours pareil",
+    "jaar": 2015,
+    "soloOfGroep": "groep",
+    "kleur": 3
+  },
+  {
+    "id": "5020",
+    "youtubeId": "Oyjd5CvGPNX",
+    "artiest": "Buraka Som Sistema feat. Pongolove",
+    "titel": "Kalemba (Wegue Wegue)",
+    "jaar": 2008,
+    "soloOfGroep": "groep",
+    "kleur": 3
+  },
+  {
+    "id": "5021",
+    "youtubeId": "M9lKPLew8mp",
+    "artiest": "Lil Kleine feat. Ronnie Flex",
+    "titel": "Loterij",
+    "jaar": 2017,
+    "soloOfGroep": "groep",
+    "kleur": 4
+  },
+  {
+    "id": "5022",
+    "youtubeId": "T6dg75wTBdb",
+    "artiest": "Anita Ward",
+    "titel": "Ring My Bell",
+    "jaar": 1979,
+    "soloOfGroep": "solo",
+    "kleur": 4
+  },
+  {
+    "id": "5023",
+    "youtubeId": "kwzjVqZnQKw",
+    "artiest": "Triangle des Bermudes",
+    "titel": "Charger",
+    "jaar": 2025,
+    "soloOfGroep": "groep",
+    "kleur": 4
+  },
+  {
+    "id": "5024",
+    "youtubeId": "5tV86ANWsS9",
+    "artiest": "Dimitri Vegas & Like Mike & Dutch Disorder",
+    "titel": "Heroine",
+    "jaar": 2024,
+    "soloOfGroep": "groep",
+    "kleur": 4
+  },
+  {
+    "id": "5025",
+    "youtubeId": "jsIj6UidnTH",
+    "artiest": "Lil Kleine & Ronnie Flex",
+    "titel": "Drank & Drugs",
+    "jaar": 2015,
+    "soloOfGroep": "groep",
+    "kleur": 5
+  },
+  {
+    "id": "5026",
+    "youtubeId": "GFZoGf3tSLi",
+    "artiest": "B-Brave feat. Sevn Alias",
+    "titel": "One Night Stand",
+    "jaar": 2016,
+    "soloOfGroep": "groep",
+    "kleur": 5
+  },
+  {
+    "id": "5027",
+    "youtubeId": "vBDtTHJ0E9n",
+    "artiest": "Roy Bee",
+    "titel": "Kiss Me Again",
+    "jaar": 2009,
+    "soloOfGroep": "solo",
+    "kleur": 5
+  },
+  {
+    "id": "5028",
+    "youtubeId": "qSPSdE5QhrQ",
+    "artiest": "Jebroer & Outsiders",
+    "titel": "Flitsmeister",
+    "jaar": 2019,
+    "soloOfGroep": "groep",
+    "kleur": 5
+  },
+  {
+    "id": "5029",
+    "youtubeId": "6oMg78USptA",
+    "artiest": "Lil Kleine & Milolaathetlukken",
+    "titel": "Lijntje",
+    "jaar": 2026,
+    "soloOfGroep": "groep",
+    "kleur": 6
+  },
+  {
+    "id": "5030",
+    "youtubeId": "4iILxN0qIfa",
+    "artiest": "Boef",
+    "titel": "Hosselen",
+    "jaar": 2016,
+    "soloOfGroep": "solo",
+    "kleur": 6
+  },
+  {
+    "id": "5031",
+    "youtubeId": "Z7QNiXsXMMT",
+    "artiest": "Mauvais Djo",
+    "titel": "Maladie",
+    "jaar": 2026,
+    "soloOfGroep": "solo",
+    "kleur": 6
+  },
+  {
+    "id": "5032",
+    "youtubeId": "W2VkQy88PPZ",
+    "artiest": "Pitbull feat. Kesha",
+    "titel": "Timber",
+    "jaar": 2013,
+    "soloOfGroep": "groep",
+    "kleur": 6
+  }
+]

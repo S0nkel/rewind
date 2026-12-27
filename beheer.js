@@ -296,7 +296,8 @@ const zelfde = (a, b) => a.length === b.length && a.every(x => b.includes(x));
 const zonderJaar = t => t !== 'oldies' && !/^\d0s$/.test(t); // decennia volgen vanzelf uit het jaartal
 const themasVan = l => Themas.van(l).filter(zonderJaar);
 const VASTE = ['kerst', 'film', 'pop', 'rock', 'dance', 'hiphop', 'soul', 'nl'];
-const themaIds = () => [...new Set(['kerst', ...eigenThemas, ...lijst.flatMap(themasVan), ...VASTE])];
+if (PLEK.id) Themas.nietRaden();
+const themaIds = () => [...new Set([...(PLEK.id ? [] : ['kerst']), ...eigenThemas, ...lijst.flatMap(themasVan), ...(PLEK.id ? [] : VASTE)])];
 function zetThemas(l, t) {
   const n = { ...l };
   zelfde(t, Themas.raad(l)) ? delete n.themas : n.themas = t;
@@ -319,7 +320,7 @@ function tekenKeuze() {
   const leegForm = !$('titel').value && !$('artiest').value;
   const nu = gekozen || (leegForm ? [] : Themas.raad({ titel: $('titel').value, artiest: $('artiest').value }));
   const aan = !gekozen && !bewerkId && vastThema() ? [...new Set([...nu, thema])] : nu;
-  $('themaUitleg').textContent = gekozen ? 'Zelf gekozen' : 'Rewind kiest ze zelf. Tik om te wijzigen.';
+  $('themaUitleg').textContent = PLEK.id ? (themaIds().length ? 'Kies zelf, of laat leeg.' : 'Je hebt er nog geen. Je maakt ze bij je kaarten, met Nieuw thema.') : gekozen ? 'Zelf gekozen' : 'Rewind kiest ze zelf. Tik om te wijzigen.';
   $('themaVak').replaceChildren(...themaIds().map(id => themaKnop(id, null, aan.includes(id), () => {
     gekozen = aan.includes(id) ? aan.filter(x => x !== id) : [...aan, id];
     tekenKeuze();
@@ -331,7 +332,7 @@ const themaNaam = id => (id === 'alles' ? 'Alle kaarten' : id === 'eigen' ? 'Eig
 const opJaar = (a, b) => a.titel.localeCompare(b.titel, 'nl');
 function themaTelling() {
   const tel = new Map(Themas.alle(alles()).map(t => [t.id, t.aantal]));
-  for (const t of ['kerst', ...eigenThemas]) if (!tel.has(t)) tel.set(t, 0);
+  for (const t of [...(PLEK.id ? [] : ['kerst']), ...eigenThemas]) if (!tel.has(t)) tel.set(t, 0);
   const rang = t => (t === 'kerst' ? -2 : Themas.eigen(t) ? -1 : 0);
   return [...tel].sort((a, b) => rang(a[0]) - rang(b[0]));
 }
@@ -358,8 +359,8 @@ function tekenTegels() {
   plus.onclick = () => magDit(nieuwThema);
   const zonder = inThema('zonder').length;
   $('tegels').replaceChildren(
-    ...vak('', tegel('alles', alles().length), ...(zonder ? [tegel('zonder', zonder)] : []), ...tel.filter(([t, n]) => t === 'kerst' && (n || !PLEK.id)).map(([t, n]) => tegel(t, n))),
-    ...vak("Thema's", ...tel.filter(([t]) => t !== 'kerst' && zonderJaar(t)).map(([t, n]) => tegel(t, n)), plus),
+    ...vak('', tegel('alles', alles().length), ...(zonder ? [tegel('zonder', zonder)] : []), ...tel.filter(([t, n]) => t === 'kerst' && !PLEK.id).map(([t, n]) => tegel(t, n))),
+    ...vak("Thema's", ...tel.filter(([t]) => (t !== 'kerst' || PLEK.id) && zonderJaar(t)).map(([t, n]) => tegel(t, n)), plus),
     ...(lijst.length || pakket.length ? vak('Per periode', ...tel.filter(([t]) => !zonderJaar(t)).map(([t, n]) => tegel(t, n))) : []));
 }
 function nieuwThema() {
@@ -371,9 +372,10 @@ function nieuwThema() {
     const naam = inp.value.trim();
     if (!naam || !geladen) return;
     const bestaat = [...themaIds(), 'oldies', '60s', '70s', '80s', '90s', '00s', '10s', '20s'].find(t => Themas.naam(t).toLowerCase() === naam.toLowerCase() || t.toLowerCase() === naam.toLowerCase());
-    if (!bestaat) { eigenThemas.push(naam); bewaarThemas(); }
+    const vast = VASTE.find(t => Themas.naam(t).toLowerCase() === naam.toLowerCase());
+    if (!bestaat) { eigenThemas.push(vast || naam); bewaarThemas(); }
     sluitBlad();
-    toonDeel('thema', bestaat || naam);
+    toonDeel('thema', bestaat || vast || naam);
   };
   toonBlad(f);
   inp.focus();
@@ -410,7 +412,7 @@ $('themaMeer').onclick = () => {
   const id = thema;
   toonBlad(bladTitel(themaNaam(id)), menulijst(
     rij(ICOON.print, 'Druk deze kaarten af', () => { sluitBlad(); toonDeel('print'); zetBron(id); }),
-    Themas.eigen(id) && !['alles', 'eigen'].includes(id) && rij(ICOON.weg, 'Thema verwijderen', () => verwijderThema(id), { klein: 'De liedjes zelf blijven staan', slot: true })));
+    (Themas.eigen(id) || (PLEK.id && zonderJaar(id))) && !['alles', 'eigen', 'zonder'].includes(id) && rij(ICOON.weg, 'Thema verwijderen', () => verwijderThema(id), { klein: 'De liedjes zelf blijven staan', slot: true })));
 };
 function bewaarThemas() { try { localStorage.setItem(opslag('themas'), JSON.stringify(eigenThemas)); } catch {} }
 function verwijderThema(id) {

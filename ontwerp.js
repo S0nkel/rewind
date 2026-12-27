@@ -21,7 +21,11 @@ const Makers = (() => {
       return [o?.muziek && Number(o.muziek) > Number(l.muziek || 0) ? { ...l, muziek: o.muziek } : l];
     });
     const hier = new Set(uit.map(l => l.youtubeId));
-    return uit.concat(online.filter(o => basis && !was.has(o.youtubeId) && !hier.has(o.youtubeId)));
+    const alles = uit.concat(online.filter(o => basis && !was.has(o.youtubeId) && !hier.has(o.youtubeId)));
+    // twee toestellen gaven hetzelfde nummer: de kaart die nog niet online staat, krijgt een nieuw
+    const bezet = new Set(online.map(l => l.id));
+    let hoogste = Math.max(0, ...alles.map(l => Number(l.id) || 0));
+    return alles.map(l => (!daar.has(l.youtubeId) && bezet.has(l.id) ? { ...l, id: String(++hoogste).padStart(4, '0') } : l));
   }
   // alle kaarten van iedereen, aangevuld met wat op dit toestel nog niet online staat
   async function laad() {
