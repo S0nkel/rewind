@@ -137,7 +137,10 @@
     "jaar": 2003,
     "soloOfGroep": "groep",
     "kleur": 2,
-    "muziek": true
+    "muziek": true,
+    "themas": [
+      "Meezingers 🎤"
+    ]
   },
   {
     "id": "5012",
