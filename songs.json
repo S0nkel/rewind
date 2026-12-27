@@ -4,9 +4,12 @@
     "youtubeId": "dQw4w9WgXcQ",
     "startseconde": 0,
     "artiest": "Rick Astley",
-    "titel": "Never Gonna Give You Up",
+    "titel": "Ralph Breaks the Internet (Never Gonna Give You Up)",
     "jaar": 1987,
-    "soloOfGroep": "solo"
+    "soloOfGroep": "solo",
+    "themas": [
+      "film"
+    ]
   },
   {
     "id": "0002",
@@ -34,9 +37,12 @@
     "youtubeId": "Zi_XLOBDo_Y",
     "startseconde": 0,
     "artiest": "Michael Jackson",
-    "titel": "Billie Jean",
+    "titel": "Charlie's Angels (Billie Jean)",
     "jaar": 1983,
-    "soloOfGroep": "solo"
+    "soloOfGroep": "solo",
+    "themas": [
+      "film"
+    ]
   },
   {
     "id": "0005",
@@ -706,7 +712,7 @@
     "startseconde": 0,
     "artiest": "Richard Strauss",
     "titel": "2001: A Space Odyssey (Also sprach Zarathustra)",
-    "jaar": 1968,
+    "jaar": 1896,
     "soloOfGroep": "solo",
     "themas": [
       "pop",
@@ -1436,6 +1442,204 @@
     "soloOfGroep": "solo",
     "themas": [
       "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0124",
+    "youtubeId": "4V90AmXnguw",
+    "startseconde": 0,
+    "artiest": "Michael Jackson",
+    "titel": "13 Going on 30 (Thriller)",
+    "jaar": 1982,
+    "soloOfGroep": "solo",
+    "themas": [
+      "film"
+    ]
+  },
+  {
+    "id": "0125",
+    "youtubeId": "lDK9QqIzhwk",
+    "startseconde": 0,
+    "artiest": "Bon Jovi",
+    "titel": "The Super Mario Bros. Movie (Livin' on a Prayer)",
+    "jaar": 1986,
+    "soloOfGroep": "groep",
+    "themas": [
+      "film"
+    ]
+  },
+  {
+    "id": "0126",
+    "youtubeId": "eH3giaIzONA",
+    "startseconde": 0,
+    "artiest": "Whitney Houston",
+    "titel": "I Wanna Dance With Somebody (Who Loves Me)",
+    "jaar": 1987,
+    "soloOfGroep": "solo",
+    "themas": [
+      "film"
+    ]
+  },
+  {
+    "id": "0127",
+    "youtubeId": "hTWKbfoikeg",
+    "startseconde": 0,
+    "artiest": "Nirvana",
+    "titel": "Black Widow (Smells Like Teen Spirit)",
+    "jaar": 1991,
+    "soloOfGroep": "groep",
+    "themas": [
+      "film"
+    ]
+  },
+  {
+    "id": "0128",
+    "youtubeId": "BMqZIFVYUXw",
+    "startseconde": 0,
+    "artiest": "Guus Meeuwis & Vagant",
+    "titel": "Het is een nacht... (Levensecht)",
+    "jaar": 1995,
+    "soloOfGroep": "solo",
+    "themas": [
+      "film",
+      "nl"
+    ]
+  },
+  {
+    "id": "0129",
+    "youtubeId": "nbmVTIYkbOo",
+    "startseconde": 0,
+    "artiest": "Britney Spears",
+    "titel": "Kung Fu Panda 4 (...Baby One More Time)",
+    "jaar": 1998,
+    "soloOfGroep": "solo",
+    "themas": [
+      "film"
+    ]
+  },
+  {
+    "id": "0130",
+    "youtubeId": "ViwtNLUqkMY",
+    "startseconde": 0,
+    "artiest": "Beyoncé",
+    "titel": "White Chicks (Crazy in Love)",
+    "jaar": 2003,
+    "soloOfGroep": "groep",
+    "themas": [
+      "film"
+    ]
+  },
+  {
+    "id": "0131",
+    "youtubeId": "LOZuxwVk7TU",
+    "startseconde": 0,
+    "artiest": "Britney Spears",
+    "titel": "Promising Young Woman (Toxic)",
+    "jaar": 2003,
+    "soloOfGroep": "solo",
+    "themas": [
+      "film"
+    ]
+  },
+  {
+    "id": "0132",
+    "youtubeId": "oNjQXmoxiQ8",
+    "startseconde": 0,
+    "artiest": "Alphaville",
+    "titel": "Napoleon Dynamite (Forever Young)",
+    "jaar": 1984,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0133",
+    "youtubeId": "Cwkej79U3ek",
+    "startseconde": 0,
+    "artiest": "Vanessa Carlton",
+    "titel": "White Chicks (A Thousand Miles)",
+    "jaar": 2002,
+    "soloOfGroep": "solo",
+    "themas": [
+      "film"
+    ]
+  },
+  {
+    "id": "0134",
+    "youtubeId": "xMaE6toi4mk",
+    "startseconde": 0,
+    "artiest": "The Clash",
+    "titel": "Stranger Things (Should I Stay or Should I Go)",
+    "jaar": 1982,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0135",
+    "youtubeId": "AOPMlIIg_38",
+    "startseconde": 0,
+    "artiest": "Charli XCX",
+    "titel": "The Fault in Our Stars (Boom Clap)",
+    "jaar": 2014,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0136",
+    "youtubeId": "pkCyfBibIbI",
+    "startseconde": 0,
+    "artiest": "Meghan Trainor",
+    "titel": "The Peanuts Movie (Better When I'm Dancin')",
+    "jaar": 2015,
+    "soloOfGroep": "solo",
+    "themas": [
+      "film"
+    ]
+  },
+  {
+    "id": "0137",
+    "youtubeId": "D9G1VOjN_84",
+    "startseconde": 0,
+    "artiest": "Imagine Dragons",
+    "titel": "Arcane (Enemy)",
+    "jaar": 2021,
+    "soloOfGroep": "groep",
+    "themas": [
+      "rock",
+      "film"
+    ]
+  },
+  {
+    "id": "0138",
+    "youtubeId": "JRfuAukYTKg",
+    "startseconde": 0,
+    "artiest": "David Guetta & Sia",
+    "titel": "Pitch Perfect (Titanium)",
+    "jaar": 2011,
+    "soloOfGroep": "groep",
+    "themas": [
+      "dance",
+      "film"
+    ]
+  },
+  {
+    "id": "0139",
+    "youtubeId": "hDU4GB1PTxc",
+    "startseconde": 0,
+    "artiest": "Taylor Swift",
+    "titel": "Toy Story 5 (I Knew It, I Knew You)",
+    "jaar": 2026,
+    "soloOfGroep": "solo",
+    "themas": [
       "film"
     ]
   }
