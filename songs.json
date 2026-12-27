@@ -1811,8 +1811,7 @@
     "artiest": "Katy Perry",
     "titel": "Roar",
     "jaar": 2013,
-    "soloOfGroep": "solo",
-    "themas": []
+    "soloOfGroep": "solo"
   },
   {
     "id": "0158",
@@ -2341,15 +2340,6 @@
     ]
   },
   {
-    "id": "0208",
-    "youtubeId": "qjlVAsvQLM8",
-    "startseconde": 0,
-    "artiest": "Backstreet Boys",
-    "titel": "I Want It That Way",
-    "jaar": 1999,
-    "soloOfGroep": "groep"
-  },
-  {
     "id": "0209",
     "youtubeId": "kIDWgqDBNXA",
     "startseconde": 0,
@@ -2357,18 +2347,6 @@
     "titel": "Genie In A Bottle",
     "jaar": 1999,
     "soloOfGroep": "solo"
-  },
-  {
-    "id": "0210",
-    "youtubeId": "sQgd6MccwZc",
-    "startseconde": 0,
-    "artiest": "Destiny's Child",
-    "titel": "Say My Name",
-    "jaar": 1999,
-    "soloOfGroep": "groep",
-    "themas": [
-      "pop"
-    ]
   },
   {
     "id": "0211",
@@ -2381,5 +2359,708 @@
     "themas": [
       "pop"
     ]
+  },
+  {
+    "id": "0212",
+    "youtubeId": "d73tiBBzvFM",
+    "startseconde": 0,
+    "artiest": "Ace of Base",
+    "titel": "All That She Wants",
+    "jaar": 1992,
+    "soloOfGroep": "groep"
+  },
+  {
+    "id": "0213",
+    "youtubeId": "ZyhrYis509A",
+    "startseconde": 0,
+    "artiest": "Aqua",
+    "titel": "Barbie Girl",
+    "jaar": 1997,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0214",
+    "youtubeId": "Fza-mF31CuQ",
+    "startseconde": 0,
+    "artiest": "Beyoncé ft. Jay-Z",
+    "titel": "Crazy In Love",
+    "jaar": 2003,
+    "soloOfGroep": "groep",
+    "themas": [
+      "hiphop",
+      "pop"
+    ]
+  },
+  {
+    "id": "0215",
+    "youtubeId": "83AOwdfH1Z0",
+    "startseconde": 0,
+    "artiest": "Britney Spears",
+    "titel": "Toxic",
+    "jaar": 2003,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0216",
+    "youtubeId": "aGj-tt1FeHQ",
+    "startseconde": 0,
+    "artiest": "Black Eyed Peas",
+    "titel": "Pump It",
+    "jaar": 2005,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0217",
+    "youtubeId": "0J3vgcE5i2o",
+    "startseconde": 0,
+    "artiest": "Nelly Furtado & Timbaland",
+    "titel": "Promiscuous",
+    "jaar": 2006,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0218",
+    "youtubeId": "wChU2N7Q3GU",
+    "startseconde": 0,
+    "artiest": "Rihanna",
+    "titel": "Don’t Stop the Music",
+    "jaar": 2007,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0219",
+    "youtubeId": "CxPc1Q3-0zc",
+    "startseconde": 0,
+    "artiest": "Flo Rida feat. T-Pain",
+    "titel": "Low",
+    "jaar": 2007,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0220",
+    "youtubeId": "2Abk1jAONjw",
+    "startseconde": 0,
+    "artiest": "Lady Gaga",
+    "titel": "Just Dance",
+    "jaar": 2008,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0221",
+    "youtubeId": "4m1EFMoRFvY",
+    "startseconde": 0,
+    "artiest": "Beyoncé",
+    "titel": "Single Ladies",
+    "jaar": 2008,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0222",
+    "youtubeId": "iWOyfLBYtuU",
+    "startseconde": 0,
+    "artiest": "Florence + The Machine",
+    "titel": "Dog Days Are Over",
+    "jaar": 2008,
+    "soloOfGroep": "groep"
+  },
+  {
+    "id": "0223",
+    "youtubeId": "1Ea8Rj2wQ2w",
+    "startseconde": 0,
+    "artiest": "Lady Gaga",
+    "titel": "Telephone Ft. Beyoncé",
+    "jaar": 2009,
+    "soloOfGroep": "groep"
+  },
+  {
+    "id": "0224",
+    "youtubeId": "1CigMPtm4FM",
+    "startseconde": 0,
+    "artiest": "Adele",
+    "titel": "Rolling in the Deep",
+    "jaar": 2010,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0225",
+    "youtubeId": "czWcyZRAMtk",
+    "startseconde": 0,
+    "artiest": "Shakira",
+    "titel": "Waka Waka (This Time For Africa)",
+    "jaar": 2010,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0226",
+    "youtubeId": "qrjUQQN5ats",
+    "startseconde": 0,
+    "artiest": "Rihanna",
+    "titel": "Only Girl (In The World)",
+    "jaar": 2010,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0227",
+    "youtubeId": "F57P9C4SAW4",
+    "startseconde": 0,
+    "artiest": "Katy Perry",
+    "titel": "California Gurls",
+    "jaar": 2010,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0228",
+    "youtubeId": "suRsxpoAc5w",
+    "startseconde": 0,
+    "artiest": "Maroon 5 ft. Christina Aguilera",
+    "titel": "Moves Like Jagger",
+    "jaar": 2011,
+    "soloOfGroep": "groep"
+  },
+  {
+    "id": "0229",
+    "youtubeId": "OpQFFLBMEPI",
+    "startseconde": 0,
+    "artiest": "P!nk ft. Nate Ruess",
+    "titel": "Just Give Me a Reason",
+    "jaar": 2012,
+    "soloOfGroep": "groep"
+  },
+  {
+    "id": "0230",
+    "youtubeId": "mGksUa9vZoQ",
+    "startseconde": 0,
+    "artiest": "Nicki Minaj",
+    "titel": "Starships",
+    "jaar": 2012,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0231",
+    "youtubeId": "J9abt3xpdDU",
+    "startseconde": 0,
+    "artiest": "Justin Bieber, Nicki Minaj",
+    "titel": "Beauty And A Beat",
+    "jaar": 2012,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0232",
+    "youtubeId": "yY3wc58yo2A",
+    "startseconde": 0,
+    "artiest": "OneRepublic",
+    "titel": "Counting Stars",
+    "jaar": 2013,
+    "soloOfGroep": "groep"
+  },
+  {
+    "id": "0233",
+    "youtubeId": "hHUbLv4ThOo",
+    "startseconde": 0,
+    "artiest": "Pitbull ft. Kesha",
+    "titel": "Timber",
+    "jaar": 2013,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0234",
+    "youtubeId": "Z4A9ZZo_rAE",
+    "startseconde": 0,
+    "artiest": "Taylor Swift",
+    "titel": "Shake It Off",
+    "jaar": 2014,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0235",
+    "youtubeId": "X8HUhFSLnl0",
+    "startseconde": 0,
+    "artiest": "Walk the Moon",
+    "titel": "Shut Up and Dance",
+    "jaar": 2014,
+    "soloOfGroep": "groep"
+  },
+  {
+    "id": "0236",
+    "youtubeId": "3RfeSrrbxPI",
+    "startseconde": 0,
+    "artiest": "Ariana Grande",
+    "titel": "One Last Time",
+    "jaar": 2014,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0237",
+    "youtubeId": "dT2owtxkU8k",
+    "startseconde": 0,
+    "artiest": "Shawn Mendes",
+    "titel": "There's Nothing Holdin' Me Back",
+    "jaar": 2017,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0238",
+    "youtubeId": "qWiuc_f6ewI",
+    "startseconde": 0,
+    "artiest": "Judith",
+    "titel": "i'd love to be in love",
+    "jaar": 2026,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0240",
+    "youtubeId": "PjxbbmzOZcw",
+    "startseconde": 0,
+    "artiest": "Bas Serra",
+    "titel": "All Because Of You",
+    "jaar": 2026,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0241",
+    "youtubeId": "O2HEI0hwtdk",
+    "startseconde": 0,
+    "artiest": "Alex Warren",
+    "titel": "Fever Dream",
+    "jaar": 2026,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0242",
+    "youtubeId": "dYnNCTmUb7k",
+    "startseconde": 0,
+    "artiest": "Dua Lipa",
+    "titel": "Training Season",
+    "jaar": 2024,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0243",
+    "youtubeId": "mQezde_qeXw",
+    "startseconde": 0,
+    "artiest": "sombr",
+    "titel": "Homewrecker",
+    "jaar": 2025,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0244",
+    "youtubeId": "3qiMJt-JBb4",
+    "startseconde": 0,
+    "artiest": "ABBA",
+    "titel": "Dancing Queen",
+    "jaar": 1976,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0245",
+    "youtubeId": "ihUF8pbphbk",
+    "startseconde": 0,
+    "artiest": "Gloria Gaynor",
+    "titel": "I Will Survive",
+    "jaar": 1978,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0246",
+    "youtubeId": "MHi9mKq0slA",
+    "startseconde": 0,
+    "artiest": "Queen",
+    "titel": "Don't Stop Me Now",
+    "jaar": 1979,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0247",
+    "youtubeId": "cIg6odS-fA0",
+    "startseconde": 0,
+    "artiest": "Kool & The Gang",
+    "titel": "Celebration",
+    "jaar": 1980,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0248",
+    "youtubeId": "p3l7fgvrEKM",
+    "startseconde": 0,
+    "artiest": "Gala",
+    "titel": "Freed from desire",
+    "jaar": 1996,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0249",
+    "youtubeId": "e9ehmpnhXIo",
+    "startseconde": 0,
+    "artiest": "Snap!",
+    "titel": "Rhythm Is A Dancer",
+    "jaar": 1992,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0250",
+    "youtubeId": "mOYZaiDZ7BM",
+    "startseconde": 0,
+    "artiest": "Rednex",
+    "titel": "Cotton Eye Joe",
+    "jaar": 1994,
+    "soloOfGroep": "groep"
+  },
+  {
+    "id": "0251",
+    "youtubeId": "6hzrDeceEKc",
+    "startseconde": 0,
+    "artiest": "Oasis",
+    "titel": "Wonderwall",
+    "jaar": 1995,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0252",
+    "youtubeId": "nZXRV4MezEw",
+    "startseconde": 0,
+    "artiest": "Cher",
+    "titel": "Believe",
+    "jaar": 1998,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0253",
+    "youtubeId": "gmWlNI4Zl2s",
+    "startseconde": 0,
+    "artiest": "Britney Spears",
+    "titel": "Oops!... I Did It Again",
+    "jaar": 2000,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0254",
+    "youtubeId": "8WYHDfJDPDc",
+    "startseconde": 0,
+    "artiest": "Nelly ft. Kelly Rowland",
+    "titel": "Dilemma",
+    "jaar": 2002,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0255",
+    "youtubeId": "RqIRp4QE-1k",
+    "startseconde": 0,
+    "artiest": "OutKast",
+    "titel": "Hey Ya!",
+    "jaar": 2003,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0256",
+    "youtubeId": "GxBSyx85Kp8",
+    "startseconde": 0,
+    "artiest": "Usher",
+    "titel": "Yeah!",
+    "jaar": 2004,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0257",
+    "youtubeId": "3gOHvDP_vCs",
+    "startseconde": 0,
+    "artiest": "Justin Timberlake",
+    "titel": "SexyBack",
+    "jaar": 2006,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0258",
+    "youtubeId": "5glDAaCaazc",
+    "startseconde": 0,
+    "artiest": "Daft Punk ft. Pharrell Williams",
+    "titel": "Get Lucky",
+    "jaar": 2013,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0259",
+    "youtubeId": "W8FUmkw3a4U",
+    "startseconde": 0,
+    "artiest": "Mark Ronson ft. Bruno Mars",
+    "titel": "Uptown Funk",
+    "jaar": 2014,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0260",
+    "youtubeId": "ki0Ocze98U8",
+    "startseconde": 0,
+    "artiest": "Drake",
+    "titel": "One Dance",
+    "jaar": 2016,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0261",
+    "youtubeId": "liTfD88dbCo",
+    "startseconde": 0,
+    "artiest": "Ed Sheeran",
+    "titel": "Shape of You",
+    "jaar": 2017,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0262",
+    "youtubeId": "RJN6rxTefiQ",
+    "startseconde": 0,
+    "artiest": "Suzan & Freek",
+    "titel": "Als Het Avond Is",
+    "jaar": 2018,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0263",
+    "youtubeId": "vlxGlUvC604",
+    "startseconde": 0,
+    "artiest": "Billie Eilish",
+    "titel": "Bad Guy",
+    "jaar": 2019,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0264",
+    "youtubeId": "BwX8OS4cegU",
+    "startseconde": 0,
+    "artiest": "The Weeknd",
+    "titel": "Blinding Lights",
+    "jaar": 2019,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0265",
+    "youtubeId": "kPa7bsKwL-c",
+    "startseconde": 0,
+    "artiest": "Lady Gaga & Bruno Mars",
+    "titel": "Die With A Smile",
+    "jaar": 2024,
+    "soloOfGroep": "groep"
+  },
+  {
+    "id": "0266",
+    "youtubeId": "y4zdDXPYo0I",
+    "startseconde": 0,
+    "artiest": "Coldplay",
+    "titel": "Viva la Vida",
+    "jaar": 2008,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0267",
+    "youtubeId": "kJQP7kiw5Fk",
+    "startseconde": 0,
+    "artiest": "Luis Fonsi",
+    "titel": "Despacito",
+    "jaar": 2017,
+    "soloOfGroep": "groep"
+  },
+  {
+    "id": "0268",
+    "youtubeId": "sQgd6MccwZc",
+    "startseconde": 0,
+    "artiest": "Destiny's Child",
+    "titel": "Say My Name",
+    "jaar": 1999,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0269",
+    "youtubeId": "iRYvuS9OxdA",
+    "startseconde": 0,
+    "artiest": "Amy Macdonald",
+    "titel": "This is the Life",
+    "jaar": 2007,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0270",
+    "youtubeId": "I7HahVwYpwo",
+    "startseconde": 0,
+    "artiest": "The Black Eyed Peas",
+    "titel": "Meet Me Halfway",
+    "jaar": 2009,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0271",
+    "youtubeId": "KlyXNRrsk4A",
+    "startseconde": 0,
+    "artiest": "Katy Perry",
+    "titel": "Last Friday Night (T.G.I.F.)",
+    "jaar": 2010,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0272",
+    "youtubeId": "J80uHQ87N1E",
+    "startseconde": 0,
+    "artiest": "Carly Rae Jepsen",
+    "titel": "Call Me Maybe",
+    "jaar": 2011,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0273",
+    "youtubeId": "8UVNT4wvIGY",
+    "startseconde": 0,
+    "artiest": "Gotye",
+    "titel": "Somebody That I Used To Know (feat. Kimbra)",
+    "jaar": 2011,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0274",
+    "youtubeId": "kYtGl1dX5qI",
+    "startseconde": 0,
+    "artiest": "will.i.am",
+    "titel": "Scream & Shout ft. Britney Spears",
+    "jaar": 2012,
+    "soloOfGroep": "groep"
+  },
+  {
+    "id": "0275",
+    "youtubeId": "aFgRSNs7PB0",
+    "startseconde": 0,
+    "artiest": "Jessie J, Ariana Grande & Nicki Minaj",
+    "titel": "Bang Bang",
+    "jaar": 2014,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0276",
+    "youtubeId": "c8zq4kAn_O0",
+    "startseconde": 0,
+    "artiest": "sombr",
+    "titel": "back to friends",
+    "jaar": 2025,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0277",
+    "youtubeId": "UYCg6NBiXMI",
+    "startseconde": 0,
+    "artiest": "Shawn Mendes",
+    "titel": "Stitches",
+    "jaar": 2015,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0278",
+    "youtubeId": "A3TKxux17ZA",
+    "startseconde": 0,
+    "artiest": "Charlie Puth",
+    "titel": "We Don't Talk Anymore",
+    "jaar": 2016,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0279",
+    "youtubeId": "-RJSbO8UZVY",
+    "startseconde": 0,
+    "artiest": "5 Seconds of Summer",
+    "titel": "Youngblood",
+    "jaar": 2018,
+    "soloOfGroep": "groep"
+  },
+  {
+    "id": "0280",
+    "youtubeId": "QYh6mYIJG2Y",
+    "startseconde": 0,
+    "artiest": "Ariana Grande",
+    "titel": "7 rings",
+    "jaar": 2019,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0281",
+    "youtubeId": "NTpbbQUBbuo",
+    "startseconde": 0,
+    "artiest": "Hozier",
+    "titel": "Too Sweet",
+    "jaar": 2024,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0282",
+    "youtubeId": "gPCCYMeXin0",
+    "startseconde": 0,
+    "artiest": "Meghan Trainor",
+    "titel": "Made You Look",
+    "jaar": 2022,
+    "soloOfGroep": "solo"
   }
 ]
