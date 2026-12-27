@@ -841,7 +841,10 @@
     "artiest": "Bruno Mars",
     "titel": "When I Was Your Man",
     "jaar": 2012,
-    "soloOfGroep": "solo"
+    "soloOfGroep": "solo",
+    "themas": [
+      "Meezingers 🎤"
+    ]
   },
   {
     "id": "5071",
@@ -849,7 +852,10 @@
     "artiest": "Adele",
     "titel": "Set Fire to the Rain",
     "jaar": 2011,
-    "soloOfGroep": "solo"
+    "soloOfGroep": "solo",
+    "themas": [
+      "Meezingers 🎤"
+    ]
   },
   {
     "id": "5072",
@@ -868,7 +874,10 @@
     "artiest": "Bruno Mars",
     "titel": "Grenade",
     "jaar": 2010,
-    "soloOfGroep": "solo"
+    "soloOfGroep": "solo",
+    "themas": [
+      "Meezingers 🎤"
+    ]
   },
   {
     "id": "5074",
