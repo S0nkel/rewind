@@ -460,7 +460,8 @@
     "soloOfGroep": "solo",
     "themas": [
       "Nederlandse nummers 🇳🇱"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "5037",
@@ -472,7 +473,8 @@
     "themas": [
       "Nederlandse nummers 🇳🇱"
     ],
-    "kleur": 3
+    "kleur": 3,
+    "muziek": true
   },
   {
     "id": "5038",
@@ -496,7 +498,8 @@
     "themas": [
       "Nederlandse nummers 🇳🇱"
     ],
-    "kleur": 0
+    "kleur": 0,
+    "muziek": true
   },
   {
     "id": "5040",
@@ -508,7 +511,8 @@
     "themas": [
       "Nederlandse nummers 🇳🇱"
     ],
-    "kleur": 1
+    "kleur": 1,
+    "muziek": true
   },
   {
     "id": "5041",
@@ -520,7 +524,8 @@
     "themas": [
       "Nederlandse nummers 🇳🇱"
     ],
-    "kleur": 2
+    "kleur": 2,
+    "muziek": true
   },
   {
     "id": "5042",
