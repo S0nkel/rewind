@@ -560,6 +560,13 @@ $('online').onsubmit = async e => {
   }
   publiceer(false);
 };
+const verstuurd = new Map(); // muziek die al bij GitHub ligt maar nog niet in een kaartenlijst staat
+async function neemOver(daar) { // intussen vanaf een ander toestel gewijzigd: samenvoegen
+  if (gelijk(daar, online)) return;
+  lijst = structuredClone(Makers.voeg(daar, lijst, online));
+  online = daar;
+  bewaarConcept(); teken();
+}
 async function publiceer(vanzelf) {
   if (bezig) return;
   bezig = true;
@@ -572,29 +579,33 @@ async function publiceer(vanzelf) {
   toonCloud('bezig', 'Bezig met je Rewind-kaarten naar de cloud te uploaden…');
   try {
     meld('Controleren…');
-    const daar = await GitHub.leesLijst(PLEK.songs);
-    if (!gelijk(daar, online)) { // intussen vanaf een ander toestel gewijzigd: samenvoegen
-      lijst = structuredClone(Makers.voeg(daar, lijst, online));
-      online = daar;
-      bewaarConcept(); teken();
-    }
+    await neemOver(await GitHub.leesLijst(PLEK.songs));
     // één wachtwoord voor alles: het moet passen op wat al in de kluis zit
     const bestaand = online.concat(andere).find(l => l.muziek);
     if (muziek.length && bestaand && ww !== Muziek.wachtwoord()) {
       try { await Muziek.haal(bestaand.youtubeId, ww); }
       catch (x) { throw new Error(x.message === 'wachtwoord' ? 'Dit is niet het familiewachtwoord dat je eerder koos.' : 'Het wachtwoord kon niet gecontroleerd worden. Probeer het binnen enkele minuten opnieuw.'); }
     }
-    // per 15 liedjes: lukt het halverwege niet, dan blijft wat al online staat bewaard
-    for (let i = 0; !i || i < muziek.length; i += 15) {
-      const groep = muziek.slice(i, i + 15), versie = new Map(groep.map(l => [l.youtubeId, l.muziek ? Number(l.muziek) + 1 : true]));
-      const bestanden = groep.map(l => ({ pad: Muziek.pad(l.youtubeId), bytes: () => Muziek.versleutel(l.youtubeId, ww) }));
-      const begin = structuredClone(lijst), beginStand = structuredClone(pakketStand);
-      const nieuw = lijst.map(l => (versie.has(l.youtubeId) ? { ...l, muziek: versie.get(l.youtubeId) } : l));
-      const stand = structuredClone(pakketStand);
-      for (const l of groep) if (l.pakket) stand.muziek[l.youtubeId] = versie.get(l.youtubeId);
-      bestanden.push({ pad: PLEK.songs, bytes: new TextEncoder().encode(JSON.stringify(nieuw, null, 2) + '\n') });
-      if (!gelijk(stand, pakketOnline)) bestanden.push({ pad: 'pakket.json', bytes: new TextEncoder().encode(JSON.stringify(stand) + '\n') });
-      await GitHub.zetOnline(bestanden, 'Kaarten bijgewerkt via Rewind', n => {
+    // per 5 liedjes: lukt het halverwege niet, dan blijft wat al online staat bewaard
+    for (let i = 0; !i || i < muziek.length; i += 5) {
+      const groep = muziek.slice(i, i + 5);
+      const bestanden = groep.map(l => {
+        const id = l.youtubeId, wat = Muziek.info.get(id), al = verstuurd.get(id); // na een fout hoeft hetzelfde bestand niet opnieuw
+        return { pad: Muziek.pad(id), bytes: () => Muziek.versleutel(id, ww), sha: al && al.wat === wat && al.ww === ww ? al.sha : '', klaar: sha => verstuurd.set(id, { sha, wat, ww }) };
+      });
+      let begin, beginStand, nieuw, stand;
+      await GitHub.zetOnline(bestanden, async kop => {
+        await neemOver(await GitHub.leesLijst(PLEK.songs, kop));
+        begin = structuredClone(lijst); beginStand = structuredClone(pakketStand);
+        const nu = new Map(lijst.concat(pakket).map(l => [l.youtubeId, l.muziek]));
+        const versie = new Map(groep.map(l => [l.youtubeId, nu.get(l.youtubeId) ? Number(nu.get(l.youtubeId)) + 1 : true]));
+        nieuw = lijst.map(l => (versie.has(l.youtubeId) ? { ...l, muziek: versie.get(l.youtubeId) } : l));
+        stand = structuredClone(pakketStand);
+        for (const l of groep) if (l.pakket) stand.muziek[l.youtubeId] = versie.get(l.youtubeId);
+        const uit = [{ pad: PLEK.songs, bytes: new TextEncoder().encode(JSON.stringify(nieuw, null, 2) + '\n') }];
+        if (!gelijk(stand, pakketOnline)) uit.push({ pad: 'pakket.json', bytes: new TextEncoder().encode(JSON.stringify(stand) + '\n') });
+        return uit;
+      }, 'Kaarten bijgewerkt via Rewind', n => {
         const t = muziek.length && `Muziek online zetten: ${Math.min(i + n, muziek.length)} van ${muziek.length}. Laat dit scherm open…`;
         meld(t || 'Uploaden…');
         if (t) toonCloud('bezig', t);
