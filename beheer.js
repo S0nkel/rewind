@@ -1,10 +1,28 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const SLEUTEL = 'rewind.concept', BASIS = 'rewind.basis';
+/* Op wiens plek zijn we? Staat in het adres (?plek=lille) en wordt op dit toestel onthouden. */
+const PLEK = (() => {
+  let id = new URLSearchParams(location.search).get('plek');
+  try { id === null ? id = localStorage.getItem('rewind.plek') : localStorage.setItem('rewind.plek', id); } catch {}
+  return Makers.vind(id);
+})();
+Slot.zetPlek(PLEK.id);
+const opslag = wat => Makers.sleutel(PLEK.id, wat);
+const SLEUTEL = opslag('concept'), BASIS = opslag('basis');
+let andere = []; // kaarten van de andere makers
+for (const vak of document.querySelectorAll('.plekken')) vak.replaceChildren(...Makers.lijst.map(m => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = m.naam;
+  b.value = m.id;
+  b.setAttribute('aria-pressed', String(m === PLEK));
+  b.onclick = () => { if (m !== PLEK) location.replace(`${location.pathname}?plek=${m.id || 'familie'}${location.hash.startsWith('#print') ? '#print' : ''}`); };
+  return b;
+}));
 let lijst = [], online = [], bewerkId = null, sleutelNu = '', geladen = false;
 let pakket = [], pakketStand = { aan: true, weg: [] }, pakketOnline = { aan: true, weg: [] }; // het startpakket met bekende liedjes
 let deel = 'kaarten', thema = '', eigenThemas = [], gekozen = null; // open pagina, open thema, zelfgemaakte thema's, keuze in het formulier (null = Rewind raadt)
-try { eigenThemas = JSON.parse(localStorage.getItem('rewind.themas')) || []; } catch {}
+try { eigenThemas = JSON.parse(localStorage.getItem(opslag('themas'))) || []; } catch {}
 
 const I = d => `<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
 const ICOON = {
@@ -66,7 +84,27 @@ function rij(icoon, tekst, doe, opt = {}) {
 const menulijst = (...rijen) => { const n = maak('div', 'menulijst'); n.append(...rijen.filter(Boolean)); return n; };
 
 /* ---------- slot: kijken en afdrukken mag iedereen, aanpassen enkel met het wachtwoord ---------- */
+function tekenWelkom() { // een eigen begroeting op de plek van een andere maker
+  const w = $('welkom'), open = Slot.isOpen(), eigen = Slot.eigenaar();
+  for (const v of document.querySelectorAll('.plekken')) v.hidden = eigen; // wie met het eigen wachtwoord binnen is, ziet enkel de eigen plek
+  $('nieuweKaart').hidden = !!PLEK.id && !open;
+  $('plakLijst').hidden = !open;
+  w.hidden = !PLEK.id;
+  if (!PLEK.id) return;
+  $('plekTitel').textContent = eigen ? 'Mijn kaarten' : 'Kaarten van ' + PLEK.naam;
+  const n = lijst.length, tekst = maak('div'), waaier = maak('div', 'welkomkaarten');
+  waaier.setAttribute('aria-hidden', 'true');
+  const toon = n ? lijst.slice(-3) : [{ artiest: 'Jouw artiest', titel: 'Jouw liedje', jaar: new Date().getFullYear(), kleur: 0 }, { artiest: 'Jouw artiest', titel: 'Jouw liedje', jaar: 2010, kleur: 1 }];
+  waaier.append(...toon.map(l => { const s = maak('span'); s.innerHTML = rug(l); return s; }));
+  if (!n) { const s = maak('span'); s.innerHTML = kaartVoor('rewind', PLEK.id, { kleur: 1 }); waaier.append(s); }
+  tekst.append(maak('h3', '', open && !eigen ? `De plek van ${PLEK.naam}` : `Dag ${PLEK.naam}`),
+    maak('p', '', !open ? 'Dit is jouw eigen plek, met jouw kaarten.' : !n ? 'Kies een liedje, en je kaart met QR-code is meteen klaar.' : `${n} ${n === 1 ? 'kaart' : 'kaarten'} gemaakt.`));
+  w.replaceChildren(waaier, tekst);
+  if (!open) { const b = maak('button', 'primair groot', 'Open mijn plek'); b.onclick = () => magDit(() => {}); w.append(b); }
+  else if (lijst.some(Muziek.kan)) { const a = maak('a', 'knop', 'Speel met deze kaarten'); a.href = `./?van=${PLEK.id}#offline`; w.append(a); }
+}
 function tekenSlot() {
+  tekenWelkom();
   $('slotKnop').innerHTML = Slot.isOpen() ? ICOON.open : ICOON.slot;
   $('slotKnop').setAttribute('aria-label', Slot.isOpen() ? 'Aanpassen vergrendelen' : 'Aanpassen ontgrendelen');
   $('slotKnop').setAttribute('aria-pressed', String(Slot.isOpen()));
@@ -78,7 +116,7 @@ function magDit(doe) {
   cas.innerHTML = Cas.svg('denk');
   inp.type = 'password'; inp.id = 'slotWoord'; inp.placeholder = 'Wachtwoord'; inp.autocomplete = 'current-password'; inp.setAttribute('aria-label', 'Wachtwoord');
   fout.hidden = true; fout.setAttribute('role', 'alert');
-  f.append(cas, bladTitel('Even het wachtwoord'), maak('p', 'klein-tekst', 'Bekijken en afdrukken mag iedereen. Liedjes aanpassen kan enkel met het wachtwoord. Dit toestel onthoudt het.'), inp, fout, ok);
+  f.append(cas, bladTitel(PLEK.id ? `Dag ${PLEK.naam}` : 'Even het wachtwoord'), maak('p', 'klein-tekst', PLEK.id ? 'Vul je wachtwoord in. Dit toestel onthoudt het.' : 'Bekijken en afdrukken mag iedereen. Liedjes aanpassen kan enkel met het wachtwoord. Dit toestel onthoudt het.'), inp, fout, ok);
   f.onsubmit = async e => {
     e.preventDefault();
     ok.disabled = true;
@@ -94,7 +132,7 @@ $('slotKnop').onclick = () => { if (!Slot.isOpen()) return magDit(() => toast('J
 function maker(open) { if (open) { if (!$('maker').open) $('maker').showModal(); $('maker').scrollTop = 0; } else if ($('maker').open) $('maker').close(); }
 
 const code = l => Muziek.code(l.youtubeId); // het veld youtubeId is de vaste sleutel van de kaart
-const rug = (l, o) => achterkant({ artiest: l.artiest, titel: l.titel, jaar: l.jaar, groep: l.soloOfGroep === 'groep' }, o);
+const rug = (l, o) => kaartAchter({ ...l, groep: l.soloOfGroep === 'groep' }, PLEK.id, o), voor = (l, o) => kaartVoor(code(l), PLEK.id, { ...o, kleur: Verloop.kleur(l) });
 const gelijk = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // ook muziek bij het startpakket, en een bestand dat je door een ander verving
 const teUploaden = () => alles().filter(l => Muziek.heeft(l.youtubeId) && (!l.muziek || Muziek.info.get(l.youtubeId).nieuw));
@@ -104,7 +142,7 @@ const merkMuziek = () => { pakket = pakket.map(({ muziek, ...l }) => (pakketStan
 function bewaarConcept() {
   try {
     gelijk(lijst, online) ? localStorage.removeItem(SLEUTEL) : localStorage.setItem(SLEUTEL, JSON.stringify(lijst));
-    localStorage.setItem(BASIS, JSON.stringify(online.map(l => l.youtubeId)));
+    localStorage.setItem(BASIS, JSON.stringify(online));
   } catch {}
   $('weg').hidden = gelijk(lijst, online);
   toonStand();
@@ -122,39 +160,59 @@ function toonStand() {
   $('vergeet').hidden = !GitHub.heeftSleutel();
 }
 function vrijId() {
-  const hoogste = Math.max(0, ...lijst.map(l => Number(l.id)), ...online.map(l => Number(l.id)));
+  const hoogste = Math.max(PLEK.nummers, ...lijst.map(l => Number(l.id)), ...online.map(l => Number(l.id)));
   return String(hoogste + 1).padStart(4, '0');
 }
 /* ---------- formulier met voorbeeld ---------- */
 function toonVoorbeeld() {
   const jaar = Number($('jaar').value);
   const l = {
-    youtubeId: sleutelNu,
+    youtubeId: sleutelNu, ...(kleurNu !== null && { kleur: kleurNu }),
     artiest: $('artiest').value.trim() || 'Artiest', titel: $('titel').value.trim() || 'Titel',
     jaar: jaar >= 1000 && jaar <= 9999 ? jaar : new Date().getFullYear(), soloOfGroep: $('soloOfGroep').value,
   };
-  $('vbVoor').innerHTML = voorkant(code(l));
+  $('vbVoor').innerHTML = voor(l);
   $('vbAchter').innerHTML = rug(l);
 }
 $('form').oninput = () => { toonVoorbeeld(); if (!gekozen) tekenKeuze(); };
+let kleurNu = null; // null = Rewind kiest
+function tekenKleuren() {
+  const auto = Verloop.kleur({ youtubeId: sleutelNu });
+  $('kleurVak').replaceChildren(...Verloop.KLEUREN.map(([naam, k], i) => {
+    const b = maak('button');
+    b.type = 'button';
+    b.style.setProperty('--k', k);
+    b.setAttribute('aria-label', naam);
+    b.setAttribute('aria-pressed', String(i === (kleurNu ?? auto)));
+    b.onclick = () => { kleurNu = i; tekenKleuren(); toonVoorbeeld(); };
+    return b;
+  }));
+}
+$('kleurVeld').hidden = PLEK.ontwerp !== 'verloop';
 function leeg() {
   bewerkId = gekozen = null;
   sleutelNu = Muziek.nieuweSleutel(); // zo toont het voorbeeld meteen de echte QR-code
   $('form').reset();
   $('kop').textContent = 'Nieuw liedje';
+  $('nogEen').hidden = false;
   maker(false);
   $('fout').hidden = true;
   $('bestandTekst').textContent = 'Mag ook later.';
+  kleurNu = null;
+  tekenKleuren();
   toonVoorbeeld();
   tekenKeuze();
 }
 function bewerk(l) {
   bewerkId = l.id;
   sleutelNu = l.youtubeId;
+  kleurNu = Number.isInteger(l.kleur) ? l.kleur : null;
+  tekenKleuren();
   $('bestandTekst').textContent = Muziek.zonder(l) ? 'Mag ook later.' : 'Er is al muziek gekoppeld. Kies enkel iets als je ze wilt vervangen.';
   for (const k of ['titel', 'artiest', 'jaar', 'soloOfGroep']) $(k).value = l[k];
   gekozen = Array.isArray(l.themas) ? [...l.themas] : null;
   tekenKeuze();
+  $('nogEen').hidden = true;
   $('kop').textContent = 'Liedje wijzigen';
   $('fout').hidden = true;
   toonVoorbeeld();
@@ -180,14 +238,58 @@ $('form').onsubmit = async e => {
   const th = keuze();
   if (gekozen && !zelfde(th, Themas.raad(nieuw))) nieuw.themas = th;
   if (oud?.muziek) nieuw.muziek = oud.muziek;
+  if (kleurNu !== null) nieuw.kleur = kleurNu;
   if (bestand) {
     if (bestand.size > 40e6) return meld('Dit muziekbestand is te groot. Kies een mp3 of m4a van minder dan 40 MB.');
     try { await Muziek.bewaarBestand(id, bestand); } catch { return meld('Het muziekbestand kon niet bewaard worden. Is er nog vrije ruimte?'); }
   }
   if (eigen) lijst = lijst.map(l => (l.id === oud.id ? nieuw : l)); else lijst.push(nieuw);
-  leeg(); bewaarConcept(); teken();
+  const nog = e.submitter === $('nogEen');
+  leeg(); bewaarConcept(); teken(); tekenWelkom();
+  if (nog) { maker(true); $('artiest').focus({ preventScroll: true }); }
   toast(oud ? 'Aangepast.' : bestand ? `${titel} is klaar om te spelen.` : `${titel} is toegevoegd. De muziek koppel je wanneer je wilt.`);
 };
+
+/* ---------- veel liedjes tegelijk: één per regel, artiest - titel - jaar ---------- */
+function leesRegels(tekst) {
+  const goed = [], fout = [];
+  for (const r of tekst.split('\n').map(x => x.trim()).filter(Boolean)) {
+    const m = /^(.+?)(?:\s+[-–—]\s+|\s*[\t;]\s*)(.+?)[\s,;(–—-]+(\d{4})\)?$/.exec(r), jaar = m && Number(m[3]);
+    m && jaar >= 1000 && jaar <= 2100 ? goed.push({ artiest: m[1], titel: m[2], jaar }) : fout.push(r);
+  }
+  return { goed, fout };
+}
+$('plakLijst').onclick = () => magDit(() => {
+  if (!geladen) return;
+  const f = maak('form'), vak = maak('textarea'), uitleg = maak('p', 'klein-tekst'), ok = maak('button', 'primair groot');
+  vak.id = 'plakVak'; vak.rows = 7; vak.placeholder = 'The Killers - Mr. Brightside - 2003\nVirtual Zone - Zillion Heaven - 2022';
+  vak.setAttribute('aria-label', 'Liedjes, één per regel');
+  uitleg.setAttribute('role', 'status');
+  const kijk = () => {
+    const { goed, fout } = leesRegels(vak.value);
+    ok.disabled = !goed.length;
+    ok.textContent = goed.length ? `Maak ${goed.length} ${goed.length === 1 ? 'kaart' : 'kaarten'}` : 'Maak kaarten';
+    uitleg.textContent = fout.length ? `Dit lukt nog niet: ${fout[0]}` : 'Zet elk liedje op een nieuwe regel, met een streepje tussen artiest, titel en jaar.';
+  };
+  vak.oninput = kijk;
+  f.append(bladTitel('Meerdere liedjes tegelijk'), uitleg, vak, ok);
+  f.onsubmit = e => {
+    e.preventDefault();
+    const sleutel = l => (l.artiest + '|' + l.titel).toLowerCase(), al = new Set(alles().map(sleutel));
+    const { goed, fout } = leesRegels(vak.value);
+    let n = 0;
+    for (const l of goed) {
+      if (al.has(sleutel(l))) continue;
+      al.add(sleutel(l)); n++;
+      lijst.push({ id: vrijId(), youtubeId: Muziek.nieuweSleutel(), ...l, soloOfGroep: /&|\b(feat|ft|en|and)\b/i.test(l.artiest) ? 'groep' : 'solo' });
+    }
+    bewaarConcept(); teken(); tekenWelkom();
+    if (fout.length) { vak.value = fout.join('\n'); kijk(); } else sluitBlad();
+    const dubbel = goed.length - n;
+    toast(`${n} ${n === 1 ? 'kaart' : 'kaarten'} gemaakt.${dubbel ? ` ${dubbel} bestond${dubbel === 1 ? '' : 'en'} al.` : ''}`);
+  };
+  kijk(); toonBlad(f); vak.focus();
+});
 
 /* ---------- thema's ---------- */
 const zelfde = (a, b) => a.length === b.length && a.every(x => b.includes(x));
@@ -256,9 +358,9 @@ function tekenTegels() {
   plus.onclick = () => magDit(nieuwThema);
   const zonder = inThema('zonder').length;
   $('tegels').replaceChildren(
-    ...vak('', tegel('alles', alles().length), ...(zonder ? [tegel('zonder', zonder)] : []), ...tel.filter(([t]) => t === 'kerst').map(([t, n]) => tegel(t, n))),
+    ...vak('', tegel('alles', alles().length), ...(zonder ? [tegel('zonder', zonder)] : []), ...tel.filter(([t, n]) => t === 'kerst' && (n || !PLEK.id)).map(([t, n]) => tegel(t, n))),
     ...vak("Thema's", ...tel.filter(([t]) => t !== 'kerst' && zonderJaar(t)).map(([t, n]) => tegel(t, n)), plus),
-    ...vak('Per periode', ...tel.filter(([t]) => !zonderJaar(t)).map(([t, n]) => tegel(t, n))));
+    ...(lijst.length || pakket.length ? vak('Per periode', ...tel.filter(([t]) => !zonderJaar(t)).map(([t, n]) => tegel(t, n))) : []));
 }
 function nieuwThema() {
   const f = maak('form'), inp = maak('input'), ok = maak('button', 'primair groot', 'Maak thema');
@@ -310,7 +412,7 @@ $('themaMeer').onclick = () => {
     rij(ICOON.print, 'Druk deze kaarten af', () => { sluitBlad(); toonDeel('print'); zetBron(id); }),
     Themas.eigen(id) && !['alles', 'eigen'].includes(id) && rij(ICOON.weg, 'Thema verwijderen', () => verwijderThema(id), { klein: 'De liedjes zelf blijven staan', slot: true })));
 };
-function bewaarThemas() { try { localStorage.setItem('rewind.themas', JSON.stringify(eigenThemas)); } catch {} }
+function bewaarThemas() { try { localStorage.setItem(opslag('themas'), JSON.stringify(eigenThemas)); } catch {} }
 function verwijderThema(id) {
   if (!confirm(`Thema "${themaNaam(id)}" verwijderen? De liedjes zelf blijven staan.`)) return;
   lijst = lijst.map(l => (l.themas?.includes(id) ? zetThemas(l, l.themas.filter(x => x !== id)) : l));
@@ -330,7 +432,7 @@ function tekenPakket() {
 function zetPakket(stand) {
   pakketStand = stand;
   merkMuziek();
-  try { gelijk(stand, pakketOnline) ? localStorage.removeItem('rewind.pakket') : localStorage.setItem('rewind.pakket', JSON.stringify(stand)); } catch {}
+  if (PLEK.pakket) try { gelijk(stand, pakketOnline) ? localStorage.removeItem('rewind.pakket') : localStorage.setItem('rewind.pakket', JSON.stringify(stand)); } catch {}
   tekenPakket(); teken(); toonStand();
 }
 const haalUitPakket = l => zetPakket({ ...pakketStand, weg: [...new Set([...pakketStand.weg, l.youtubeId])] });
@@ -360,7 +462,7 @@ const zoekIn = (kaarten, z) => kaarten.filter(l => `${l.titel} ${l.artiest} ${l.
 const leegTekst = t => maak('p', 'klein-tekst midden', t);
 function kaartMenu(l) {
   const beeld = maak('div', 'voorbeeld'), v = maak('div'), a = maak('div'), th = maak('div', 'themas vlagjes');
-  v.innerHTML = voorkant(code(l)); a.innerHTML = rug(l);
+  v.innerHTML = voor(l); a.innerHTML = rug(l);
   beeld.append(a, v);
   th.append(...Themas.van(l).map(t => maak('span', 'vlag', themaNaam(t))));
   const vast = vastThema() ? thema : '', eigen = Muziek.heeft(l.youtubeId) || !!l.muziek;
@@ -370,7 +472,7 @@ function kaartMenu(l) {
     eigen && rij(ICOON.speel, 'Beluister', () => beluister(l, testvak)),
     rij(ICOON.noot, eigen ? 'Kies een ander muziekbestand' : 'Muziek koppelen', () => kiesMuziek(l), eigen ? {} : { klein: 'Kies een mp3 of m4a van dit toestel' }),
     rij(ICOON.beeld, 'Bewaar als afbeelding', () => toonBlad(bladTitel('Bewaar als afbeelding'), menulijst(
-      rij(ICOON.beeld, 'Voorkant', () => bewaarPng(voorkant(code(l)), l, 'voorkant')),
+      rij(ICOON.beeld, 'Voorkant', () => bewaarPng(voor(l), l, 'voorkant')),
       rij(ICOON.beeld, 'Achterkant', () => bewaarPng(rug(l), l, 'achterkant')),
       rij(ICOON.beeld, 'Enkel de QR-code', () => bewaarPng(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 354 354" width="100%" height="100%"><rect width="354" height="354" fill="#fff"/>${qrSvg(code(l), 38, 38, 278)}</svg>`, l, 'qr'))))),
     rij(ICOON.wijzig, 'Wijzig liedje of thema\'s', () => { sluitBlad(); bewerk(l); }, { slot: true }),
@@ -383,7 +485,7 @@ function kaartMenu(l) {
     }, { slot: true, klasse: 'gevaar' })));
 }
 function teken() {
-  $('nieuweKaart').hidden = false;
+  $('nieuweKaart').hidden = !!PLEK.id && !Slot.isOpen();
   if (deel === 'kaarten') {
     const z = $('zoek').value.trim();
     $('tegels').hidden = $('meer').hidden = !!z;
@@ -419,10 +521,10 @@ $('online').onsubmit = async e => {
   knopje.disabled = true;
   try {
     meldOnline('Controleren…');
-    const daar = await GitHub.leesLijst();
+    const daar = await GitHub.leesLijst(PLEK.songs);
     if (!gelijk(daar, online)) throw new Error('Er is intussen iets anders online gezet. Exporteer eventueel je kaarten en herlaad de pagina.');
     // één wachtwoord voor alles: het moet passen op wat al in de kluis zit
-    const bestaand = online.find(l => l.muziek);
+    const bestaand = online.concat(andere).find(l => l.muziek);
     if (muziek.length && bestaand && ww !== Muziek.wachtwoord()) {
       try { await Muziek.haal(bestaand.youtubeId, ww); }
       catch (x) { throw new Error(x.message === 'wachtwoord' ? 'Dit is niet het familiewachtwoord dat je eerder koos.' : 'Het wachtwoord kon niet gecontroleerd worden. Probeer het binnen enkele minuten opnieuw.'); }
@@ -434,7 +536,7 @@ $('online').onsubmit = async e => {
       const nieuw = lijst.map(l => (versie.has(l.youtubeId) ? { ...l, muziek: versie.get(l.youtubeId) } : l));
       const stand = structuredClone(pakketStand);
       for (const l of groep) if (l.pakket) stand.muziek[l.youtubeId] = versie.get(l.youtubeId);
-      bestanden.push({ pad: 'songs.json', bytes: new TextEncoder().encode(JSON.stringify(nieuw, null, 2) + '\n') });
+      bestanden.push({ pad: PLEK.songs, bytes: new TextEncoder().encode(JSON.stringify(nieuw, null, 2) + '\n') });
       if (!gelijk(stand, pakketOnline)) bestanden.push({ pad: 'pakket.json', bytes: new TextEncoder().encode(JSON.stringify(stand) + '\n') });
       await GitHub.zetOnline(bestanden, 'Kaarten bijgewerkt via Rewind', n => meldOnline(muziek.length ? `Muziek online zetten: ${Math.min(i + n, muziek.length)} van ${muziek.length}. Laat dit scherm open…` : 'Uploaden…'));
       if (groep.length) { Muziek.zetWachtwoord(ww); await Muziek.staatOnline(groep.map(l => l.youtubeId)); }
@@ -465,7 +567,7 @@ function download(naam, blob) {
   a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 }
-$('download').onclick = () => geladen && download('songs.json', new Blob([JSON.stringify(lijst, null, 2) + '\n'], { type: 'application/json' }));
+$('download').onclick = () => geladen && download(PLEK.songs, new Blob([JSON.stringify(lijst, null, 2) + '\n'], { type: 'application/json' }));
 $('importeer').onchange = async () => {
   const f = $('importeer').files[0];
   $('importeer').value = '';
@@ -479,7 +581,8 @@ $('importeer').onchange = async () => {
       const jaar = Number(x.jaar);
       if (!/^[\w-]{11}$/.test(x.youtubeId) || !x.titel || !x.artiest || !Number.isInteger(jaar)) continue;
       if (lijst.some(l => l.youtubeId === x.youtubeId)) continue;
-      lijst.push({ id: vrijId(), youtubeId: x.youtubeId, artiest: String(x.artiest), titel: String(x.titel), jaar, soloOfGroep: x.soloOfGroep === 'groep' ? 'groep' : 'solo',
+      // een kaart van iemand anders krijgt hier een eigen QR-code
+      lijst.push({ id: vrijId(), youtubeId: andere.some(l => l.youtubeId === x.youtubeId) ? Muziek.nieuweSleutel() : x.youtubeId, ...(Number.isInteger(x.kleur) && { kleur: x.kleur }), artiest: String(x.artiest), titel: String(x.titel), jaar, soloOfGroep: x.soloOfGroep === 'groep' ? 'groep' : 'solo',
         ...(Array.isArray(x.themas) && { themas: x.themas.filter(t => typeof t === 'string').map(t => t.slice(0, 24)) }) });
       n++;
     }
@@ -501,7 +604,8 @@ async function fontCss() {
     const data = await new Promise(ok => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(b); });
     return `@font-face{font-family:'${naam}';font-weight:${gewicht};src:url(${data})}`;
   };
-  return (await Promise.all([haal('Bricolage Grotesque', '200 800', 'bricolage-grotesque-latin-opsz-normal.woff2'), haal('Poppins', '700', 'poppins-latin-700-normal.woff2')])).join('');
+  return (await Promise.all([haal('Bricolage Grotesque', '200 800', 'bricolage-grotesque-latin-opsz-normal.woff2'), haal('Poppins', '700', 'poppins-latin-700-normal.woff2'),
+    ...(PLEK.ontwerp === 'verloop' ? [haal('Open Sans', '700', 'open-sans-latin-700-normal.woff2'), haal('Open Sans', '400;font-style:italic', 'open-sans-latin-400-italic.woff2')] : [])])).join('');
 }
 async function bewaarPng(beeld, l, soort) {
   lettertypes ||= fontCss();
@@ -548,7 +652,7 @@ function tekenDruk() {
   $('drukPeriode').replaceChildren(...bronnen.filter(periode).map(chip));
   telDruk();
   const k = drukLijst().slice(0, 3);
-  $('drukVoorbeeld').innerHTML = k.length ? `<div>${voorkant(code(k[0]))}</div><div>${rug(k[0])}</div>` : '';
+  $('drukVoorbeeld').innerHTML = k.length ? `<div>${voor(k[0])}</div><div>${rug(k[0])}</div>` : '';
 }
 function telDruk() {
   const n = drukKeuze().length, bladen = Math.ceil(n / 12);
@@ -561,17 +665,19 @@ $('van').oninput = $('tot').oninput = telDruk;
 
 /* Safari drukt doorschijnende kleurverlopen af als harde vlakken. Daarom wordt de achtergrond van het
    kaartontwerp één keer omgezet in een foto; de QR-code en het logo blijven haarscherp. */
-let achtergrond = null;
+let achtergrond = null, verlopen = null;
 const VERLOOP = /<rect width="630" height="630" fill="#17122E"\/>(?:<radialGradient.*?<\/radialGradient><circle [^>]*\/>)+/;
-async function maakAchtergrond() {
+async function maakFoto(inhoud) {
   const img = new Image();
-  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 630" width="1488" height="1488">${VERLOOP.exec(voorkant('rewind', { rond: false }))[0]}</svg>`);
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 630" width="1488" height="1488">${inhoud}</svg>`);
   await img.decode();
   const c = maak('canvas');
   c.width = c.height = 1488; // 63 mm op 600 dpi
   c.getContext('2d').drawImage(img, 0, 0, 1488, 1488);
   return c.toDataURL('image/jpeg', .95);
 }
+const maakAchtergrond = () => maakFoto(VERLOOP.exec(voorkant('rewind', { rond: false }))[0]);
+const maakVerlopen = () => Promise.all(Verloop.KLEUREN.map((_, i) => maakFoto(Verloop.vlak(i))));
 // zelfde voor de driehoekjes achteraan: doorschijnend wit wordt één volle, lichtere kleur
 const drukAchter = l => rug(l, { rond: false }).replace(/(<rect width="630" height="630" fill="#)([0-9a-f]{6})("\/><g) opacity="\.24" fill="#FFFFFF" stroke="#FFFFFF"/i, (_, a, kleur, b) => {
   const licht = '#' + kleur.match(/../g).map(x => Math.round(parseInt(x, 16) * .76 + 255 * .24).toString(16).padStart(2, '0')).join('');
@@ -585,11 +691,13 @@ $('druk').onclick = async () => {
   $('druk').textContent = 'Even klaarmaken…';
   try {
     await lettersKlaar;
-    const foto = await (achtergrond ||= maakAchtergrond());
+    const eigen = PLEK.ontwerp === 'verloop', foto = eigen ? await (verlopen ||= maakVerlopen()) : await (achtergrond ||= maakAchtergrond());
+    const achter = eigen ? l => `<img src="${foto[Verloop.kleur(l)]}" alt="">` + rug(l, { rond: false, kaal: true }) : drukAchter;
+    const voorzijde = eigen ? l => voor(l, { rond: false }) : l => drukVoor(l, foto);
     const vellen = [];
     for (let i = 0; i < keuze.length; i += 12) {
-      const groep = keuze.slice(i, i + 12), ruggen = groep.map(drukAchter);
-      vellen.push(maakVel(groep.map(l => drukVoor(l, foto))));
+      const groep = keuze.slice(i, i + 12), ruggen = groep.map(achter);
+      vellen.push(maakVel(groep.map(voorzijde)));
       // achterkanten per rij spiegelen, zodat ze achter de juiste voorkant komen
       while (ruggen.length % 3) ruggen.push('');
       const om = [];
@@ -600,7 +708,7 @@ $('druk').onclick = async () => {
     await Promise.all([...$('vellen').querySelectorAll('img')].map(i => i.decode().catch(() => {})));
     window.print();
   } catch {
-    achtergrond = null;
+    achtergrond = verlopen = null;
     $('drukFout').textContent = 'Het afdrukken kon niet starten. Probeer het nog eens.';
     $('drukFout').hidden = false;
   }
@@ -672,33 +780,32 @@ function kiesMuziek(l) {
   };
   inp.click();
 }
-const lettersKlaar = Promise.all(["800 56px 'Bricolage Grotesque'", "700 44px 'Bricolage Grotesque'", "700 60px Poppins"].map(f => document.fonts.load(f))).catch(() => {});
+const lettersKlaar = Promise.all(["800 56px 'Bricolage Grotesque'", "700 44px 'Bricolage Grotesque'", "700 60px Poppins", "700 42px 'Open Sans'", "italic 400 41px 'Open Sans'"].map(f => document.fonts.load(f))).catch(() => {});
 (async () => {
   await lettersKlaar;
   leeg();
   try {
     // met sleutel rechtstreeks uit GitHub, zodat je altijd de allerlaatste versie bewerkt
-    online = GitHub.heeftSleutel() ? await GitHub.leesLijst().catch(() => null) : null;
+    online = GitHub.heeftSleutel() ? await GitHub.leesLijst(PLEK.songs).catch(() => null) : null;
     if (!online) {
-      const r = await fetch('songs.json', { cache: 'no-cache' });
+      const r = await fetch(PLEK.songs, { cache: 'no-cache' });
       if (!r.ok) throw 0;
       online = await r.json();
     }
   } catch { return $('tegels').replaceChildren(leegTekst('De kaarten konden niet geladen worden. Controleer je internet en herlaad de pagina.')); }
   let concept = null;
   try { concept = JSON.parse(localStorage.getItem(SLEUTEL)); } catch {}
-  lijst = Array.isArray(concept) ? concept : structuredClone(online);
-  if (concept) { // kaarten die intussen vanaf een ander toestel online kwamen, niet verliezen
-    let basis = null;
-    try { basis = JSON.parse(localStorage.getItem(BASIS)); } catch {}
-    for (const o of online) if (basis && !basis.includes(o.youtubeId) && !lijst.some(l => l.youtubeId === o.youtubeId)) lijst.push(o);
-  }
-  [pakket, pakketStand, pakketOnline] = await (async () => {
+  let basis = null;
+  try { basis = JSON.parse(localStorage.getItem(BASIS)); } catch {}
+  lijst = structuredClone(Makers.voeg(online, concept, basis));
+  andere = (await Promise.all(Makers.lijst.filter(m => m !== PLEK).map(m => fetch(m.songs, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : [])).catch(() => [])))).flat();
+  if (!PLEK.pakket) { pakket = []; pakketStand = Themas.netjes({ aan: false }); pakketOnline = structuredClone(pakketStand); $('pakketVak').hidden = true; }
+  else [pakket, pakketStand, pakketOnline] = await (async () => {
     const daar = Themas.netjes(GitHub.heeftSleutel() && await GitHub.leesLijst('pakket.json').catch(() => null) || await Themas.pakketOnline());
     return [await Themas.heelPakket(), await Themas.pakketStand(daar), daar];
   })();
   merkMuziek();
-  if (gelijk(pakketStand, pakketOnline)) try { localStorage.removeItem('rewind.pakket'); } catch {}
+  if (PLEK.pakket && gelijk(pakketStand, pakketOnline)) try { localStorage.removeItem('rewind.pakket'); } catch {}
   await Muziek.klaar;
   for (const l of lijst) await Muziek.verhuis(l.id, l.youtubeId).catch(() => {});
   $('ww').value = Muziek.wachtwoord();

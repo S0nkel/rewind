@@ -49,6 +49,7 @@ function tekenOpzet() {
   $('volgordeKeuze').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String((opzet.volgorde === 'rad') === (b.value === '1'))));
   $('volgordeTekst').textContent = opzet.volgorde === 'rad' ? 'Omgekeerd: het rad kiest eerst je opdracht, dan speelt de muziek.' : 'Origineel: de muziek speelt, je drukt af, en dan kiest het rad je opdracht.';
   $('themaTekst').textContent = themaNamen(opzet.themas);
+  Makers.kiezer($('themaKeuze'), () => { opzet.themas = []; tekenOpzet(); });
   Themas.kiezer($('themaKeuze'), speelbaar([]), opzet.themas, t => { opzet.themas = t; $('themaTekst').textContent = themaNamen(t); tip(); });
   $('mic').checked = opzet.mic;
   $('doelTekst').textContent = raad ? 'Punten om te winnen' : 'Kaarten om te winnen';
@@ -209,7 +210,7 @@ $('jaarVraag').onsubmit = e => {
 function beoordeel(jaar) {
   const p = ploeg(), voor = p.kaarten[plek - 1]?.jaar ?? -Infinity, na = p.kaarten[plek]?.jaar ?? Infinity;
   const goed = net = jaar >= voor && jaar <= na;
-  if (goed) p.kaarten.splice(plek, 0, { jaar, titel: lied.titel, artiest: lied.artiest, groep: isGroep(lied) });
+  if (goed) p.kaarten.splice(plek, 0, { jaar, titel: lied.titel, artiest: lied.artiest, groep: isGroep(lied), ...(lied.maker && { maker: lied.maker, kleur: lied.kleur }) });
   schuifDoor();
   goed ? effect([523, 659, 784]) : effect([311, 233]);
   navigator.vibrate?.(goed ? [60, 40, 60] : 250);
@@ -328,6 +329,8 @@ function toonWinst(w) {
   onthoud();
 }
 // het menu op de beheerpagina verwijst rechtstreeks naar een pagina
+const vanLink = new URLSearchParams(location.search).get('van');
+if (vanLink) { Makers.kies(vanLink); opzet.themas = []; history.replaceState(null, '', location.pathname + location.hash); }
 const doel = location.hash.slice(1);
 if (doel) history.replaceState(null, '', location.pathname);
 if (['muziek', 'regels', 'instellingen', 'offline'].includes(doel)) toonScherm(doel); else { kleed('start'); toonStart(); }

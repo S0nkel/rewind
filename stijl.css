@@ -1,3 +1,7 @@
+@font-face { font-family: 'Open Sans'; font-weight: 700; font-style: normal; font-display: swap; src: url(open-sans-latin-700-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC; }
+@font-face { font-family: 'Open Sans'; font-weight: 700; font-style: normal; font-display: swap; src: url(open-sans-latin-ext-700-normal.woff2) format('woff2'); unicode-range: U+0100-02AF, U+1E00-1EFF; }
+@font-face { font-family: 'Open Sans'; font-weight: 400; font-style: italic; font-display: swap; src: url(open-sans-latin-400-italic.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC; }
+@font-face { font-family: 'Open Sans'; font-weight: 400; font-style: italic; font-display: swap; src: url(open-sans-latin-ext-400-italic.woff2) format('woff2'); unicode-range: U+0100-02AF, U+1E00-1EFF; }
 @font-face { font-family: 'Poppins'; font-weight: 700; font-display: swap; src: url(poppins-latin-700-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC; }
 @font-face { font-family: 'Poppins'; font-weight: 700; font-display: swap; src: url(poppins-latin-ext-700-normal.woff2) format('woff2'); unicode-range: U+0100-02AF, U+1E00-1EFF; }
 @font-face { font-family: 'Bricolage Grotesque'; font-weight: 200 800; font-display: swap; src: url(bricolage-grotesque-latin-opsz-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC; }
@@ -279,3 +283,10 @@ dialog .vast { position: sticky; bottom: calc(-20px - env(safe-area-inset-bottom
 }
 
 .lied .zondermuziek { font-weight: 700; } .tegenwicht { width: 48px; flex: none; } .keuze small { display: inline; white-space: nowrap; overflow-wrap: normal; flex: none; color: inherit; opacity: .7; margin-left: 4px; } .melding button { display: block; margin-top: 10px; }
+.kleuren { display: grid; grid-template-columns: repeat(7, minmax(0, 48px)); gap: 6px; } .kleuren button { width: 100%; min-height: 0; height: auto; aspect-ratio: 1; padding: 0; border-radius: 50%; background: linear-gradient(var(--k), #F5F8FF); border: 1px solid var(--lijn); } .kleuren button[aria-pressed=true] { outline: 3px solid var(--inkt); outline-offset: 2px; }
+.plekken { grid-auto-flow: column; }
+.welkom { background: #000; color: #fff; border-radius: 28px; padding: 22px 20px 20px; display: flex; flex-direction: column; gap: 14px; text-align: center; overflow: hidden; } .welkom h3 { font-size: 1.7rem; color: inherit; } .welkom p { color: #D9D9E3; }
+.welkomkaarten { display: flex; justify-content: center; padding: 6px 0; } .welkomkaarten span { width: 116px; height: 116px; margin: 0 -13px; filter: drop-shadow(0 4px 10px rgba(0,0,0,.45)); } .welkomkaarten span:first-child:not(:only-child) { rotate: -8deg; } .welkomkaarten span:last-child:not(:only-child) { rotate: 8deg; } .welkomkaarten span:nth-child(2):not(:last-child) { z-index: 1; translate: 0 -6px; }
+.plekknop { flex-direction: column; gap: 0; background: #000; color: #fff; padding: 14px 20px; } .plekknop small { color: #D9D9E3; font-weight: 400; }
+#plakVak { width: 100%; font: inherit; color: inherit; background: var(--veld); border: 1px solid var(--lijn); border-radius: 18px; padding: 14px; resize: vertical; } .vast:has(#nogEen:not([hidden])) { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; } .vast .fout { grid-column: 1 / -1; } #nogEen { border-radius: 99px; }
+.wiens { margin-bottom: 12px; }

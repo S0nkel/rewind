@@ -17,12 +17,15 @@
 <body class="metbalk beheer">
 <main>
 <section id="deel-kaarten">
-  <header><a class="rond" href="./#instellingen" aria-label="Terug"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2>Kaarten en thema's</h2><button class="rond" id="slotKnop" aria-label="Aanpassen ontgrendelen"></button></header>
+  <header><a class="rond" href="./#instellingen" aria-label="Terug"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2 id="plekTitel">Kaarten en thema's</h2><button class="rond" id="slotKnop" aria-label="Aanpassen ontgrendelen"></button></header>
   <div class="openstaand" id="openstaand" hidden><span id="openTekst">Nog niet online</span><button class="klein" id="naarDelen">Zet online</button></div>
+  <div class="keuze breed plekken" role="group" aria-label="Wiens kaarten"></div>
+  <div class="welkom" id="welkom" hidden></div>
   <div class="werkbalk">
   <button class="primair groot" id="nieuweKaart"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nieuw liedje</button>
   <input id="zoek" type="search" placeholder="Zoek in alle liedjes" aria-label="Zoek een liedje">
   </div>
+  <button id="plakLijst">Meerdere liedjes tegelijk</button>
   <div id="tegels" class="deel"></div>
   <div id="zoekLijst" class="kaartlijst" hidden></div>
   <nav class="menulijst" id="meer" aria-label="Meer">
@@ -44,6 +47,7 @@
 
 <section id="deel-print" hidden>
   <header><button class="rond" id="printTerug" aria-label="Terug"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Kaarten afdrukken</h2></header>
+  <div class="keuze breed plekken" role="group" aria-label="Wiens kaarten"></div>
   <div class="tweeluik">
     <div class="deel">
       <h3>Welke kaarten wil je?</h3>
@@ -90,7 +94,7 @@
       <button type="button" class="klein" id="vergeet">Sleutel van dit toestel wissen</button>
     </details>
   </div>
-  <div class="paneel">
+  <div class="paneel" id="pakketVak">
     <h3>Startpakket</h3>
     <p class="klein-tekst" id="pakketTekst"></p>
     <button type="button" id="pakketKnop"></button>
@@ -123,9 +127,10 @@
       <label class="veld">Zanger <select id="soloOfGroep"><option value="solo">Solo</option><option value="groep">Groep of duet</option></select></label>
     </div>
     <div class="voorbeeld" aria-label="Voorbeeld van de kaart"><div id="vbVoor"></div><div id="vbAchter"></div></div>
+    <div class="veld" id="kleurVeld" hidden><span>Kleur <small>Voor- en achterkant passen altijd bij elkaar.</small></span><div id="kleurVak" class="kleuren" role="group" aria-label="Kleur van de kaart"></div></div>
     <div class="veld"><span>Thema's <small id="themaUitleg"></small></span><div id="themaVak" class="themas"></div></div>
     <label class="veld"><span>Muziekbestand <small id="bestandTekst">Mag ook later.</small></span><input id="bestand" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg"></label>
-    <div class="vast"><p id="fout" class="fout" role="alert" hidden></p><button class="primair groot" id="bewaarKnop">Bewaren</button></div>
+    <div class="vast"><p id="fout" class="fout" role="alert" hidden></p><button class="primair groot" id="bewaarKnop">Bewaren</button><button type="submit" id="nogEen" hidden>En nog een</button></div>
   </form>
 </dialog>
 
@@ -133,6 +138,7 @@
 <div id="vellen"></div>
 <script src="qrcode.js"></script>
 <script src="kaart.js"></script>
+<script src="ontwerp.js"></script>
 <script src="muziek.js"></script>
 <script src="github.js"></script>
 <script src="themas.js"></script>

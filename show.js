@@ -228,14 +228,14 @@ const Show = (() => {
     const f = maak('div', 'flip');
     f.setAttribute('role', 'img');
     f.setAttribute('aria-label', `${l.artiest}, ${l.titel}, ${l.jaar}, ${l.groep ? 'groep' : 'solo'}`);
-    f.innerHTML = `<div>${voorkant(Muziek.code(l.id))}</div><div>${achterkant(l)}</div>`;
+    f.innerHTML = `<div>${kaartVoor(Muziek.code(l.id), l.maker, { kleur: l.kleur })}</div><div>${kaartAchter(l, l.maker)}</div>`;
     return f;
   }
   function kaartje(k) {
     const d = maak('div', 'kaartje');
     d.setAttribute('role', 'img');
     d.setAttribute('aria-label', `${k.jaar}, ${k.titel}`);
-    d.innerHTML = achterkant({ artiest: k.artiest || '', titel: k.titel, jaar: k.jaar, groep: !!k.groep });
+    d.innerHTML = kaartAchter({ ...k, artiest: k.artiest || '', groep: !!k.groep }, k.maker);
     return d;
   }
   return { maak, golven, VAKKEN, tekenRad, effect, klank, rodeKnop, plons, confetti, klassement, vlucht, MICRO, flipKaart, kaartje, rustig };

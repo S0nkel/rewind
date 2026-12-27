@@ -211,8 +211,8 @@ const Kamer = (() => {
     function ronde() {
       const l = kiesLied();
       S.ronde++;
-      S.geheim = { id: l.youtubeId, artiest: l.artiest, titel: l.titel, jaar: l.jaar, groep: l.soloOfGroep === 'groep' };
-      Object.assign(S, { lied: { id: S.geheim.id }, skips: [], druk: null, micro: null, houder: null, rad: null, gok: null, stemmen: {}, antwoord: null, uitslag: null, plek: null });
+      S.geheim = { id: l.youtubeId, artiest: l.artiest, titel: l.titel, jaar: l.jaar, groep: l.soloOfGroep === 'groep', ...(l.maker && { maker: l.maker, kleur: l.kleur }) };
+      Object.assign(S, { lied: { id: S.geheim.id, ...(l.maker && { maker: l.maker, kleur: l.kleur }) }, skips: [], druk: null, micro: null, houder: null, rad: null, gok: null, stemmen: {}, antwoord: null, uitslag: null, plek: null });
       if (tijdlijn()) {
         for (let i = 0; i < S.ploegen.length; i++) {
           S.beurt = (S.beurt + 1) % S.ploegen.length;

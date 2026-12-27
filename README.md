@@ -11,6 +11,7 @@ Nederlandstalig muziekkaartspel voor privégebruik. Alleen statische bestanden, 
 - `slot.js`: wachtwoord voor het aanpassen. Bekijken en afdrukken is vrij. Dit houdt enkel nieuwsgierigen tegen; online zetten kan alleen met een GitHub-sleutel.
 - `beginscherm.js`: tip en uitleg om Rewind op het beginscherm te zetten
 - `kaart.js`: het kaartontwerp. Niet aanpassen.
+- `ontwerp.js`: wie er kaarten maakt en het tweede kaartontwerp (kleurverloop). Elke maker heeft een eigen lijst, zoals `songs-lille.json`, en een eigen plek op de kaartenpagina (`beheer.html?plek=lille`). Het wachtwoord van de beheerder opent elke plek.
 - `songs.json`: de kaarten. Elke kaart heeft een vaste sleutel van 11 tekens (veld `youtubeId`, een naam uit een vorige versie). De QR-code bevat `rewind:k:<sleutel>`; de oudere codes `rewind:yt:<sleutel>:0` en `rewind:0001` blijven werken.
 - `muziek-<sleutel>.bin`: de muziek bij een kaart, versleuteld met het familiewachtwoord (AES-256-GCM, sleutel via PBKDF2)
 - `uitleg.mp4` (Tijdlijn), `raad.mp4`, `tv.mp4` en `promo.mp4`, elk met een `.jpg` als voorbeeld: de video's met Cas, met zelfgemaakte achtergrondmuziek
@@ -20,5 +21,5 @@ Samen spelen loopt via drie gratis openbare MQTT-servers tegelijk (EMQX, HiveMQ,
 Lokaal testen: `python3 -m http.server 8000` en open http://localhost:8000
 (de camera werkt alleen via localhost of https).
 
-Bibliotheken: jsQR (Apache-2.0), qrcode-generator (MIT). Lettertypes: Poppins en Bricolage Grotesque (SIL OFL 1.1, zie `LICENSE-lettertypes.txt`).
+Bibliotheken: jsQR (Apache-2.0), qrcode-generator (MIT). Lettertypes: Poppins, Bricolage Grotesque en Open Sans (SIL OFL 1.1, zie `LICENSE-lettertypes.txt`).
 Stem in de video's: ElevenLabs (Eric, eleven_v3). Muziekklanken: GeneralUser GS van S. Christian Collins.

@@ -12,13 +12,13 @@ const samen = new URLSearchParams(location.search).get('soort') === 'samen';
 /* ---------- liedjes ---------- */
 let lijst = [];
 const geladen = (async () => {
-  const eigen = await fetch('songs.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => []);
+  const eigen = await Makers.laad().catch(() => []);
   const m = new Map((await Themas.pakket()).map(l => [l.youtubeId, l]));
-  eigen.concat(lees('rewind.concept', [])).forEach(l => m.set(l.youtubeId, l));
+  eigen.forEach(l => m.set(l.youtubeId, l));
   lijst = [...m.values()];
   await Muziek.klaar;
 })();
-const letters = Promise.all(["800 56px 'Bricolage Grotesque'", "700 44px 'Bricolage Grotesque'", '700 60px Poppins'].map(f => document.fonts.load(f))).catch(() => {});
+const letters = Promise.all(["800 56px 'Bricolage Grotesque'", "700 44px 'Bricolage Grotesque'", '700 60px Poppins', "700 42px 'Open Sans'", "italic 400 41px 'Open Sans'"].map(f => document.fonts.load(f))).catch(() => {});
 
 /* ---------- voordeur ---------- */
 $('keuzeTitel').textContent = samen ? 'Samen rond de tv' : 'Speel online';
@@ -92,8 +92,12 @@ $('maak').onclick = async () => {
   toonDeur('nieuw');
   tekenOpzet();
   await geladen;
-  const metMuziek = lijst.filter(Muziek.kan);
-  Themas.kiezer($('oThemas'), metMuziek.length ? metMuziek : lijst, opzet.themas, t => { opzet.themas = t; });
+  const teken = () => {
+    Makers.kiezer($('oThemas'), () => { opzet.themas = []; teken(); });
+    const keuze = lijst.filter(Makers.telt), metMuziek = keuze.filter(Muziek.kan);
+    Themas.kiezer($('oThemas'), metMuziek.length ? metMuziek : keuze, opzet.themas, t => { opzet.themas = t; });
+  };
+  teken();
 };
 $('nieuwTerug').onclick = () => toonDeur('keuze');
 if (location.hash === '#nieuw') { history.replaceState(null, '', location.pathname + location.search); $('maak').click(); }
@@ -134,7 +138,7 @@ function speelbaar() {
   const hier = iedereen || ben.rol === 'scherm' || !daar.length ? [new Set(mijnMuziek())] : [];
   const sets = [...hier, ...daar.map(k => k.set)].filter(s => s.size).sort((a, b) => b.size - a.size);
   if (!sets.length) return [];
-  const samenIn = lijst.filter(l => sets.every(s => s.has(kort(l))));
+  const samenIn = lijst.filter(l => Makers.telt(l) && sets.every(s => s.has(kort(l))));
   return samenIn.length ? samenIn : lijst.filter(l => sets[0].has(kort(l)));
 }
 async function wakker() { try { if (!slot && document.visibilityState === 'visible') { slot = await navigator.wakeLock?.request('screen'); if (slot) slot.onrelease = () => { slot = null; }; } } catch {} }
@@ -610,7 +614,7 @@ function lijnen(nieuweFase) {
     const hier = p === S.ploegen[S.beurt], delen = k.map(x => Show.kaartje(x));
     if (hier && f === 'luister' && S.plek !== null) { // dichte kaart zweeft op de gekozen plek
       const d = el('div', 'kaartje zweeft');
-      d.innerHTML = voorkant(Muziek.code(S.lied.id));
+      d.innerHTML = kaartVoor(Muziek.code(S.lied.id), S.lied.maker, { kleur: S.lied.kleur });
       delen.splice(S.plek, 0, d);
     }
     if (hier && u?.plek != null) {

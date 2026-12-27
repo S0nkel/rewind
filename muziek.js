@@ -130,6 +130,7 @@ const Muziek = (() => {
   const artiesten = a => a.split(/\s*(?:&|,|\+|\/|\bfeat\.?|\bft\.?|\band\b|\ben\b|\bmet\b)\s*/i).map(x => schoon(x.replace(/^(?:the|de)\s+/i, ''))).filter(x => x.trim().length > 1);
   /* Zoekt het liedje bij een naam: eerst op kaartnummer, dan op titel en artiest.
      zeker = titel en artiest kloppen, of de naam bestaat enkel uit de titel. Anders is het een voorstel. */
+  const tweeling = (a, b) => schoon(a.titel) === schoon(b.titel) && schoon(a.artiest) === schoon(b.artiest); // hetzelfde liedje, op een kaart van iemand anders
   function herken(naam, lijst) {
     const kaal = naam.replace(/\.[a-z0-9]{2,4}$/i, '');
     const nr = /^(?:rewind[-_ ]?)?(\d{4})(?!\d)/i.exec(kaal), opNummer = nr && lijst.find(x => x.id === nr[1]);
@@ -148,7 +149,7 @@ const Muziek = (() => {
         const w = kern.trim().split(' ').filter(x => x.length > 2), raak = w.filter(x => s.includes(` ${x} `)).length;
         if (raak && raak / w.length >= (wie ? .5 : .6)) score = (wie ? 500 : 0) + raak * 5;
       }
-      if (score > top) { top = score; beste = l; zeker = z; } else if (score && score === top) zeker = false;
+      if (score > top) { top = score; beste = l; zeker = z; } else if (score && score === top && !tweeling(beste, l)) zeker = false;
     }
     return { lied: beste, zeker };
   }
@@ -197,6 +198,10 @@ const Muziek = (() => {
         if (g2?.lied && (g2.zeker || !g.lied) && !(ANDERS.test(schoon(f.name)) && g.lied)) g = g2;
       }
       g.zeker && !zeker.has(g.lied.youtubeId) ? zeker.set(g.lied.youtubeId, f) : rest.push({ bestand: f, voorstel: g.lied });
+    }
+    for (const [id, f] of [...zeker]) {
+      const lied = lijst.find(l => l.youtubeId === id);
+      for (const l of lijst) if (!zeker.has(l.youtubeId) && tweeling(l, lied)) zeker.set(l.youtubeId, f);
     }
     return { zeker: [...zeker], rest };
   }

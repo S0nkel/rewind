@@ -89,26 +89,36 @@ document.querySelectorAll('[data-terug]').forEach(b => { b.onclick = terug; });
 /* ---------- liedjes: de online lijst, aangevuld met wat op dit toestel nog niet online staat ---------- */
 let liedjes = null; // kaartsleutel -> liedje
 async function laadLiedjes() {
-  const [r, pakket] = await Promise.all([fetch('songs.json', { cache: 'no-cache' }), Themas.pakket()]);
-  if (!r.ok) throw new Error(r.status);
-  liedjes = new Map(pakket.concat(await r.json()).map(l => [l.youtubeId, l])); // eigen liedjes gaan voor
-  try { (JSON.parse(localStorage.getItem('rewind.concept')) || []).forEach(l => liedjes.set(l.youtubeId, l)); } catch {}
+  const [eigen, pakket] = await Promise.all([Makers.laad(), Themas.pakket()]);
+  liedjes = new Map(pakket.concat(eigen).map(l => [l.youtubeId, l])); // eigen liedjes gaan voor
 }
-const letters = Promise.all(["800 56px 'Bricolage Grotesque'", "700 44px 'Bricolage Grotesque'", "700 60px Poppins"].map(f => document.fonts.load(f))).catch(() => {});
+// wie een eigen plek heeft op dit toestel, vindt die meteen terug
+try {
+  const m = Makers.vind(localStorage.getItem('rewind.plek'));
+  if (m.id && localStorage.getItem('rewind.slot') === m.slot) {
+    const klein = document.createElement('small');
+    klein.textContent = 'Maak kaarten en speel ermee';
+    $('mijnPlek').append(`Dag ${m.naam}, naar jouw plek`, klein);
+    $('mijnPlek').href = 'beheer.html?plek=' + m.id;
+    $('mijnPlek').hidden = false;
+  }
+} catch {}
+const letters = Promise.all(["800 56px 'Bricolage Grotesque'", "700 44px 'Bricolage Grotesque'", "700 60px Poppins", "700 42px 'Open Sans'", "italic 400 41px 'Open Sans'"].map(f => document.fonts.load(f))).catch(() => {});
 const geladen = Promise.all([laadLiedjes().catch(() => {}), Muziek.klaar, letters]).then(async () => {
   for (const l of liedjes?.values() || []) await Muziek.verhuis(l.id, l.youtubeId).catch(() => {});
 });
 const isGroep = l => l.soloOfGroep === 'groep';
 const kaartCode = l => Muziek.code(l.youtubeId);
-const kaartRug = l => achterkant({ artiest: l.artiest, titel: l.titel, jaar: l.jaar, groep: isGroep(l) });
+const kaartRug = l => kaartAchter({ ...l, groep: isGroep(l) }, l.maker);
 
 /* ---------- willekeurig liedje, zonder kaart ---------- */
 let gespeeld = new Set(); // dit bezoek, in vrije modus
-const speelbaar = themas => [...(liedjes?.values() || [])].filter(l => Muziek.kan(l) && Themas.past(l, themas));
+const speelbaar = themas => [...(liedjes?.values() || [])].filter(l => Makers.telt(l) && Muziek.kan(l) && Themas.past(l, themas));
 const themaNamen = t => (t.length ? t.map(Themas.naam).join(', ') : 'alles');
 async function tekenVrijThema() {
   await geladen;
   $('vrijThemaTekst').textContent = themaNamen(inst.themas);
+  Makers.kiezer($('vrijThema'), () => { inst.themas = []; bewaar(); tekenVrijThema(); });
   Themas.kiezer($('vrijThema'), speelbaar([]), inst.themas, t => { inst.themas = t; bewaar(); $('vrijThemaTekst').textContent = themaNamen(t); });
 }
 function kiesWillekeurig(al) {
@@ -438,7 +448,8 @@ function toonAntwoord(uitslag) {
     flip.className = 'flip';
     flip.setAttribute('role', 'img');
     flip.setAttribute('aria-label', `${lied.artiest}, ${lied.titel}, ${lied.jaar}, ${isGroep(lied) ? 'groep' : 'solo'}`);
-    flip.innerHTML = `<div>${voorkant(kaartCode(lied))}</div><div>${kaartRug(lied)}</div>`;
+    flip.innerHTML = `<div>${kaartVoor(kaartCode(lied), lied.maker, { kleur: lied.kleur })}</div><div>${kaartRug(lied)}</div>`;
+    if (lied.maker && vraag?.naam === 'Solo of groep') $('antwoord').append(regel('titel', isGroep(lied) ? 'Het is een groep.' : 'Het is een solozanger.')); // staat niet op elk kaartontwerp
     $('omdraai').replaceChildren(flip);
     $('omdraai').hidden = false;
     $('vak').classList.add('onthuld');
@@ -478,7 +489,9 @@ async function tekenMuziek() {
   $('eigenMeter').style.width = lijst.length ? n / lijst.length * 100 + '%' : '0';
   $('kluis').hidden = !lijst.some(Muziek.teHalen);
   if (!$('wachtwoord').value) $('wachtwoord').value = Muziek.wachtwoord();
-  $('naarDelen').hidden = !lijst.some(l => hier(l) && (!l.muziek || Muziek.info.get(l.youtubeId).nieuw));
+  const eerst = lijst.find(l => hier(l) && (!l.muziek || Muziek.info.get(l.youtubeId).nieuw));
+  $('naarDelen').hidden = !eerst;
+  if (eerst) $('naarDelen').href = `beheer.html?plek=${eerst.maker || 'familie'}#delen`;
   if (muziekDeel < 0) muziekDeel = n === lijst.length ? 1 : 0;
   muziekKeuze.forEach((b, i) => { b.setAttribute('aria-pressed', String(i === muziekDeel)); b.querySelector('small').textContent = i ? n : lijst.length - n; });
   const z = $('zoekMuziek').value.trim().toLowerCase();
@@ -555,7 +568,7 @@ async function importeer(files) {
   const lijst = [...(liedjes?.values() || [])];
   const { zeker, rest } = await Muziek.koppel(files, lijst, (n, t) => meldImport(`Bestand ${n} van ${t} bekijken…`));
   meldImport('Bewaren…');
-  if (await voegToe(zeker)) meldImport(`${zeker.length} van ${files.length} ${files.length === 1 ? 'bestand' : 'bestanden'} vanzelf gekoppeld.` + (rest.length ? ' Kijk de rest hieronder even na.' : ''));
+  if (await voegToe(zeker)) meldImport(`${new Set(zeker.map(z => z[1])).size} van ${files.length} ${files.length === 1 ? 'bestand' : 'bestanden'} vanzelf gekoppeld.` + (rest.length ? ' Kijk de rest hieronder even na.' : ''));
   toonNakijken(rest, lijst);
 }
 // wat Rewind niet zeker weet, kies je zelf. Het beste voorstel staat al klaar.
