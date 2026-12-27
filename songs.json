@@ -13,9 +13,12 @@
     "youtubeId": "djV11Xbc914",
     "startseconde": 0,
     "artiest": "a-ha",
-    "titel": "Take On Me",
+    "titel": "Deadpool 2 (Take On Me)",
     "jaar": 1985,
-    "soloOfGroep": "groep"
+    "soloOfGroep": "groep",
+    "themas": [
+      "film"
+    ]
   },
   {
     "id": "0003",
@@ -1190,7 +1193,10 @@
     "artiest": "Queen",
     "titel": "Bohemian Rhapsody (Don't Stop Me Now)",
     "jaar": 1978,
-    "soloOfGroep": "groep"
+    "soloOfGroep": "groep",
+    "themas": [
+      "film"
+    ]
   },
   {
     "id": "0105",
@@ -1201,6 +1207,235 @@
     "jaar": 2025,
     "soloOfGroep": "solo",
     "themas": [
+      "film"
+    ]
+  },
+  {
+    "id": "0106",
+    "youtubeId": "YUWJoiiardE",
+    "startseconde": 0,
+    "artiest": "Lady Gaga",
+    "titel": "Wednesday (Bloody Mary)",
+    "jaar": 2011,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0107",
+    "youtubeId": "vhBHaz9SaLI",
+    "startseconde": 0,
+    "artiest": "Danny Elfman",
+    "titel": "Wednesday (Wednesday Main Titles)",
+    "jaar": 2022,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0108",
+    "youtubeId": "v2AC41dglnM",
+    "startseconde": 0,
+    "artiest": "AC/DC",
+    "titel": "Planes: Fire & Rescue (Thunderstruck)",
+    "jaar": 1990,
+    "soloOfGroep": "groep",
+    "themas": [
+      "rock",
+      "film"
+    ]
+  },
+  {
+    "id": "0109",
+    "youtubeId": "qeMFqkcPYcg",
+    "startseconde": 0,
+    "artiest": "Eurythmics",
+    "titel": "X-Men: Apocalypse (Sweet Dreams (Are Made of This)",
+    "jaar": 1983,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0110",
+    "youtubeId": "hAx6mYeC6pY",
+    "startseconde": 0,
+    "artiest": "Sophie Ellis-Bextor",
+    "titel": "Saltburn (Murder on the Dancefloor)",
+    "jaar": 2001,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0111",
+    "youtubeId": "FC3y9llDXuM",
+    "startseconde": 0,
+    "artiest": "Wheatus",
+    "titel": "Loser (Teenage Dirtbag)",
+    "jaar": 2000,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0112",
+    "youtubeId": "j8tZs6G_h7U",
+    "startseconde": 0,
+    "artiest": "The Killers",
+    "titel": "The Holiday (Mr. Brightside)",
+    "jaar": 2003,
+    "soloOfGroep": "solo",
+    "themas": [
+      "rock",
+      "film"
+    ]
+  },
+  {
+    "id": "0113",
+    "youtubeId": "l5aZJBLAu1E",
+    "startseconde": 0,
+    "artiest": "The Weather Girls",
+    "titel": "Bridget Jones's Diary (It's Raining Men)",
+    "jaar": 1982,
+    "soloOfGroep": "groep",
+    "themas": [
+      "soul",
+      "film"
+    ]
+  },
+  {
+    "id": "0114",
+    "youtubeId": "a_-XJ_3MKlQ",
+    "startseconde": 0,
+    "artiest": "Mamma Mia! Cast",
+    "titel": "Mamma Mia! (Super Trouper)",
+    "jaar": 2008,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0115",
+    "youtubeId": "HhHwnrlZRus",
+    "startseconde": 0,
+    "artiest": "Henry Mancini",
+    "titel": "The Pink Panther (The Pink Panther Theme)",
+    "jaar": 1963,
+    "soloOfGroep": "solo",
+    "themas": [
+      "film"
+    ]
+  },
+  {
+    "id": "0116",
+    "youtubeId": "xFrGuyw1V8s",
+    "startseconde": 0,
+    "artiest": "ABBA",
+    "titel": "Mamma Mia! (Dancing Queen)",
+    "jaar": 1976,
+    "soloOfGroep": "groep",
+    "themas": [
+      "film"
+    ]
+  },
+  {
+    "id": "0117",
+    "youtubeId": "9jK-NcRmVcw",
+    "startseconde": 0,
+    "artiest": "Europe",
+    "titel": "The Angry Birds Movie 2 (The Final Countdown)",
+    "jaar": 1986,
+    "soloOfGroep": "groep",
+    "themas": [
+      "film"
+    ]
+  },
+  {
+    "id": "0118",
+    "youtubeId": "SCQGnVrTsAM",
+    "startseconde": 0,
+    "artiest": "The Rembrandts",
+    "titel": "Friends (I'll Be There for You)",
+    "jaar": 1994,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0119",
+    "youtubeId": "4iwHb189X84",
+    "startseconde": 0,
+    "artiest": "Eiffel 65",
+    "titel": "Iron Man 3 (Blue (Da Ba Dee))",
+    "jaar": 1998,
+    "soloOfGroep": "groep",
+    "themas": [
+      "film"
+    ]
+  },
+  {
+    "id": "0120",
+    "youtubeId": "BuYf0taXoNw",
+    "startseconde": 0,
+    "artiest": "Klaus Badelt & Hans Zimmer",
+    "titel": "Pirates of the Caribbean (He's a Pirate)",
+    "jaar": 2003,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0121",
+    "youtubeId": "unfzfe8f9NI",
+    "startseconde": 0,
+    "artiest": "ABBA",
+    "titel": "Mamma Mia",
+    "jaar": 1975,
+    "soloOfGroep": "groep",
+    "themas": [
+      "film"
+    ]
+  },
+  {
+    "id": "0122",
+    "youtubeId": "q8Q5Tvv5MVU",
+    "startseconde": 0,
+    "artiest": "Victoria Justice",
+    "titel": "Victorious (Make It Shine)",
+    "jaar": 2010,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
+      "film"
+    ]
+  },
+  {
+    "id": "0123",
+    "youtubeId": "kQDw88hEr2c",
+    "startseconde": 0,
+    "artiest": "Kristen Bell & Santino Fontana",
+    "titel": "Frozen (Love Is an Open Door)",
+    "jaar": 2013,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop",
       "film"
     ]
   }
