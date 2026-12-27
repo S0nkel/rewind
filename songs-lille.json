@@ -486,5 +486,136 @@
       "Nederlandse nummers 🇳🇱"
     ],
     "kleur": 2
+  },
+  {
+    "id": "5042",
+    "youtubeId": "388rREjoYrl",
+    "artiest": "Joost",
+    "titel": "Europapa",
+    "jaar": 2024,
+    "soloOfGroep": "solo",
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ],
+    "kleur": 3
+  },
+  {
+    "id": "5043",
+    "youtubeId": "EitxzuwXiVL",
+    "artiest": "Marco Borsato, Armin van Buuren & Davina Michelle",
+    "titel": "Hoe het danst",
+    "jaar": 2019,
+    "soloOfGroep": "groep",
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ]
+  },
+  {
+    "id": "5044",
+    "youtubeId": "4SYHNM7UrU6",
+    "artiest": "The Blockparty & Esko feat. Mouad Locos, JoeyAK, Young Ellens & Chivv",
+    "titel": "HUTS",
+    "jaar": 2018,
+    "soloOfGroep": "groep",
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ],
+    "kleur": 5
+  },
+  {
+    "id": "5045",
+    "youtubeId": "Dc9KFOmPU5u",
+    "artiest": "Roxy Dekker",
+    "titel": "Satisfyer",
+    "jaar": 2023,
+    "soloOfGroep": "solo",
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ],
+    "kleur": 6
+  },
+  {
+    "id": "5046",
+    "youtubeId": "s0vtpqtQ06v",
+    "artiest": "Roxy Dekker",
+    "titel": "Sugardaddy",
+    "jaar": 2024,
+    "soloOfGroep": "solo",
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ],
+    "kleur": 0
+  },
+  {
+    "id": "5047",
+    "youtubeId": "d5TYTx4Vryk",
+    "artiest": "Marco Borsato",
+    "titel": "Dromen zijn bedrog",
+    "jaar": 1994,
+    "soloOfGroep": "solo",
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ],
+    "kleur": 2
+  },
+  {
+    "id": "5048",
+    "youtubeId": "mQJYhkuxiFp",
+    "artiest": "K3",
+    "titel": "Leonardo",
+    "jaar": 2000,
+    "soloOfGroep": "groep",
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ],
+    "kleur": 3
+  },
+  {
+    "id": "5049",
+    "youtubeId": "jTn9KTEpA6S",
+    "artiest": "Kris Kross Amsterdam, Antoon & Sigourney K",
+    "titel": "Vluchtstrook",
+    "jaar": 2021,
+    "soloOfGroep": "groep",
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ],
+    "kleur": 4
+  },
+  {
+    "id": "5050",
+    "youtubeId": "lCP5ebHWupX",
+    "artiest": "MEAU",
+    "titel": "Dat heb jij gedaan",
+    "jaar": 2021,
+    "soloOfGroep": "solo",
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ],
+    "kleur": 5
+  },
+  {
+    "id": "5051",
+    "youtubeId": "kW0QQBQblJP",
+    "artiest": "Pommelien Thijs",
+    "titel": "Ongewoon",
+    "jaar": 2022,
+    "soloOfGroep": "solo",
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ],
+    "kleur": 6
+  },
+  {
+    "id": "5052",
+    "youtubeId": "MsgQZQm6Dpv",
+    "artiest": "Pommelien Thijs",
+    "titel": "Atlas",
+    "jaar": 2025,
+    "soloOfGroep": "solo",
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ],
+    "kleur": 3
   }
 ]
