@@ -877,5 +877,45 @@
     "titel": "Crazy in Love",
     "jaar": 2003,
     "soloOfGroep": "groep"
+  },
+  {
+    "id": "5077",
+    "youtubeId": "pG8d0Q3p0J0",
+    "artiest": "Moussier Tombola",
+    "titel": "Logobitombo",
+    "jaar": 2011,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "5078",
+    "youtubeId": "F4kn3de65AI",
+    "artiest": "Stromae",
+    "titel": "Tous les mêmes",
+    "jaar": 2013,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "5079",
+    "youtubeId": "zt6ldI38o88",
+    "artiest": "Discobitch",
+    "titel": "C’est beau la bourgeoisie",
+    "jaar": 2008,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "5080",
+    "youtubeId": "9O6dIb3kSKx",
+    "artiest": "Angèle",
+    "titel": "Balance ton quoi",
+    "jaar": 2018,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "5081",
+    "youtubeId": "OFFzG98EVD1",
+    "artiest": "Jacques Brel",
+    "titel": "Amsterdam",
+    "jaar": 1964,
+    "soloOfGroep": "solo"
   }
 ]
