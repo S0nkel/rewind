@@ -813,5 +813,69 @@
     "themas": [
       "Meezingers 🎤"
     ]
+  },
+  {
+    "id": "5069",
+    "youtubeId": "Yky3k7UTujk",
+    "artiest": "Pitbull",
+    "titel": "Hotel Room Service",
+    "jaar": 2009,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "5070",
+    "youtubeId": "YoHnYJsp5R8",
+    "artiest": "Bruno Mars",
+    "titel": "When I Was Your Man",
+    "jaar": 2012,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "5071",
+    "youtubeId": "7HtsWfeGEzO",
+    "artiest": "Adele",
+    "titel": "Set Fire to the Rain",
+    "jaar": 2011,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "5072",
+    "youtubeId": "PQ5XdaCGFxW",
+    "artiest": "Bruno Mars",
+    "titel": "Marry You",
+    "jaar": 2010,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "5073",
+    "youtubeId": "6U08aJ3YQxV",
+    "artiest": "Bruno Mars",
+    "titel": "Grenade",
+    "jaar": 2010,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "5074",
+    "youtubeId": "shYtEGf7lyy",
+    "artiest": "Bruno Mars",
+    "titel": "Locked Out of Heaven",
+    "jaar": 2012,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "5075",
+    "youtubeId": "41J9LuNnHzb",
+    "artiest": "Beyoncé",
+    "titel": "Run the World (Girls)",
+    "jaar": 2011,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "5076",
+    "youtubeId": "rIkL6oOXyXu",
+    "artiest": "Beyoncé feat. Jay-Z",
+    "titel": "Crazy in Love",
+    "jaar": 2003,
+    "soloOfGroep": "groep"
   }
 ]
