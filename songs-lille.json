@@ -632,5 +632,28 @@
       "Nederlandse nummers 🇳🇱"
     ],
     "kleur": 3
+  },
+  {
+    "id": "5053",
+    "youtubeId": "yYLU7XUO7RN",
+    "artiest": "Camille",
+    "titel": "Vuurwerk",
+    "jaar": 2021,
+    "soloOfGroep": "solo",
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ],
+    "kleur": 4
+  },
+  {
+    "id": "5054",
+    "youtubeId": "OtnKWlXOdVl",
+    "artiest": "Jaap Reesema & Pommelien Thijs",
+    "titel": "Nu wij niet meer praten",
+    "jaar": 2020,
+    "soloOfGroep": "groep",
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ]
   }
 ]
