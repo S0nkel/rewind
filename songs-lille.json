@@ -667,5 +667,41 @@
       "Franstalige nummers 🇫🇷"
     ],
     "kleur": 6
+  },
+  {
+    "id": "5056",
+    "youtubeId": "WI11vTZcPEh",
+    "artiest": "Stromae",
+    "titel": "Papaoutai",
+    "jaar": 2013,
+    "soloOfGroep": "solo",
+    "themas": [
+      "Franstalige nummers 🇫🇷"
+    ],
+    "kleur": 5
+  },
+  {
+    "id": "5057",
+    "youtubeId": "HouaFd9L9lv",
+    "artiest": "Indila",
+    "titel": "Dernière danse",
+    "jaar": 2013,
+    "soloOfGroep": "solo",
+    "themas": [
+      "Franstalige nummers 🇫🇷"
+    ],
+    "kleur": 0
+  },
+  {
+    "id": "5058",
+    "youtubeId": "L4QzP9hli2c",
+    "artiest": "Indila",
+    "titel": "Tourner dans le vide",
+    "jaar": 2014,
+    "soloOfGroep": "solo",
+    "themas": [
+      "Franstalige nummers 🇫🇷"
+    ],
+    "kleur": 1
   }
 ]
