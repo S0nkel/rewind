@@ -1,5 +1,5 @@
 // Altijd eerst het net (zo zie je updates meteen), de bewaarde versie als je offline bent.
-const NAAM = 'rewind-app-13';
+const NAAM = 'rewind-app-14';
 const BESTANDEN = ['./', 'index.html', 'beheer.html', 'stijl.css', 'app.js', 'muziek.js', 'ploegen.js', 'kaart.js', 'github.js', 'beheer.js', 'slot.js', 'beginscherm.js', 'jsQR.js', 'qrcode.js',
   'songs.json', 'songs-lille.json', 'ontwerp.js', 'themas.json', 'pakket.json', 'themas.js', 'show.js', 'mascotte.js', 'show.css', 'online.html', 'online.js', 'kamer.js', 'speler.js', 'logo.svg', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-vol.png',
   'bricolage-grotesque-latin-opsz-normal.woff2', 'bricolage-grotesque-latin-ext-opsz-normal.woff2', 'uitleg.jpg', 'raad.jpg', 'tv.jpg', 'promo.jpg',

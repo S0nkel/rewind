@@ -184,7 +184,9 @@ function toonStand() {
   const wissel = pakketStand.aan !== pakketOnline.aan ? `startpakket ${pakketStand.aan ? 'aan' : 'uit'}` : !gelijk(pakketStand, pakketOnline) && 'startpakket aangepast';
   const delen = [wissel, nieuw && `${nieuw} nieuwe of gewijzigde ${nieuw === 1 ? 'kaart' : 'kaarten'}`, weg && `${weg} verwijderd`, muziek && `${muziek} met muziek`].filter(Boolean);
   $('stand').textContent = delen.length ? `Klaar om online te zetten: ${delen.join(', ')}.` : 'Alles staat online. Elke gsm met Rewind ziet dezelfde kaarten.';
-  $('online').hidden = !delen.length;
+  const sleutelNodig = !GitHub.heeftSleutel() || /sleutel/.test(cloudFout);
+  $('online').hidden = !delen.length && !sleutelNodig; // de sleutel kan je altijd al invullen
+  $('online').querySelector('button').textContent = delen.length ? 'Zet alles online' : 'Bewaar sleutel';
   nogBewaren = !!(wissel || nieuw || weg || (muziek && wwKlaar()));
   $('openstaand').hidden = !delen.length || !Slot.isOpen() || GitHub.heeftSleutel(); // met een sleutel gaat het vanzelf
   planCloud(muziek && !wwKlaar());
@@ -546,11 +548,16 @@ function meldOnline(tekst, fout) {
   $('onlineMelding').className = fout ? 'fout' : 'goed';
   $('onlineMelding').textContent = tekst;
 }
-$('online').onsubmit = e => {
+$('online').onsubmit = async e => {
   e.preventDefault();
   if ($('token').value.trim()) GitHub.zetSleutel($('token').value);
   if (!GitHub.heeftSleutel()) return meldOnline('Plak eerst je GitHub-sleutel. Hieronder lees je hoe je er een krijgt.', true);
   if (teUploaden().length && $('ww').value.trim().length < 10) return meldOnline('Kies een familiewachtwoord van minstens 10 tekens.', true);
+  if (!nogBewaren && !teUploaden().length) { // enkel de sleutel: even nakijken of hij werkt
+    try { await GitHub.leesLijst(PLEK.songs); cloudFout = ''; $('token').value = ''; meldOnline('De sleutel werkt. Nieuwe kaarten gaan vanaf nu vanzelf naar de cloud.'); }
+    catch (x) { GitHub.zetSleutel(''); meldOnline(x.message, true); }
+    return toonStand();
+  }
   publiceer(false);
 };
 async function publiceer(vanzelf) {
