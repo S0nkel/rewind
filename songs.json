@@ -61,7 +61,8 @@
     "titel": "Stop The Wedding!",
     "jaar": 2026,
     "soloOfGroep": "solo",
-    "muziek": true
+    "muziek": true,
+    "themas": []
   },
   {
     "id": "0007",
@@ -99,7 +100,6 @@
     "jaar": 1963,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "kerst"
     ]
   },
@@ -182,7 +182,10 @@
     "artiest": "Justin Timberlake",
     "titel": "Trolls (Can't Stop the Feeling!)",
     "jaar": 2016,
-    "soloOfGroep": "solo"
+    "soloOfGroep": "solo",
+    "themas": [
+      "film"
+    ]
   },
   {
     "id": "0020",
@@ -200,7 +203,10 @@
     "artiest": "Kenny Loggins",
     "titel": "Footloose",
     "jaar": 1984,
-    "soloOfGroep": "solo"
+    "soloOfGroep": "solo",
+    "themas": [
+      "film"
+    ]
   },
   {
     "id": "0022",
@@ -211,7 +217,6 @@
     "jaar": 2013,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -222,7 +227,10 @@
     "artiest": "Whitney Houston",
     "titel": "The Bodyguard (I Will Always Love You)",
     "jaar": 1992,
-    "soloOfGroep": "solo"
+    "soloOfGroep": "solo",
+    "themas": [
+      "film"
+    ]
   },
   {
     "id": "0024",
@@ -231,7 +239,10 @@
     "artiest": "Idina Menzel",
     "titel": "Frozen (Let It Go)",
     "jaar": 2013,
-    "soloOfGroep": "solo"
+    "soloOfGroep": "solo",
+    "themas": [
+      "film"
+    ]
   },
   {
     "id": "0025",
@@ -240,7 +251,10 @@
     "artiest": "Celine Dion",
     "titel": "Titanic (My Heart Will Go On)",
     "jaar": 1997,
-    "soloOfGroep": "solo"
+    "soloOfGroep": "solo",
+    "themas": [
+      "film"
+    ]
   },
   {
     "id": "0026",
@@ -258,7 +272,8 @@
     "artiest": "Lady Gaga & Bradley Cooper",
     "titel": "A Star Is Born (Shallow)",
     "jaar": 2018,
-    "soloOfGroep": "groep"
+    "soloOfGroep": "groep",
+    "themas": []
   },
   {
     "id": "0028",
@@ -267,7 +282,10 @@
     "artiest": "Adele",
     "titel": "Skyfall",
     "jaar": 2012,
-    "soloOfGroep": "solo"
+    "soloOfGroep": "solo",
+    "themas": [
+      "film"
+    ]
   },
   {
     "id": "0029",
@@ -287,7 +305,6 @@
     "jaar": 1989,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -298,7 +315,10 @@
     "artiest": "De Leeuwenkoning",
     "titel": "De Leeuwenkoning (Hakuna Matata)",
     "jaar": 1994,
-    "soloOfGroep": "groep"
+    "soloOfGroep": "groep",
+    "themas": [
+      "film"
+    ]
   },
   {
     "id": "0032",
@@ -307,7 +327,10 @@
     "artiest": "Randy Newman",
     "titel": "Toy Story (You've Got a Friend in Me)",
     "jaar": 1995,
-    "soloOfGroep": "solo"
+    "soloOfGroep": "solo",
+    "themas": [
+      "film"
+    ]
   },
   {
     "id": "0033",
@@ -318,7 +341,6 @@
     "jaar": 1999,
     "soloOfGroep": "groep",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -331,7 +353,6 @@
     "jaar": 2005,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -342,7 +363,10 @@
     "artiest": "Auli'i Cravalho",
     "titel": "Moana (How Far I'll Go)",
     "jaar": 2016,
-    "soloOfGroep": "solo"
+    "soloOfGroep": "solo",
+    "themas": [
+      "film"
+    ]
   },
   {
     "id": "0036",
@@ -351,7 +375,10 @@
     "artiest": "Encanto Cast",
     "titel": "Encanto (We Don't Talk About Bruno)",
     "jaar": 2021,
-    "soloOfGroep": "groep"
+    "soloOfGroep": "groep",
+    "themas": [
+      "film"
+    ]
   },
   {
     "id": "0037",
@@ -362,7 +389,6 @@
     "jaar": 2025,
     "soloOfGroep": "groep",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -373,7 +399,10 @@
     "artiest": "John Travolta & Olivia Newton-John",
     "titel": "Grease (You're the One That I Want)",
     "jaar": 1978,
-    "soloOfGroep": "groep"
+    "soloOfGroep": "groep",
+    "themas": [
+      "film"
+    ]
   },
   {
     "id": "0039",
@@ -393,7 +422,6 @@
     "jaar": 2023,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -406,7 +434,6 @@
     "jaar": 2016,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -419,7 +446,6 @@
     "jaar": 2016,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -430,7 +456,10 @@
     "artiest": "Keala Settle",
     "titel": "The Greatest Showman (This Is Me)",
     "jaar": 2017,
-    "soloOfGroep": "solo"
+    "soloOfGroep": "solo",
+    "themas": [
+      "film"
+    ]
   },
   {
     "id": "0044",
@@ -452,7 +481,10 @@
     "artiest": "Miguel & Mama Coco",
     "titel": "Coco (Remember Me)",
     "jaar": 2017,
-    "soloOfGroep": "solo"
+    "soloOfGroep": "solo",
+    "themas": [
+      "film"
+    ]
   },
   {
     "id": "0046",
@@ -463,7 +495,6 @@
     "jaar": 2022,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -476,7 +507,6 @@
     "jaar": 2023,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -489,7 +519,6 @@
     "jaar": 2023,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -502,7 +531,6 @@
     "jaar": 2025,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -515,7 +543,6 @@
     "jaar": 1984,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -541,7 +568,6 @@
     "jaar": 2018,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -565,7 +591,10 @@
     "artiest": "Berlin",
     "titel": "Top Gun (Take My Breath Away)",
     "jaar": 1986,
-    "soloOfGroep": "groep"
+    "soloOfGroep": "groep",
+    "themas": [
+      "film"
+    ]
   },
   {
     "id": "0055",
@@ -576,7 +605,6 @@
     "jaar": 1998,
     "soloOfGroep": "groep",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -589,7 +617,6 @@
     "jaar": 1998,
     "soloOfGroep": "groep",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -602,7 +629,6 @@
     "jaar": 2015,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -615,7 +641,6 @@
     "jaar": 1987,
     "soloOfGroep": "groep",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -626,7 +651,10 @@
     "artiest": "Angela Lansbury",
     "titel": "Beauty and the Beast",
     "jaar": 1991,
-    "soloOfGroep": "solo"
+    "soloOfGroep": "solo",
+    "themas": [
+      "film"
+    ]
   },
   {
     "id": "0060",
@@ -650,7 +678,6 @@
     "jaar": 2001,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -663,7 +690,6 @@
     "jaar": 2001,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -676,7 +702,6 @@
     "jaar": 2006,
     "soloOfGroep": "groep",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -689,7 +714,6 @@
     "jaar": 2016,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -702,7 +726,6 @@
     "jaar": 2016,
     "soloOfGroep": "groep",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -715,7 +738,6 @@
     "jaar": 1896,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -728,7 +750,6 @@
     "jaar": 1980,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -741,7 +762,6 @@
     "jaar": 1983,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -754,7 +774,6 @@
     "jaar": 1984,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -767,7 +786,6 @@
     "jaar": 1996,
     "soloOfGroep": "groep",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -780,7 +798,6 @@
     "jaar": 2001,
     "soloOfGroep": "groep",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -793,7 +810,6 @@
     "jaar": 2001,
     "soloOfGroep": "groep",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -806,7 +822,6 @@
     "jaar": 2006,
     "soloOfGroep": "groep",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -819,7 +834,6 @@
     "jaar": 2018,
     "soloOfGroep": "groep",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -832,7 +846,6 @@
     "jaar": 2017,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -884,7 +897,6 @@
     "jaar": 2013,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -904,7 +916,10 @@
     "artiest": "Hugh Jackman & Michelle Williams",
     "titel": "The Greatest Showman (A Million Dreams)",
     "jaar": 2017,
-    "soloOfGroep": "groep"
+    "soloOfGroep": "groep",
+    "themas": [
+      "film"
+    ]
   },
   {
     "id": "0082",
@@ -915,7 +930,6 @@
     "jaar": 2016,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -954,7 +968,6 @@
     "jaar": 1961,
     "soloOfGroep": "groep",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -967,7 +980,6 @@
     "jaar": 1977,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -980,7 +992,6 @@
     "jaar": 1984,
     "soloOfGroep": "groep",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -993,7 +1004,6 @@
     "jaar": 1985,
     "soloOfGroep": "groep",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -1019,7 +1029,6 @@
     "jaar": 2023,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -1032,7 +1041,6 @@
     "jaar": 1963,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -1098,7 +1106,6 @@
     "jaar": 2010,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -1124,7 +1131,6 @@
     "jaar": 2000,
     "soloOfGroep": "groep",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -1137,7 +1143,6 @@
     "jaar": 2012,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -1162,7 +1167,6 @@
     "jaar": 1982,
     "soloOfGroep": "groep",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -1175,7 +1179,6 @@
     "jaar": 1983,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -1188,7 +1191,6 @@
     "jaar": 1996,
     "soloOfGroep": "groep",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -1225,7 +1227,6 @@
     "jaar": 2011,
     "soloOfGroep": "groep",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -1238,7 +1239,6 @@
     "jaar": 2022,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -1264,7 +1264,6 @@
     "jaar": 1983,
     "soloOfGroep": "groep",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -1277,7 +1276,6 @@
     "jaar": 2001,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -1290,7 +1288,6 @@
     "jaar": 2000,
     "soloOfGroep": "groep",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -1329,7 +1326,6 @@
     "jaar": 2008,
     "soloOfGroep": "groep",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -1378,7 +1374,6 @@
     "jaar": 1994,
     "soloOfGroep": "groep",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -1403,7 +1398,6 @@
     "jaar": 2003,
     "soloOfGroep": "groep",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -1428,7 +1422,6 @@
     "jaar": 2010,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -1441,7 +1434,6 @@
     "jaar": 2013,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -1551,7 +1543,6 @@
     "jaar": 1984,
     "soloOfGroep": "groep",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -1576,7 +1567,6 @@
     "jaar": 1982,
     "soloOfGroep": "groep",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -1589,7 +1579,6 @@
     "jaar": 2014,
     "soloOfGroep": "solo",
     "themas": [
-      "pop",
       "film"
     ]
   },
@@ -1641,6 +1630,756 @@
     "soloOfGroep": "solo",
     "themas": [
       "film"
+    ]
+  },
+  {
+    "id": "0140",
+    "youtubeId": "C-u5WLJ9Yk4",
+    "startseconde": 0,
+    "artiest": "Britney Spears",
+    "titel": "...Baby One More Time",
+    "jaar": 1998,
+    "soloOfGroep": "solo",
+    "themas": []
+  },
+  {
+    "id": "0141",
+    "youtubeId": "H5v3kku4y6Q",
+    "startseconde": 0,
+    "artiest": "Harry Styles",
+    "titel": "As It Was",
+    "jaar": 2022,
+    "soloOfGroep": "solo",
+    "themas": []
+  },
+  {
+    "id": "0142",
+    "youtubeId": "kffacxfA7G4",
+    "startseconde": 0,
+    "artiest": "Justin Bieber",
+    "titel": "Baby",
+    "jaar": 2010,
+    "soloOfGroep": "solo",
+    "themas": []
+  },
+  {
+    "id": "0143",
+    "youtubeId": "DyDfgMOUjCI",
+    "startseconde": 0,
+    "artiest": "Billie Eilish",
+    "titel": "bad guy",
+    "jaar": 2019,
+    "soloOfGroep": "solo",
+    "themas": []
+  },
+  {
+    "id": "0144",
+    "youtubeId": "qrO4YZeyl0I",
+    "startseconde": 0,
+    "artiest": "Lady Gaga",
+    "titel": "Bad Romance",
+    "jaar": 2009,
+    "soloOfGroep": "solo",
+    "themas": []
+  },
+  {
+    "id": "0145",
+    "youtubeId": "4NRXx6U8ABQ",
+    "startseconde": 0,
+    "artiest": "The Weeknd",
+    "titel": "Blinding Lights",
+    "jaar": 2019,
+    "soloOfGroep": "solo",
+    "themas": []
+  },
+  {
+    "id": "0146",
+    "youtubeId": "fWNaR-rxAic",
+    "startseconde": 0,
+    "artiest": "Carly Rae Jepsen",
+    "titel": "Call Me Maybe",
+    "jaar": 2011,
+    "soloOfGroep": "solo",
+    "themas": []
+  },
+  {
+    "id": "0147",
+    "youtubeId": "izGwDsrQ1eQ",
+    "startseconde": 0,
+    "artiest": "George Michael",
+    "titel": "Careless Whisper",
+    "jaar": 1984,
+    "soloOfGroep": "solo",
+    "themas": []
+  },
+  {
+    "id": "0148",
+    "youtubeId": "hT_nvWreIhg",
+    "startseconde": 0,
+    "artiest": "OneRepublic",
+    "titel": "Counting Stars",
+    "jaar": 2013,
+    "soloOfGroep": "groep",
+    "themas": []
+  },
+  {
+    "id": "0149",
+    "youtubeId": "oygrmJFKYZY",
+    "startseconde": 0,
+    "artiest": "Dua Lipa",
+    "titel": "Don't Start Now",
+    "jaar": 2019,
+    "soloOfGroep": "solo",
+    "themas": []
+  },
+  {
+    "id": "0150",
+    "youtubeId": "G7KNmW9a75Y",
+    "startseconde": 0,
+    "artiest": "Miley Cyrus",
+    "titel": "Flowers",
+    "jaar": 2023,
+    "soloOfGroep": "solo",
+    "themas": []
+  },
+  {
+    "id": "0151",
+    "youtubeId": "Fe93CLbHjxQ",
+    "startseconde": 0,
+    "artiest": "Ray Parker Jr.",
+    "titel": "Ghostbusters",
+    "jaar": 1984,
+    "soloOfGroep": "solo",
+    "themas": [
+      "film"
+    ]
+  },
+  {
+    "id": "0152",
+    "youtubeId": "4fndeDfaWCg",
+    "startseconde": 0,
+    "artiest": "Backstreet Boys",
+    "titel": "I Want It That Way",
+    "jaar": 1999,
+    "soloOfGroep": "groep",
+    "themas": []
+  },
+  {
+    "id": "0153",
+    "youtubeId": "TUVcZfQe-Kw",
+    "startseconde": 0,
+    "artiest": "Dua Lipa",
+    "titel": "Levitating",
+    "jaar": 2020,
+    "soloOfGroep": "solo",
+    "themas": []
+  },
+  {
+    "id": "0154",
+    "youtubeId": "s__rX_WL100",
+    "startseconde": 0,
+    "artiest": "Madonna",
+    "titel": "Like a Virgin",
+    "jaar": 1984,
+    "soloOfGroep": "solo",
+    "themas": []
+  },
+  {
+    "id": "0155",
+    "youtubeId": "NHozn0YXAeE",
+    "startseconde": 0,
+    "artiest": "Hanson",
+    "titel": "MMMBop",
+    "jaar": 1997,
+    "soloOfGroep": "groep",
+    "themas": []
+  },
+  {
+    "id": "0156",
+    "youtubeId": "bESGLojNYSo",
+    "startseconde": 0,
+    "artiest": "Lady Gaga",
+    "titel": "Poker Face",
+    "jaar": 2008,
+    "soloOfGroep": "solo",
+    "themas": []
+  },
+  {
+    "id": "0157",
+    "youtubeId": "CevxZvSJLk8",
+    "startseconde": 0,
+    "artiest": "Katy Perry",
+    "titel": "Roar",
+    "jaar": 2013,
+    "soloOfGroep": "solo",
+    "themas": []
+  },
+  {
+    "id": "0158",
+    "youtubeId": "rYEDA3JcQqw",
+    "startseconde": 0,
+    "artiest": "Adele",
+    "titel": "Rolling in the Deep",
+    "jaar": 2010,
+    "soloOfGroep": "solo",
+    "themas": []
+  },
+  {
+    "id": "0159",
+    "youtubeId": "JGwWNGJdvx8",
+    "startseconde": 0,
+    "artiest": "Ed Sheeran",
+    "titel": "Shape of You",
+    "jaar": 2017,
+    "soloOfGroep": "solo",
+    "themas": []
+  },
+  {
+    "id": "0160",
+    "youtubeId": "hLQl3WQQoQ0",
+    "startseconde": 0,
+    "artiest": "Adele",
+    "titel": "Someone Like You",
+    "jaar": 2011,
+    "soloOfGroep": "solo",
+    "themas": []
+  },
+  {
+    "id": "0161",
+    "youtubeId": "09R8_2nJtjg",
+    "startseconde": 0,
+    "artiest": "Maroon 5",
+    "titel": "Sugar",
+    "jaar": 2015,
+    "soloOfGroep": "groep",
+    "themas": []
+  },
+  {
+    "id": "0162",
+    "youtubeId": "sOnqjkJTMaA",
+    "startseconde": 0,
+    "artiest": "Michael Jackson",
+    "titel": "Thriller",
+    "jaar": 1982,
+    "soloOfGroep": "solo",
+    "themas": []
+  },
+  {
+    "id": "0163",
+    "youtubeId": "OPf0YbXqDm0",
+    "startseconde": 0,
+    "artiest": "Mark Ronson & Bruno Mars",
+    "titel": "Uptown Funk",
+    "jaar": 2014,
+    "soloOfGroep": "groep",
+    "themas": []
+  },
+  {
+    "id": "0164",
+    "youtubeId": "pRpeEdMmmQ0",
+    "startseconde": 0,
+    "artiest": "Shakira",
+    "titel": "Waka Waka (This Time for Africa)",
+    "jaar": 2010,
+    "soloOfGroep": "solo",
+    "themas": []
+  },
+  {
+    "id": "0165",
+    "youtubeId": "gJLIiF15wjQ",
+    "startseconde": 0,
+    "artiest": "Spice Girls",
+    "titel": "Wannabe",
+    "jaar": 1996,
+    "soloOfGroep": "groep",
+    "themas": []
+  },
+  {
+    "id": "0166",
+    "youtubeId": "8fO8jVZ3T9g",
+    "startseconde": 0,
+    "artiest": "Michael Jackson",
+    "titel": "Beat It",
+    "jaar": 1982,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0167",
+    "youtubeId": "KapHTsjh_Nw",
+    "startseconde": 0,
+    "artiest": "Madonna",
+    "titel": "Material Girl",
+    "jaar": 1984,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0168",
+    "youtubeId": "OnT58cIJSpw",
+    "startseconde": 0,
+    "artiest": "Corona",
+    "titel": "The Rhythm of the Night",
+    "jaar": 1993,
+    "soloOfGroep": "solo",
+    "themas": [
+      "dance",
+      "pop"
+    ]
+  },
+  {
+    "id": "0169",
+    "youtubeId": "e-syzbglE6g",
+    "startseconde": 0,
+    "artiest": "Backstreet Boys",
+    "titel": "Everybody (Backstreet's Back)",
+    "jaar": 1997,
+    "soloOfGroep": "groep"
+  },
+  {
+    "id": "0170",
+    "youtubeId": "c18441Eh_WE",
+    "startseconde": 0,
+    "artiest": "Kylie Minogue",
+    "titel": "Can't Get You Out Of My Head",
+    "jaar": 2001,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0171",
+    "youtubeId": "5eGbnVlRcRg",
+    "startseconde": 0,
+    "artiest": "Avril Lavigne",
+    "titel": "Complicated",
+    "jaar": 2002,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0172",
+    "youtubeId": "EPtrQpx9VDw",
+    "startseconde": 0,
+    "artiest": "Rihanna",
+    "titel": "Umbrella",
+    "jaar": 2007,
+    "soloOfGroep": "groep"
+  },
+  {
+    "id": "0173",
+    "youtubeId": "iP6XpLQM2Cs",
+    "startseconde": 0,
+    "artiest": "Kesha",
+    "titel": "TiK ToK",
+    "jaar": 2009,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0174",
+    "youtubeId": "raiQjmyZMC0",
+    "startseconde": 0,
+    "artiest": "Adele",
+    "titel": "Someone Like You",
+    "jaar": 2011,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0175",
+    "youtubeId": "qWMNO8gq_cg",
+    "startseconde": 0,
+    "artiest": "Macklemore & Ryan Lewis",
+    "titel": "Can't Hold Us",
+    "jaar": 2011,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0176",
+    "youtubeId": "ovG2QwiObhk",
+    "startseconde": 0,
+    "artiest": "Dua Lipa",
+    "titel": "Levitating",
+    "jaar": 2020,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0177",
+    "youtubeId": "ekr2nIex040",
+    "startseconde": 0,
+    "artiest": "ROSÉ & Bruno Mars",
+    "titel": "APT.",
+    "jaar": 2024,
+    "soloOfGroep": "groep"
+  },
+  {
+    "id": "0178",
+    "youtubeId": "zjumtUhhGrg",
+    "startseconde": 0,
+    "artiest": "Michael Jackson",
+    "titel": "Smooth Criminal",
+    "jaar": 1987,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0179",
+    "youtubeId": "o9YyEeHSC4U",
+    "startseconde": 0,
+    "artiest": "Bon Jovi",
+    "titel": "It's My Life",
+    "jaar": 2000,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0180",
+    "youtubeId": "DUT5rEU6pqM",
+    "startseconde": 0,
+    "artiest": "Shakira feat. Wyclef Jean",
+    "titel": "Hips Don't Lie",
+    "jaar": 2006,
+    "soloOfGroep": "groep"
+  },
+  {
+    "id": "0181",
+    "youtubeId": "TTOPBQhrvtQ",
+    "startseconde": 0,
+    "artiest": "Lady Gaga",
+    "titel": "Bad Romance",
+    "jaar": 2009,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0182",
+    "youtubeId": "QrJosGJj7w0",
+    "startseconde": 0,
+    "artiest": "Rihanna feat. Calvin Harris",
+    "titel": "We Found Love",
+    "jaar": 2011,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0183",
+    "youtubeId": "5cYYV_OxnJc",
+    "startseconde": 0,
+    "artiest": "Noordkaap",
+    "titel": "Ik Hou Van U",
+    "jaar": 1995,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0184",
+    "youtubeId": "Z3-r4rgmFns",
+    "startseconde": 0,
+    "artiest": "K3",
+    "titel": "Heyah Mama",
+    "jaar": 1999,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0185",
+    "youtubeId": "bW6PowAIAxg",
+    "startseconde": 0,
+    "artiest": "Milk Inc.",
+    "titel": "Walk On Water",
+    "jaar": 2000,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0186",
+    "youtubeId": "85IZa6NPLWk",
+    "startseconde": 0,
+    "artiest": "Clouseau",
+    "titel": "En Dans",
+    "jaar": 2001,
+    "soloOfGroep": "groep",
+    "themas": [
+      "nl",
+      "pop"
+    ]
+  },
+  {
+    "id": "0187",
+    "youtubeId": "N0OLEgc-Glk",
+    "startseconde": 0,
+    "artiest": "BLØF feat. Geike Arnaert.",
+    "titel": "Zoutelande",
+    "jaar": 2017,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0188",
+    "youtubeId": "C0FC1hO8aMc",
+    "startseconde": 0,
+    "artiest": "Pommelien Thijs",
+    "titel": "Atlas",
+    "jaar": 2025,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0189",
+    "youtubeId": "wvUQcnfwUUM",
+    "startseconde": 0,
+    "artiest": "Mungo Jerry",
+    "titel": "In the Summertime",
+    "jaar": 1970,
+    "soloOfGroep": "groep"
+  },
+  {
+    "id": "0190",
+    "youtubeId": "ETxmCCsMoD0",
+    "startseconde": 0,
+    "artiest": "ABBA",
+    "titel": "Money, Money, Money",
+    "jaar": 1976,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0191",
+    "youtubeId": "TXGbhniTBrU",
+    "startseconde": 0,
+    "artiest": "Queen",
+    "titel": "We Will Rock You",
+    "jaar": 1977,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0192",
+    "youtubeId": "aXgSHL7efKg",
+    "startseconde": 0,
+    "artiest": "CHIC",
+    "titel": "Le Freak",
+    "jaar": 1978,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0193",
+    "youtubeId": "9EcjWd-O4jI",
+    "startseconde": 0,
+    "artiest": "Technotronic",
+    "titel": "Pump Up The Jam",
+    "jaar": 1989,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0194",
+    "youtubeId": "otCpCn0l4Wo",
+    "startseconde": 0,
+    "artiest": "M.C. Hammer",
+    "titel": "U Can't Touch This",
+    "jaar": 1990,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0195",
+    "youtubeId": "ho1RzYneMtM",
+    "startseconde": 0,
+    "artiest": "Ed Sheeran",
+    "titel": "Bad Habits",
+    "jaar": 2021,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0196",
+    "youtubeId": "pTdihu-mp90",
+    "startseconde": 0,
+    "artiest": "James Brown",
+    "titel": "I Feel Good",
+    "jaar": 1965,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0197",
+    "youtubeId": "XEjLoHdbVeE",
+    "startseconde": 0,
+    "artiest": "ABBA",
+    "titel": "Gimme! Gimme! Gimme! (A Man After Midnight)",
+    "jaar": 1979,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0198",
+    "youtubeId": "w15oWDh02K4",
+    "startseconde": 0,
+    "artiest": "Gigi D'Agostino",
+    "titel": "L'Amour Toujours",
+    "jaar": 1999,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0199",
+    "youtubeId": "b7k0a5hYnSI",
+    "startseconde": 0,
+    "artiest": "Natasha Bedingfield",
+    "titel": "Unwritten",
+    "jaar": 2004,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0200",
+    "youtubeId": "dW2MmuA1nI4",
+    "startseconde": 0,
+    "artiest": "Sean Paul",
+    "titel": "Temperature",
+    "jaar": 2005,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0201",
+    "youtubeId": "bixuI_GV5I0",
+    "startseconde": 0,
+    "artiest": "Mark Ronson ft. Amy Winehouse",
+    "titel": "Valerie",
+    "jaar": 2007,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0202",
+    "youtubeId": "vk6014HuxcE",
+    "startseconde": 0,
+    "artiest": "JAY-Z feat. Alicia Keys",
+    "titel": "Empire State of Mind",
+    "jaar": 2009,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0203",
+    "youtubeId": "lWA2pjMjpBs",
+    "startseconde": 0,
+    "artiest": "Rihanna",
+    "titel": "Diamonds",
+    "jaar": 2012,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0204",
+    "youtubeId": "tD4HCZe-tew",
+    "startseconde": 0,
+    "artiest": "Zara Larsson",
+    "titel": "Lush Life",
+    "jaar": 2015,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0205",
+    "youtubeId": "2H0yWKdZM8g",
+    "startseconde": 0,
+    "artiest": "André Hazes",
+    "titel": "Leef",
+    "jaar": 2015,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0206",
+    "youtubeId": "nPa_O1fJwjY",
+    "startseconde": 0,
+    "artiest": "Frans Bauer",
+    "titel": "Heb je even voor mij",
+    "jaar": 2002,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0207",
+    "youtubeId": "irNKQQ4U5ck",
+    "startseconde": 0,
+    "artiest": "Clouseau",
+    "titel": "Vonken & Vuur",
+    "jaar": 2006,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0208",
+    "youtubeId": "qjlVAsvQLM8",
+    "startseconde": 0,
+    "artiest": "Backstreet Boys",
+    "titel": "I Want It That Way",
+    "jaar": 1999,
+    "soloOfGroep": "groep"
+  },
+  {
+    "id": "0209",
+    "youtubeId": "kIDWgqDBNXA",
+    "startseconde": 0,
+    "artiest": "Christina Aguilera",
+    "titel": "Genie In A Bottle",
+    "jaar": 1999,
+    "soloOfGroep": "solo"
+  },
+  {
+    "id": "0210",
+    "youtubeId": "sQgd6MccwZc",
+    "startseconde": 0,
+    "artiest": "Destiny's Child",
+    "titel": "Say My Name",
+    "jaar": 1999,
+    "soloOfGroep": "groep",
+    "themas": [
+      "pop"
+    ]
+  },
+  {
+    "id": "0211",
+    "youtubeId": "HEXWRTEbj1I",
+    "startseconde": 0,
+    "artiest": "Haddaway",
+    "titel": "What Is Love",
+    "jaar": 1993,
+    "soloOfGroep": "solo",
+    "themas": [
+      "pop"
     ]
   }
 ]
