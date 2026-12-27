@@ -1,74 +1,50 @@
 'use strict';
-/* Muziekspeler voor online.html: eigen bestand als het er is, anders de officiële YouTube-speler. */
-function maakSpeler(vak, opStaat) {
-  const { geluid } = Muziek;
-  let lied = null, yt = null, ytKlaar = false, api = null, beurt = 0, staat = 'stil', bewaak = 0, wil = false;
-  const eigen = () => !!lied && Muziek.heeft(lied.id);
-  const zet = s => { if (s === staat) return; staat = s; vak.classList.toggle('wacht', s === 'wacht' && !eigen()); opStaat(s); };
-  const laadApi = () => api ||= new Promise((ok, nee) => {
-    window.onYouTubeIframeAPIReady = ok;
-    const s = document.createElement('script');
-    s.src = 'https://www.youtube.com/iframe_api';
-    s.onerror = () => { s.remove(); api = null; nee(); };
-    document.head.append(s);
-  });
-  function kijk(mijn) { // start YouTube niet vanzelf (iPhone)? dan een startknop
-    clearTimeout(bewaak);
-    bewaak = setTimeout(() => {
-      if (mijn !== beurt || !wil || !ytKlaar) return;
-      const s = yt.getPlayerState();
-      if (s !== 1 && s !== 3) zet('wacht');
-    }, 2600);
-  }
-  async function speelYt(mijn) {
-    if (!navigator.onLine) return zet('fout');
-    try { await laadApi(); } catch { if (mijn === beurt) zet('fout'); return; }
-    if (mijn !== beurt) return;
-    const laad = () => { yt.loadVideoById({ videoId: lied.id, startSeconds: lied.start || 0 }); kijk(beurt); };
-    if (yt) { if (ytKlaar) laad(); return; }
-    yt = new YT.Player(vak.querySelector('.yt'), {
-      width: '100%', height: '100%', playerVars: { playsinline: 1, rel: 0, origin: location.origin },
-      events: {
-        onReady: () => { ytKlaar = true; if (lied && wil && !eigen()) laad(); },
-        onStateChange: e => {
-          if (!lied || eigen()) return;
-          if (e.data === 1) wil ? zet('speelt') : yt.pauseVideo();
-          else if (e.data === 2) zet('pauze');
-          else if (e.data === 0) zet('klaar');
-        },
-        onAutoplayBlocked: () => { if (lied && !eigen()) zet('wacht'); },
-        onError: () => { if (lied && !eigen()) zet('fout'); },
-      },
-    });
+/* Muziekspeler voor online.html: speelt het muziekbestand dat bij de kaart hoort.
+   zoek(id) geeft het liedje uit de lijst, zodat muziek uit de familiekluis gehaald kan worden. */
+function maakSpeler(vak, opStaat, zoek) {
+  const { geluid } = Muziek, bezig = new Map();
+  let lied = null, beurt = 0, staat = 'stil', wil = false;
+  const zet = s => { if (s === staat) return; staat = s; opStaat(s); };
+  const eigen = () => !!lied && Muziek.actief();
+  function haal(id) {
+    const l = zoek(id);
+    if (!l || !Muziek.teHalen(l) || !Muziek.wachtwoord() || !navigator.onLine) return null;
+    if (!bezig.has(id)) bezig.set(id, Muziek.haal(id, undefined, l.muziek).catch(() => {}).finally(() => bezig.delete(id)));
+    return bezig.get(id);
   }
   geluid.addEventListener('playing', () => { if (eigen()) zet('speelt'); });
   geluid.addEventListener('pause', () => { if (eigen() && staat === 'speelt') zet('pauze'); });
   geluid.addEventListener('ended', () => { if (eigen()) zet('klaar'); });
-  geluid.addEventListener('error', () => { if (eigen() && Muziek.actief()) zet('fout'); });
-  const startEigen = () => geluid.play().catch(e => { if (e.name === 'NotAllowedError') zet('wacht'); });
-  return {
+  geluid.addEventListener('error', () => { if (eigen()) zet('fout'); });
+  const start = () => geluid.play().catch(e => { if (e.name === 'NotAllowedError') zet('wacht'); });
+  const speler = {
     get staat() { return staat; },
+    klaarzetten(l) { haal(l.id); }, // al ophalen terwijl iedereen zich klaarmaakt
     async speel(l) {
-      const mijn = ++beurt;
-      this.stop();
-      beurt = mijn;
+      speler.stop();
+      const mijn = beurt;
       lied = l;
       wil = true;
       zet('laden');
-      if (!eigen()) return speelYt(mijn);
+      const onderweg = haal(l.id);
+      if (onderweg) await (Muziek.heeft(l.id) ? Promise.race([onderweg, new Promise(r => setTimeout(r, 6000))]) : onderweg);
+      if (mijn !== beurt) return;
+      if (!Muziek.heeft(l.id)) return zet('fout');
       try { await Muziek.laad(l.id); } catch { if (mijn === beurt) zet('fout'); return; }
-      if (mijn !== beurt) return Muziek.ruim();
+      if (mijn !== beurt) return;
       Muziek.zetEinde(0);
       if ('mediaSession' in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: 'Raad het liedje', artist: 'Rewind' });
-      if (wil) startEigen();
+      if (wil) start();
     },
-    pauze() { wil = false; clearTimeout(bewaak); if (!lied) return; if (eigen()) geluid.pause(); else if (ytKlaar) yt.pauseVideo(); if (staat !== 'klaar') zet('pauze'); },
+    pauze() { wil = false; if (!lied) return; if (eigen()) geluid.pause(); if (!['klaar', 'fout'].includes(staat)) zet('pauze'); },
     verder() {
       if (!lied) return;
       wil = true;
-      if (staat === 'klaar' || staat === 'fout') return this.speel(lied);
-      if (eigen()) startEigen(); else if (ytKlaar) { yt.playVideo(); kijk(beurt); }
+      if (staat === 'klaar' || staat === 'fout') return speler.speel(lied);
+      if (eigen()) start();
     },
-    stop() { beurt++; wil = false; clearTimeout(bewaak); Muziek.ruim(); if (ytKlaar) yt.stopVideo(); lied = null; staat = 'stil'; vak.classList.remove('wacht'); },
+    stop() { beurt++; wil = false; Muziek.ruim(); lied = null; staat = 'stil'; },
   };
+  vak.addEventListener('click', () => { if (staat === 'wacht') speler.verder(); }); // de browser wil eerst een tik
+  return speler;
 }

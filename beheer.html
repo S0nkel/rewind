@@ -26,7 +26,7 @@
   <div id="tegels" class="deel"></div>
   <div id="zoekLijst" class="kaartlijst" hidden></div>
   <nav class="menulijst" id="meer" aria-label="Meer">
-    <a class="knop" href="./#muziek"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg><span>Muziek toevoegen<small>Al je liedjes in één keer</small></span></a>
+    <a class="knop" href="./#muziek"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg><span>Muziek koppelen<small>Al je bestanden in één keer</small></span></a>
     <button data-deel="print"><svg viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-3M7 14h10v7H7z"/></svg><span>Kaarten afdrukken<small>Alles of één thema</small></span></button>
     <button data-deel="delen"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg><span>Online zetten<small>Startpakket en reservekopie</small></span></button>
   </nav>
@@ -36,7 +36,7 @@
   <header><button class="rond" data-deel="kaarten" aria-label="Terug"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="themaTitel"></h2><button class="rond" id="themaMeer" aria-label="Opties voor dit thema"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></svg></button></header>
   <p class="klein-tekst" id="themaAantal"></p>
   <div class="werkbalk">
-  <div class="rij" id="themaKnoppen"><button class="primair" id="themaKaart"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nieuw liedje</button><button id="themaVink">Kies uit de lijst</button></div>
+  <div class="rij" id="themaKnoppen"><button class="primair" id="themaKaart"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nieuw liedje</button><a class="knop primair" id="themaAlles" href="./#muziek" hidden>Al je muziek in één keer koppelen</a><button id="themaVink">Kies uit de lijst</button></div>
   <input id="zoekThema" type="search" placeholder="Zoek op titel, artiest of jaar" aria-label="Zoek in dit thema">
   </div>
   <div id="lijst" class="kaartlijst"></div>
@@ -116,22 +116,15 @@
 <dialog id="maker" aria-labelledby="kop">
   <header><h2 id="kop">Nieuw liedje</h2><button class="rond" id="sluitMaker" aria-label="Sluiten"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
   <form id="form" novalidate>
-    <div class="veld"><label for="link">1. Plak de YouTube-link</label>
-      <div class="linkrij"><input id="link" type="url" placeholder="https://youtu.be/…" autocomplete="off"><button type="button" class="klein" id="plak">Plak</button></div>
-      <a class="klein-tekst" id="zoekYt" href="https://www.youtube.com/" target="_blank" rel="noopener">Zoek het liedje op YouTube</a></div>
-    <p class="veldkop">2. Kijk de kaart na</p>
-    <div class="voorbeeld" aria-label="Voorbeeld van de kaart"><div id="vbVoor"></div><div id="vbAchter"></div></div>
     <div class="rij">
       <label class="veld">Artiest <input id="artiest" autocomplete="off"></label>
       <label class="veld">Titel <input id="titel" autocomplete="off"></label>
       <label class="veld">Jaar <input id="jaar" inputmode="numeric" maxlength="4" placeholder="1985"></label>
       <label class="veld">Zanger <select id="soloOfGroep"><option value="solo">Solo</option><option value="groep">Groep of duet</option></select></label>
     </div>
+    <div class="voorbeeld" aria-label="Voorbeeld van de kaart"><div id="vbVoor"></div><div id="vbAchter"></div></div>
     <div class="veld"><span>Thema's <small id="themaUitleg"></small></span><div id="themaVak" class="themas"></div></div>
-    <details id="meerVelden"><summary>Meer opties</summary>
-      <label class="veld"><span>Start op seconde <small>Handig als het liedje een lange intro heeft.</small></span><input id="startseconde" type="number" inputmode="numeric" min="0" step="1" value="0"></label>
-      <label class="veld"><span>Eigen muziekbestand <small>Hiermee speelt de kaart zonder reclame.</small></span><input id="bestand" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg"></label>
-    </details>
+    <label class="veld"><span>Muziekbestand <small id="bestandTekst">Mag ook later.</small></span><input id="bestand" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg"></label>
     <div class="vast"><p id="fout" class="fout" role="alert" hidden></p><button class="primair groot" id="bewaarKnop">Bewaren</button></div>
   </form>
 </dialog>

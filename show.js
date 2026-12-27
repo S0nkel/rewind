@@ -224,11 +224,11 @@ const Show = (() => {
     return { m, stoot, stop: () => { leeft = false; } };
   }
 
-  function flipKaart(l) { // l: { id, start, artiest, titel, jaar, groep }
+  function flipKaart(l) { // l: { id, artiest, titel, jaar, groep }
     const f = maak('div', 'flip');
     f.setAttribute('role', 'img');
     f.setAttribute('aria-label', `${l.artiest}, ${l.titel}, ${l.jaar}, ${l.groep ? 'groep' : 'solo'}`);
-    f.innerHTML = `<div>${voorkant(`rewind:yt:${l.id}:${l.start || 0}`)}</div><div>${achterkant(l)}</div>`;
+    f.innerHTML = `<div>${voorkant(Muziek.code(l.id))}</div><div>${achterkant(l)}</div>`;
     return f;
   }
   function kaartje(k) {

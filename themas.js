@@ -77,7 +77,7 @@ const Themas = (() => {
     teken();
   }
 
-  // pakket met bekende liedjes; eigen liedjes met dezelfde video gaan voor
+  // pakket met bekende liedjes; een eigen kaart met dezelfde sleutel gaat voor
   const json = async (naam, anders) => { try { const r = await fetch(naam, { cache: 'no-cache' }); return r.ok ? await r.json() : anders; } catch { return anders; } };
   // startpakket: aan of uit, en welke liedjes eruit gehaald zijn (weg). De keuze op dit toestel gaat voor tot ze online staat.
   const netjes = p => ({ aan: p?.aan !== false, weg: Array.isArray(p?.weg) ? p.weg : [], muziek: p?.muziek && typeof p.muziek === 'object' && !Array.isArray(p.muziek) ? p.muziek : {} }); // muziek: liedjes in de familiekluis

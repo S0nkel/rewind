@@ -165,8 +165,10 @@ const Kamer = (() => {
       stuur(JSON.parse(JSON.stringify(open)));
     }
     const pot = () => liedjes().filter(l => Themas.past(l, S.opzet.themas));
+    let vorigePot = [];
     function kiesLied() {
-      const alles = pot().length ? pot() : liedjes();
+      const thema = pot(), alles = thema.length ? thema : liedjes().length ? liedjes() : vorigePot;
+      vorigePot = alles;
       let nieuw = alles.filter(l => !S.gespeeld.includes(l.youtubeId));
       if (!nieuw.length) { S.gespeeld = []; nieuw = alles; }
       const l = nieuw[Math.floor(Math.random() * nieuw.length)];
@@ -188,6 +190,7 @@ const Kamer = (() => {
     }
     if (S.opzet.teams && !S.ploegen.length) zetTeams();
     function begin() {
+      if (!liedjes().length) return; // nog geen muziek
       if (S.opzet.teams) {
         const los = S.spelers.filter(s => s.aan && s.ploeg === null);
         for (const s of los) { // wie niets koos, komt bij het kleinste team; er zijn altijd minstens twee teams
@@ -208,8 +211,8 @@ const Kamer = (() => {
     function ronde() {
       const l = kiesLied();
       S.ronde++;
-      S.geheim = { id: l.youtubeId, start: Number(l.startseconde) || 0, artiest: l.artiest, titel: l.titel, jaar: l.jaar, groep: l.soloOfGroep === 'groep' };
-      Object.assign(S, { lied: { id: S.geheim.id, start: S.geheim.start }, skips: [], druk: null, micro: null, houder: null, rad: null, gok: null, stemmen: {}, antwoord: null, uitslag: null, plek: null });
+      S.geheim = { id: l.youtubeId, artiest: l.artiest, titel: l.titel, jaar: l.jaar, groep: l.soloOfGroep === 'groep' };
+      Object.assign(S, { lied: { id: S.geheim.id }, skips: [], druk: null, micro: null, houder: null, rad: null, gok: null, stemmen: {}, antwoord: null, uitslag: null, plek: null });
       if (tijdlijn()) {
         for (let i = 0; i < S.ploegen.length; i++) {
           S.beurt = (S.beurt + 1) % S.ploegen.length;
@@ -308,7 +311,7 @@ const Kamer = (() => {
       const p = S.ploegen[S.beurt], j = S.geheim.jaar;
       if (S.plek === null) return;
       const goed = j >= (p.kaarten[S.plek - 1]?.jaar ?? -Infinity) && j <= (p.kaarten[S.plek]?.jaar ?? Infinity);
-      const { id, start, ...k } = S.geheim;
+      const { id, ...k } = S.geheim;
       if (goed) p.kaarten.splice(S.plek, 0, { ...k });
       onthul({ goed, ploeg: p.id, plek: S.plek });
     }

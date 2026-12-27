@@ -81,7 +81,7 @@
     <div class="tweeluik"><div class="deel">
     <button class="filmknop" id="naarFilm"><span class="casvak" id="casFilm"></span><span class="rond"><svg><use href="#i-speel"/></svg></span><b id="filmNaam">Tijdlijn</b><small>Bekijk de video</small></button>
     <div class="keuze breed" id="regelKeuze"><button value="0">Tijdlijn</button><button value="1">Raad &amp; zing</button><button value="2">Tv en online</button></div>
-    <button class="primair groot" id="proef">Probeer met Stop The Wedding</button>
+    <button class="primair groot" id="proef">Probeer een liedje</button>
     </div><div class="deel">
     <ol class="stappen" id="regels0">
       <li><b>Leg de kaarten klaar</b>Met de QR-code naar boven. Elke ploeg krijgt in de app een startjaar.</li>
@@ -124,13 +124,12 @@
         <div class="menulijst">
           <a class="knop" href="beheer.html"><svg><use href="#i-kaart"/></svg><span>Kaarten en thema's<small>Bekijk alle liedjes, voeg er toe</small></span></a>
           <a class="knop" href="beheer.html#print"><svg><use href="#i-print"/></svg><span>Kaarten afdrukken<small>Alles of één thema</small></span></a>
-          <button data-naar="muziek"><svg><use href="#i-noot"/></svg><span>Muziek zonder reclame<small>Speel je eigen muziekbestanden</small></span></button>
+          <button data-naar="muziek"><svg><use href="#i-noot"/></svg><span>Muziek koppelen<small>Voeg muziekbestanden toe aan je kaarten</small></span></button>
           <button id="naarBeginscherm"><svg><use href="#i-gsm"/></svg><span>Zet op je beginscherm<small>Speel op volledig scherm</small></span></button>
         </div>
         <h3>Spelen zonder kaart</h3>
         <div class="paneel lijst">
           <details class="optieblok"><summary>Thema: <span id="vrijThemaTekst"></span></summary><div id="vrijThema"></div></details>
-          <label class="optie"><span>Alleen zonder reclame<small>Enkel liedjes met een eigen muziekbestand</small></span><input type="checkbox" id="alleenEigen"></label>
         </div>
       </div>
       <div class="deel">
@@ -142,7 +141,6 @@
         </div>
         <h3>Scherm en geluid</h3>
         <div class="paneel lijst">
-          <label class="optie"><span>Video verbergen<small>Zo verklapt het scherm niets</small></span><input type="checkbox" id="verberg"></label>
           <label class="optie"><span>Geluidjes<small>Bij juist, fout en winst</small></span><input type="checkbox" id="geluid"></label>
           <label class="optie"><span>Scherm aan houden<small id="wakkerNiet" class="fout" hidden>Kan niet in deze browser</small></span><input type="checkbox" id="wakker"></label>
         </div>
@@ -151,11 +149,11 @@
   </section>
 
   <section id="muziek" hidden>
-    <header><button class="rond" data-terug aria-label="Terug"><svg><use href="#i-terug"/></svg></button><h2>Muziek zonder reclame</h2></header>
+    <header><button class="rond" data-terug aria-label="Terug"><svg><use href="#i-terug"/></svg></button><h2>Muziek koppelen</h2></header>
     <div class="paneel">
-      <p class="teller"><b id="eigenAantal">0</b> van <span id="totaalAantal">0</span> liedjes reclamevrij</p>
+      <p class="teller"><b id="eigenAantal">0</b> van <span id="totaalAantal">0</span> kaarten hebben muziek</p>
       <div class="meter"><i id="eigenMeter"></i></div>
-      <p>Voeg muziekbestanden toe die je zelf hebt, zoals gekochte downloads of je eigen cd's. Rewind speelt dan je eigen bestand in plaats van YouTube: <b>volledig, zonder reclame en zonder internet</b>.</p>
+      <p>Voeg muziekbestanden toe die je zelf hebt, zoals gekochte downloads of je eigen cd's. Ze spelen <b>volledig, zonder reclame en zonder internet</b>.</p>
     </div>
     <form id="kluis" class="paneel" hidden>
       <h3>Familiekluis</h3>
@@ -170,11 +168,9 @@
     <p id="importMelding" class="melding" hidden role="status"></p>
     <div id="nakijken" class="paneel" hidden><h3 id="nakijkKop"></h3><div id="nakijkLijst" class="deel"></div><button class="primair" id="nakijkKnop">Koppel deze liedjes</button></div>
     <a class="knop" id="naarDelen" href="beheer.html#delen" hidden>Zet ook op de andere gsm's</a>
+    <div class="keuze breed" id="muziekKeuze"><button value="0">Te koppelen <small></small></button><button value="1">Gekoppeld <small></small></button></div>
+    <input id="zoekMuziek" type="search" placeholder="Zoek een kaart" aria-label="Zoek een kaart">
     <div id="eigenLijst" class="paneel lijst"></div>
-    <div class="paneel">
-      <h3>Of met YouTube Premium</h3>
-      <p>Heb je Premium, log dan in op youtube.com in dezelfde browser als Rewind en laat cookies van YouTube toe. Zie je toch reclame, dan blokkeert je browser die cookies.</p>
-    </div>
   </section>
 
   <section id="ploegen" hidden>
@@ -237,19 +233,18 @@
 
   <section id="aftellen" hidden>
     <div id="casTel"></div>
-    <div class="gsm" aria-hidden="true"></div>
-    <p class="draai" id="draaiTekst">Draai je gsm om</p>
+    <p class="draai" id="draaiTekst">Luister goed…</p>
     <p class="cijfer" id="cijfer" aria-live="assertive"></p>
   </section>
 
   <section id="spelen" hidden>
-    <header><button class="rond" data-terug aria-label="Terug"><svg><use href="#i-terug"/></svg></button><p class="status" id="status" aria-live="polite"></p><span class="merk" id="bronMerk"></span></header>
+    <header><button class="rond" data-terug aria-label="Terug"><svg><use href="#i-terug"/></svg></button><p class="status" id="status" aria-live="polite"></p><span class="tegenwicht"></span></header>
     <button class="primair groot" id="grootStart" hidden>▶ Start muziek</button>
     <div class="speelveld"><div class="links">
     <p class="opdracht" id="opdracht" hidden></p>
-    <div class="spelervak" id="vak">
-      <div class="speler"><div id="yt"></div></div>
-      <div class="deksel" id="deksel" aria-hidden="true"></div><span class="tik">▶</span>
+    <div class="spelervak verberg" id="vak">
+      <div class="speler"></div>
+      <div class="deksel" id="deksel" aria-hidden="true"></div>
       <div class="omdraai" id="omdraai" hidden></div>
     </div>
     <div class="voortgang"><span id="tijdNu">0:00</span><div class="meter"><i id="tijdMeter"></i></div><span id="tijdTot">0:00</span></div>
@@ -257,7 +252,6 @@
     <div class="bediening">
       <button class="rond" id="opnieuw" aria-label="Opnieuw vanaf het begin"><svg><use href="#i-opnieuw"/></svg></button>
       <button class="rond hoofd" id="pauze" aria-label="Pauze"><svg><use href="#i-pauze"/></svg></button>
-      <button class="rond" id="kijk" aria-label="Toon de speler" hidden></button>
     </div>
     </div><div class="rechts">
     <div id="drukVak"></div>

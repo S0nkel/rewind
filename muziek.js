@@ -1,9 +1,11 @@
 'use strict';
-/* Eigen muziek: bestanden blijven op dit toestel (IndexedDB) en worden nooit verstuurd. */
+/* De muziek bij de kaarten: bestanden blijven op dit toestel (IndexedDB) of gaan versleuteld naar de familiekluis.
+   Elke kaart heeft een vaste sleutel van 11 tekens. Die staat in de QR-code en in het veld youtubeId: zo heet het
+   nog omdat oudere kaarten hun sleutel van een YouTube-video kregen. */
 const Muziek = (() => {
   let db = null;
-  const ids = new Map(); // YouTube-id -> bestandsnaam
-  const info = new Map(); // YouTube-id -> { nieuw: nog niet in de kluis, v: versie uit de kluis }
+  const ids = new Map(); // kaartsleutel -> bestandsnaam
+  const info = new Map(); // kaartsleutel -> { nieuw: nog niet in de kluis, v: versie uit de kluis }
 
   function vraag(modus, doe) {
     return new Promise((ok, nee) => {
@@ -58,6 +60,13 @@ const Muziek = (() => {
   // in de kluis zit een liedje dat hier nog ontbreekt, of er is een nieuwere versie van
   const teHalen = l => !!l.muziek && (!ids.has(l.youtubeId) || (ids.get(l.youtubeId) === KLUIS && info.get(l.youtubeId).v !== Number(l.muziek)));
   const KLUIS = 'Familiekluis';
+  // kan dit toestel het liedje spelen: het bestand staat hier, of we kunnen het meteen uit de kluis halen
+  const kan = l => ids.has(l.youtubeId) || (!!l.muziek && !!wachtwoord && navigator.onLine);
+  const zonder = l => !l.muziek && !ids.has(l.youtubeId); // nog geen muziek gekoppeld, ook niet door iemand anders
+  const code = id => 'rewind:k:' + id; // inhoud van de QR-code
+  const leesCode = t => /^rewind:(?:k:([\w-]{11})|yt:([\w-]{11}):\d{1,5})$/.exec(t.trim())?.slice(1).find(Boolean) || null;
+  const TEKENS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  const nieuweSleutel = () => [...crypto.getRandomValues(new Uint32Array(11))].map(n => TEKENS[n % 62]).join('');
   /* Familiekluis: online staat enkel versleutelde muziek. Zonder wachtwoord is ze onleesbaar. */
   const WW = 'rewind.wachtwoord';
   let wachtwoord = '';
@@ -223,7 +232,7 @@ const Muziek = (() => {
     }
   });
   return {
-    klaar, ids, info, bewaarBestand, staatOnline, teHalen, wis, herken, koppel, versleutel, haal, pad, verhuis, zetWachtwoord,
+    klaar, ids, info, bewaarBestand, staatOnline, teHalen, kan, zonder, code, leesCode, nieuweSleutel, wis, herken, koppel, versleutel, haal, pad, verhuis, zetWachtwoord,
     wachtwoord: () => wachtwoord, geluid, laad, ruim,
     heeft: id => ids.has(id),
     actief: () => !!adres,

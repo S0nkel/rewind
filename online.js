@@ -92,7 +92,8 @@ $('maak').onclick = async () => {
   toonDeur('nieuw');
   tekenOpzet();
   await geladen;
-  Themas.kiezer($('oThemas'), lijst, opzet.themas, t => { opzet.themas = t; });
+  const metMuziek = lijst.filter(Muziek.kan);
+  Themas.kiezer($('oThemas'), metMuziek.length ? metMuziek : lijst, opzet.themas, t => { opzet.themas = t; });
 };
 $('nieuwTerug').onclick = () => toonDeur('keuze');
 if (location.hash === '#nieuw') { history.replaceState(null, '', location.pathname + location.search); $('maak').click(); }
@@ -114,14 +115,34 @@ const speler = maakSpeler($('podium'), staat => {
   if (!S) return;
   if (staat === 'klaar' && ben.leider && hoor()) motor.leider.geluidKlaar();
   if (staat === 'klaar' && !ben.leider && ben.rol === 'scherm' && S.fase === 'luister') net.stuur({ t: 'geluidKlaar', id: ik.id, r: S.ronde });
-  if (staat === 'fout' && S.fase === 'luister') melding('Dit liedje wil hier niet afspelen. Tik op overslaan.');
-});
+  if (staat === 'fout' && S.fase === 'luister') melding(!lijst.some(Muziek.kan) ? 'Op dit toestel staat nog geen muziek. Koppel ze bij Opties, Muziek.' : 'Dit liedje speelt niet op dit toestel. Tik op overslaan.');
+}, id => lijst.find(l => l.youtubeId === id));
+
+/* Welke liedjes kunnen gespeeld worden? Elk toestel vertelt de spelleider welke muziek het heeft.
+   We spelen enkel wat klinkt op het toestel dat de muziek speelt, of op alle toestellen samen. */
+const kort = l => l.youtubeId.slice(0, 5), kunnen = new Map(); // toestel -> { rol, set, t }
+const mijnMuziek = () => lijst.filter(Muziek.kan).map(kort);
+function hoorMuziek(m) {
+  const k = kunnen.get(m.id) || {};
+  Object.assign(k, { rol: m.rol, t: Date.now() });
+  if (typeof m.kan === 'string') k.set = new Set(m.kan.match(/.{5}/g) || []);
+  kunnen.set(m.id, k);
+}
+function speelbaar() {
+  const iedereen = (motor?.S.opzet || ben.opzet).muziek === 'iedereen';
+  const daar = [...kunnen.values()].filter(k => k.set && Date.now() - k.t < 25000 && (iedereen || k.rol === 'scherm'));
+  const hier = iedereen || ben.rol === 'scherm' || !daar.length ? [new Set(mijnMuziek())] : [];
+  const sets = [...hier, ...daar.map(k => k.set)].filter(s => s.size).sort((a, b) => b.size - a.size);
+  if (!sets.length) return [];
+  const samenIn = lijst.filter(l => sets.every(s => s.has(kort(l))));
+  return samenIn.length ? samenIn : lijst.filter(l => sets[0].has(kort(l)));
+}
 async function wakker() { try { if (!slot && document.visibilityState === 'visible') { slot = await navigator.wakeLock?.request('screen'); if (slot) slot.onrelease = () => { slot = null; }; } } catch {} }
 document.addEventListener('visibilitychange', () => { if (ben) { wakker(); if (document.visibilityState === 'visible') groet(true); } });
 document.addEventListener('click', () => { if (ben) wakker(); });
-const groet = vraag => {
+const groet = (vraag, metMuziek = vraag) => {
   if (!ben || ben.leider) return;
-  net?.stuur({ t: 'hoi', id: ik.id + (ben.rol === 'scherm' ? 's' : ''), naam: ik.naam, rol: ben.rol, vraag });
+  net?.stuur({ t: 'hoi', id: ik.id + (ben.rol === 'scherm' ? 's' : ''), naam: ik.naam, rol: ben.rol, vraag, ...(metMuziek && { kan: mijnMuziek().join('') }) });
 };
 function actie(m) {
   const b = { ...m, id: ik.id, r: S?.ronde };
@@ -132,6 +153,7 @@ function melding(t) { $('net').textContent = t; $('net').hidden = !t; }
 async function binnen(b) {
   ben = b;
   S = null;
+  kunnen.clear();
   laatst = Date.now();
   $('deur').hidden = true;
   $('kamer').hidden = false;
@@ -157,9 +179,12 @@ async function binnen(b) {
     nieuw = await Kamer.verbinding(b.code, !!b.leider, m => {
       if (ben !== b) return;
       if (b.leider) {
+        if (m.t === 'hoi') hoorMuziek(m);
         if (!motor) return;
         if (m.t === 'geluidKlaar' || m.t === 'schermSkip') return m.r === motor.S.ronde && motor.leider[m.t === 'schermSkip' ? 'skip' : 'geluidKlaar']();
-        return motor.doe(m);
+        motor.doe(m);
+        if (S?.fase === 'wachtzaal') teken(false, S); // er kan muziek bijgekomen zijn
+        return;
       }
       if (S && m.v <= S.v) return;
       laatst = Date.now();
@@ -171,18 +196,19 @@ async function binnen(b) {
   if (b.leider) {
     const vorig = lees(BEWAAR + '.S', null);
     motor = Kamer.motor({
-      code: b.code, opzet: b.opzet, liedjes: () => lijst, S: vorig?.code === b.code ? vorig : null, tempo: window.REWIND_TEMPO || 1,
+      code: b.code, opzet: b.opzet, liedjes: speelbaar, S: vorig?.code === b.code ? vorig : null, tempo: window.REWIND_TEMPO || 1,
       stuur: s => { net.stuur(s); schrijf(BEWAAR + '.S', motor ? motor.S : null); ontvang(s); },
     });
     if (b.rol === 'speler') motor.doe({ t: 'hoi', id: ik.id, naam: ik.naam, rol: 'speler' }); else motor.meld();
   } else groet(true);
   clearInterval(tik);
+  let tel = 0;
   tik = setInterval(() => {
     if (b.leider) {
       if (b.rol === 'speler') motor.doe({ t: 'hoi', id: ik.id, naam: ik.naam, rol: 'speler' });
       return melding(net.open ? '' : 'Geen verbinding met internet. We proberen opnieuw…');
     }
-    groet(!S);
+    groet(!S, !S || ++tel % 4 === 0);
     const stil = Date.now() - laatst;
     if (!S && stil > 14000) return verlaat(net.open ? 'Geen spel gevonden met deze code. Kijk ze goed na.' : 'Verbinden lukt niet. Controleer je internet.');
     if (S) melding(stil > 13000 ? 'De spelleider is even weg. Even geduld…' : '');
@@ -223,7 +249,7 @@ function ontvang(n) {
 }
 function geluidBijFase(o) {
   const luid = hoor();
-  if (S.fase === 'start') { golven.nieuw(); speler.stop(); golven.speel(false); }
+  if (S.fase === 'start') { golven.nieuw(); speler.stop(); golven.speel(false); if (luid) speler.klaarzetten(S.lied); }
   if (S.fase === 'luister') {
     if (luid) { if (speelRonde === S.ronde) speler.verder(); else { speelRonde = S.ronde; speler.speel(S.lied); } } else golven.speel(true);
   } else if (S.fase === 'onthul') { // klein stukje laten horen bij het antwoord
@@ -272,7 +298,7 @@ function teken(nieuweFase, o) {
 }
 // alles waardoor de knoppen opnieuw getekend moeten worden (niet bij elk berichtje: dan zou je typwerk verdwijnen)
 const sleutel = () => [S.fase, S.ronde, S.houder && S.fase !== 'micro' ? S.houder : '', S.rad?.i, mij()?.ploeg, S.fase === 'oordeel' && ik.id in S.stemmen, S.beurt, S.gok,
-  S.fase === 'wachtzaal' ? JSON.stringify([S.spelers, S.schermen, S.opzet]) : ''].join('|');
+  S.fase === 'wachtzaal' ? JSON.stringify([S.spelers, S.schermen, S.opzet, ben.leider && motor ? speelbaar().length : '']) : ''].join('|');
 const knop = (tekst, doe, klasse = '') => { const b = el('button', klasse, tekst); b.type = 'button'; b.onclick = doe; return b; };
 
 /* Cas presenteert op het grote scherm: één zin per moment, en die blijft staan */
@@ -412,8 +438,12 @@ const leiderKnoppen = vak => {
   if (S.fase === 'wachtzaal') {
     const n = S.spelers.filter(s => s.aan).length;
     const b = knop(n ? 'Start het spel' : 'Wachten op spelers…', () => motor.leider.begin(), 'primair groot');
-    b.disabled = !n;
+    const m = speelbaar().length;
+    b.disabled = !n || !m;
     vak.append(b);
+    const t = el('p', 'klein-tekst midden', m ? `${m} ${m === 1 ? 'liedje' : 'liedjes'} met muziek` : 'Er is nog geen muziek op het toestel dat de liedjes speelt. ');
+    if (!m) { const a = el('a', '', 'Muziek koppelen'); a.href = './#muziek'; t.append(a); }
+    vak.append(t);
   } else if (S.fase === 'luister') vak.append(knop('Meteen naar het antwoord', () => motor.leider.skip(), 'klein'));
 };
 
@@ -580,11 +610,11 @@ function lijnen(nieuweFase) {
     const hier = p === S.ploegen[S.beurt], delen = k.map(x => Show.kaartje(x));
     if (hier && f === 'luister' && S.plek !== null) { // dichte kaart zweeft op de gekozen plek
       const d = el('div', 'kaartje zweeft');
-      d.innerHTML = voorkant(`rewind:yt:${S.lied.id}:${S.lied.start}`);
+      d.innerHTML = voorkant(Muziek.code(S.lied.id));
       delen.splice(S.plek, 0, d);
     }
     if (hier && u?.plek != null) {
-      const { id, start, ...kaart } = S.antwoord, d = el('div', 'kaartje landt ' + (u.goed ? 'juist' : 'fout'));
+      const { id, ...kaart } = S.antwoord, d = el('div', 'kaartje landt ' + (u.goed ? 'juist' : 'fout'));
       const fl = Show.flipKaart(S.antwoord);
       d.append(fl);
       u.goed ? delen.splice(u.plek, 1, d) : delen.splice(u.plek, 0, d);

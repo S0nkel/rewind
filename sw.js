@@ -1,5 +1,5 @@
 // Altijd eerst het net (zo zie je updates meteen), de bewaarde versie als je offline bent.
-const NAAM = 'rewind-app-8';
+const NAAM = 'rewind-app-9';
 const BESTANDEN = ['./', 'index.html', 'beheer.html', 'stijl.css', 'app.js', 'muziek.js', 'ploegen.js', 'kaart.js', 'github.js', 'beheer.js', 'slot.js', 'beginscherm.js', 'jsQR.js', 'qrcode.js',
   'songs.json', 'themas.json', 'pakket.json', 'themas.js', 'show.js', 'mascotte.js', 'show.css', 'online.html', 'online.js', 'kamer.js', 'speler.js', 'logo.svg', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-vol.png',
   'bricolage-grotesque-latin-opsz-normal.woff2', 'bricolage-grotesque-latin-ext-opsz-normal.woff2', 'uitleg.jpg', 'raad.jpg', 'tv.jpg', 'promo.jpg',
@@ -13,7 +13,7 @@ self.addEventListener('activate', e => e.waitUntil(caches.keys()
   .then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || u.origin !== location.origin) return; // YouTube en GitHub nooit aanraken
+  if (e.request.method !== 'GET' || u.origin !== location.origin) return; // GitHub nooit aanraken
   if (/\.(mp4|bin)$/.test(u.pathname)) return; // video heeft deelverzoeken nodig, muziek bewaart de app zelf
   e.respondWith((async () => {
     const c = await caches.open(NAAM);

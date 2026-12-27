@@ -49,7 +49,7 @@ function tekenOpzet() {
   $('volgordeKeuze').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String((opzet.volgorde === 'rad') === (b.value === '1'))));
   $('volgordeTekst').textContent = opzet.volgorde === 'rad' ? 'Omgekeerd: het rad kiest eerst je opdracht, dan speelt de muziek.' : 'Origineel: de muziek speelt, je drukt af, en dan kiest het rad je opdracht.';
   $('themaTekst').textContent = themaNamen(opzet.themas);
-  Themas.kiezer($('themaKeuze'), [...(liedjes?.values() || [])], opzet.themas, t => { opzet.themas = t; $('themaTekst').textContent = themaNamen(t); tip(); });
+  Themas.kiezer($('themaKeuze'), speelbaar([]), opzet.themas, t => { opzet.themas = t; $('themaTekst').textContent = themaNamen(t); tip(); });
   $('mic').checked = opzet.mic;
   $('doelTekst').textContent = raad ? 'Punten om te winnen' : 'Kaarten om te winnen';
   $('ploegLijst').replaceChildren(...opzet.namen.map((naam, i) => {
@@ -79,8 +79,9 @@ function tekenOpzet() {
 function tip() {
   const raad = opzet.soort === 'raad', n = speelbaar(opzet.themas).length;
   const nodig = (opzet.doel - (raad ? 0 : 1)) * opzet.namen.length;
+  if (liedjes && !n) return meldGeenLied($('ploegTip'));
   $('ploegTip').textContent = liedjes && n < nodig
-    ? `Dit thema heeft ${n} liedjes. Met ${nodig} of meer hoor je geen liedjes dubbel.` : '';
+    ? `Er ${n === 1 ? 'is 1 liedje' : `zijn ${n} liedjes`} met muziek. Met ${nodig} of meer hoor je geen liedjes dubbel.` : '';
 }
 keuzeKnoppen($('volgordeKeuze'), 0, w => { opzet.volgorde = w ? 'rad' : 'eerst'; tekenOpzet(); });
 $('mic').onchange = () => { opzet.mic = $('mic').checked; };
@@ -245,8 +246,8 @@ function toonDruk() {
   }));
 }
 function pauzeer() {
-  clearTimeout(wacht);
-  if (lokaal()) geluid.pause(); else if (spelerKlaar) speler.pauseVideo();
+  stil = true;
+  geluid.pause();
 }
 function kleurknop(tekst, kleur, doe) {
   const b = document.createElement('button');
@@ -290,7 +291,6 @@ function toonBasis(p) {
 function naOpdracht() {
   toonScherm('spelen');
   maakVakLeeg();
-  $('kijk').hidden = true;
   zetStaat('klaar');
   $('status').textContent = ploeg().naam + ' antwoordt';
   $('toon').hidden = false;

@@ -1,6 +1,6 @@
 # Rewind
 
-Nederlandstalig muziekkaartspel voor privégebruik. Alleen statische bestanden, geen server.
+Nederlandstalig muziekkaartspel voor privégebruik. Alleen statische bestanden, geen server. Rewind speelt muziekbestanden die je zelf aan de kaarten koppelt.
 
 - `index.html`: het spel, met `app.js` (scannen, afspelen), `ploegen.js` (Tijdlijn, Raad & zing, Flying Mic), `muziek.js` (eigen muziek en familiekluis) en `sw.js` (offline)
 - `online.html`: samen spelen met een code (`online.js`, `kamer.js` voor de verbinding en spelregels, `speler.js` voor de muziek)
@@ -11,8 +11,8 @@ Nederlandstalig muziekkaartspel voor privégebruik. Alleen statische bestanden, 
 - `slot.js`: wachtwoord voor het aanpassen. Bekijken en afdrukken is vrij. Dit houdt enkel nieuwsgierigen tegen; online zetten kan alleen met een GitHub-sleutel.
 - `beginscherm.js`: tip en uitleg om Rewind op het beginscherm te zetten
 - `kaart.js`: het kaartontwerp. Niet aanpassen.
-- `songs.json`: de liedjes. De QR-code bevat `rewind:yt:<videoId>:<startseconde>`; oude kaarten met `rewind:0001` blijven werken.
-- `muziek-<videoId>.bin`: eigen muziek, versleuteld met het familiewachtwoord (AES-256-GCM, sleutel via PBKDF2)
+- `songs.json`: de kaarten. Elke kaart heeft een vaste sleutel van 11 tekens (veld `youtubeId`, een naam uit een vorige versie). De QR-code bevat `rewind:k:<sleutel>`; de oudere codes `rewind:yt:<sleutel>:0` en `rewind:0001` blijven werken.
+- `muziek-<sleutel>.bin`: de muziek bij een kaart, versleuteld met het familiewachtwoord (AES-256-GCM, sleutel via PBKDF2)
 - `uitleg.mp4` (Tijdlijn), `raad.mp4`, `tv.mp4` en `promo.mp4`, elk met een `.jpg` als voorbeeld: de video's met Cas, met zelfgemaakte achtergrondmuziek
 
 Samen spelen loopt via drie gratis openbare MQTT-servers tegelijk (EMQX, HiveMQ, Mosquitto). Alles is versleuteld met een sleutel uit de spelcode. Het toestel dat het spel maakt, is de spelleider en moet open blijven. Voor de servers is er geen garantie; de adressen staan bovenaan in `kamer.js`.
