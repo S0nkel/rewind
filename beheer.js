@@ -103,6 +103,7 @@ function tekenWelkom() { // een eigen begroeting op de plek van een andere maker
   if (!open) { const b = maak('button', 'primair groot', 'Open mijn plek'); b.onclick = () => magDit(() => {}); w.append(b); }
   else if (lijst.some(Muziek.kan)) { const a = maak('a', 'knop', 'Speel met deze kaarten'); a.href = `./?van=${PLEK.id}#offline`; w.append(a); }
 }
+for (const a of document.querySelectorAll('a[href="./#muziek"]')) a.href = `./?wiens=${PLEK.id}#muziek`;
 function tekenSlot() {
   tekenWelkom();
   $('slotKnop').innerHTML = Slot.isOpen() ? ICOON.open : ICOON.slot;

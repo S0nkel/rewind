@@ -480,18 +480,43 @@ let muziekDeel = -1; // 0 = nog te koppelen, 1 = gekoppeld
 const muziekKeuze = $('muziekKeuze').querySelectorAll('button');
 muziekKeuze.forEach(b => { b.onclick = () => { muziekDeel = Number(b.value); $('zoekMuziek').value = ''; tekenMuziek(); }; });
 $('zoekMuziek').oninput = () => tekenMuziek();
+/* Wiens kaarten zie je hier? Los van de keuze bij het spelen. */
+let muziekVan = new URLSearchParams(location.search).get('wiens');
+if (muziekVan === null) try { muziekVan = Makers.lijst.find(m => m.slot && m.slot === localStorage.getItem('rewind.slot'))?.id ?? 'alles'; } catch { muziekVan = 'alles'; }
+const vanMaker = l => muziekVan === 'alles' || (l.maker || '') === muziekVan;
+function tekenWiens(alle) {
+  const makers = Makers.lijst.filter(m => !m.id || alle.some(l => l.maker === m.id));
+  if (muziekVan !== 'alles' && !makers.some(m => m.id === muziekVan)) muziekVan = 'alles';
+  $('muziekWiens').hidden = makers.length < 2;
+  $('muziekWiens').replaceChildren(...[{ id: 'alles', naam: 'Alles' }, ...makers].map(m => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.value = m.id; b.textContent = m.naam;
+    b.setAttribute('aria-pressed', String(m.id === muziekVan));
+    b.onclick = () => { muziekVan = m.id; muziekDeel = -1; $('zoekMuziek').value = ''; tekenMuziek(); };
+    return b;
+  }));
+}
 async function tekenMuziek() {
   await geladen;
-  const lijst = [...(liedjes?.values() || [])].sort((x, y) => x.titel.localeCompare(y.titel, 'nl'));
+  const alle = [...(liedjes?.values() || [])].sort((x, y) => x.titel.localeCompare(y.titel, 'nl'));
+  tekenWiens(alle);
+  const lijst = alle.filter(vanMaker);
   const hier = l => Muziek.heeft(l.youtubeId), n = lijst.filter(hier).length;
   $('eigenAantal').textContent = n;
   $('totaalAantal').textContent = lijst.length;
   $('eigenMeter').style.width = lijst.length ? n / lijst.length * 100 + '%' : '0';
-  $('kluis').hidden = !lijst.some(Muziek.teHalen);
+  $('kluis').hidden = !alle.some(Muziek.teHalen);
   if (!$('wachtwoord').value) $('wachtwoord').value = Muziek.wachtwoord();
-  const eerst = lijst.find(l => hier(l) && (!l.muziek || Muziek.info.get(l.youtubeId).nieuw));
-  $('naarDelen').hidden = !eerst;
-  if (eerst) $('naarDelen').href = `beheer.html?plek=${eerst.maker || 'familie'}#delen`;
+  // ieders muziek gaat apart online: één knop per maker met iets nieuws
+  const nieuw = Makers.lijst.filter(m => alle.some(l => (l.maker || '') === m.id && hier(l) && (!l.muziek || Muziek.info.get(l.youtubeId).nieuw)));
+  document.querySelectorAll('.ookdelen').forEach(x => x.remove());
+  $('naarDelen').hidden = !nieuw.length;
+  nieuw.forEach((m, i) => {
+    const a = i ? $('naarDelen').cloneNode() : $('naarDelen');
+    if (i) { a.removeAttribute('id'); a.classList.add('ookdelen'); $('naarDelen').after(a); }
+    a.href = `beheer.html?plek=${m.id || 'familie'}#delen`;
+    a.textContent = $('muziekWiens').hidden ? "Zet ook op de andere gsm's" : `Zet muziek van ${m.naam} op de andere gsm's`;
+  });
   if (muziekDeel < 0) muziekDeel = n === lijst.length ? 1 : 0;
   muziekKeuze.forEach((b, i) => { b.setAttribute('aria-pressed', String(i === muziekDeel)); b.querySelector('small').textContent = i ? n : lijst.length - n; });
   const z = $('zoekMuziek').value.trim().toLowerCase();
@@ -508,7 +533,7 @@ async function tekenMuziek() {
     const tekst = document.createElement('span');
     tekst.textContent = l.titel;
     const klein = document.createElement('small');
-    klein.textContent = `${l.artiest} · ${hier(l) ? Muziek.ids.get(l.youtubeId) : l.muziek ? 'in de familiekluis' : l.jaar}`;
+    klein.textContent = `${l.artiest} · ${hier(l) ? Muziek.ids.get(l.youtubeId) : l.muziek ? 'in de familiekluis' : l.jaar}${muziekVan === 'alles' && l.maker ? ' · ' + Makers.vind(l.maker).naam : ''}`;
     tekst.append(klein);
     let knop;
     if (hier(l)) {
@@ -575,7 +600,7 @@ async function importeer(files) {
 function toonNakijken(rest, lijst) {
   $('nakijken').hidden = !rest.length;
   $('nakijkKop').textContent = `Nog ${rest.length} na te kijken`;
-  const opNaam = [...lijst].sort((a, b) => a.titel.localeCompare(b.titel, 'nl'));
+  const opNaam = [...lijst].sort((a, b) => vanMaker(b) - vanMaker(a) || a.titel.localeCompare(b.titel, 'nl'));
   const rijen = rest.map(({ bestand, voorstel }) => {
     const vak = document.createElement('label'), kies = document.createElement('select');
     vak.className = 'veld';
