@@ -820,7 +820,10 @@
     "artiest": "Pitbull",
     "titel": "Hotel Room Service",
     "jaar": 2009,
-    "soloOfGroep": "solo"
+    "soloOfGroep": "solo",
+    "themas": [
+      "Meezingers 🎤"
+    ]
   },
   {
     "id": "5070",
