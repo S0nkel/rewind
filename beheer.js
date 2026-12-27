@@ -140,6 +140,36 @@ const teUploaden = () => alles().filter(l => Muziek.heeft(l.youtubeId) && (!l.mu
 const merkMuziek = () => { pakket = pakket.map(({ muziek, ...l }) => (pakketStand.muziek[l.youtubeId] ? { ...l, muziek: pakketStand.muziek[l.youtubeId] } : l)); };
 
 // Kaarten staan eerst op dit toestel (localStorage) tot je ze online zet.
+/* ---------- vanzelf naar de cloud: met een GitHub-sleutel op dit toestel hoef je niets meer online te zetten ---------- */
+let nogBewaren = false, bezig = false, cloudKlok = 0, cloudFout = '', laatst = 0;
+const wwKlaar = () => Muziek.wachtwoord().length >= 10; // enkel een wachtwoord dat al eens gelukt is, nooit een half getypt
+function toonCloud(soort, tekst, knop, doe) {
+  const c = $('cloud'), b = c.querySelector('button');
+  c.hidden = !soort;
+  c.className = 'cloud ' + soort;
+  if (c.querySelector('span').textContent !== tekst) c.querySelector('span').textContent = tekst;
+  b.hidden = !knop;
+  b.textContent = knop || '';
+  b.onclick = doe || null;
+}
+function planCloud(zonderWw) {
+  if (bezig) return;
+  clearTimeout(cloudKlok);
+  if (!geladen || !GitHub.heeftSleutel() || !Slot.isOpen()) return toonCloud('', '');
+  if (/sleutel/.test(cloudFout)) return toonCloud('mis', cloudFout, 'Nieuwe sleutel', () => toonDeel('delen'));
+  if (cloudFout) return toonCloud('mis', cloudFout, 'Opnieuw', () => { cloudFout = ''; bewaarInCloud(); });
+  if (!nogBewaren) return zonderWw ? toonCloud('mis', 'Je kaarten staan in de cloud. De muziek wacht op je familiewachtwoord.', 'Invullen', () => toonDeel('delen')) : toonCloud('klaar', 'Alles staat in de cloud');
+  toonCloud('wacht', 'Bewaard op dit toestel. Gaat zo naar de cloud…');
+  // even wachten, zodat meerdere kaarten samen gaan
+  cloudKlok = setTimeout(bewaarInCloud, Math.max((window.REWIND_TEMPO || 1) * 4000, laatst + (window.REWIND_TEMPO || 1) * 30000 - Date.now()));
+}
+async function bewaarInCloud() {
+  clearTimeout(cloudKlok);
+  if (bezig || !nogBewaren) return toonStand();
+  if ($('maker').open) { cloudKlok = setTimeout(bewaarInCloud, 2000); return; } // je bent nog kaarten aan het maken
+  await publiceer(true);
+}
+window.addEventListener('online', () => { if (cloudFout) { cloudFout = ''; toonStand(); } });
 function bewaarConcept() {
   try {
     gelijk(lijst, online) ? localStorage.removeItem(SLEUTEL) : localStorage.setItem(SLEUTEL, JSON.stringify(lijst));
@@ -155,8 +185,10 @@ function toonStand() {
   const delen = [wissel, nieuw && `${nieuw} nieuwe of gewijzigde ${nieuw === 1 ? 'kaart' : 'kaarten'}`, weg && `${weg} verwijderd`, muziek && `${muziek} met muziek`].filter(Boolean);
   $('stand').textContent = delen.length ? `Klaar om online te zetten: ${delen.join(', ')}.` : 'Alles staat online. Elke gsm met Rewind ziet dezelfde kaarten.';
   $('online').hidden = !delen.length;
-  $('openstaand').hidden = !delen.length || !Slot.isOpen();
-  $('tokenVeld').hidden = GitHub.heeftSleutel();
+  nogBewaren = !!(wissel || nieuw || weg || (muziek && wwKlaar()));
+  $('openstaand').hidden = !delen.length || !Slot.isOpen() || GitHub.heeftSleutel(); // met een sleutel gaat het vanzelf
+  planCloud(muziek && !wwKlaar());
+  $('tokenVeld').hidden = GitHub.heeftSleutel() && !/sleutel/.test(cloudFout);
   $('wwVeld').hidden = !muziek;
   $('vergeet').hidden = !GitHub.heeftSleutel();
 }
@@ -514,18 +546,31 @@ function meldOnline(tekst, fout) {
   $('onlineMelding').className = fout ? 'fout' : 'goed';
   $('onlineMelding').textContent = tekst;
 }
-$('online').onsubmit = async e => {
+$('online').onsubmit = e => {
   e.preventDefault();
   if ($('token').value.trim()) GitHub.zetSleutel($('token').value);
   if (!GitHub.heeftSleutel()) return meldOnline('Plak eerst je GitHub-sleutel. Hieronder lees je hoe je er een krijgt.', true);
-  const muziek = teUploaden(), ww = $('ww').value.trim();
-  if (muziek.length && ww.length < 10) return meldOnline('Kies een familiewachtwoord van minstens 10 tekens.', true);
+  if (teUploaden().length && $('ww').value.trim().length < 10) return meldOnline('Kies een familiewachtwoord van minstens 10 tekens.', true);
+  publiceer(false);
+};
+async function publiceer(vanzelf) {
+  if (bezig) return;
+  bezig = true;
+  cloudFout = '';
+  clearTimeout(cloudKlok);
+  const ww = vanzelf ? Muziek.wachtwoord() : $('ww').value.trim(), muziek = ww.length < 10 ? [] : teUploaden();
+  const meld = (tekst, fout) => { if (!vanzelf) meldOnline(tekst, fout); };
   const knopje = $('online').querySelector('button');
   knopje.disabled = true;
+  toonCloud('bezig', 'Bezig met je Rewind-kaarten naar de cloud te uploaden…');
   try {
-    meldOnline('Controleren…');
+    meld('Controleren…');
     const daar = await GitHub.leesLijst(PLEK.songs);
-    if (!gelijk(daar, online)) throw new Error('Er is intussen iets anders online gezet. Exporteer eventueel je kaarten en herlaad de pagina.');
+    if (!gelijk(daar, online)) { // intussen vanaf een ander toestel gewijzigd: samenvoegen
+      lijst = structuredClone(Makers.voeg(daar, lijst, online));
+      online = daar;
+      bewaarConcept(); teken();
+    }
     // één wachtwoord voor alles: het moet passen op wat al in de kluis zit
     const bestaand = online.concat(andere).find(l => l.muziek);
     if (muziek.length && bestaand && ww !== Muziek.wachtwoord()) {
@@ -536,28 +581,38 @@ $('online').onsubmit = async e => {
     for (let i = 0; !i || i < muziek.length; i += 15) {
       const groep = muziek.slice(i, i + 15), versie = new Map(groep.map(l => [l.youtubeId, l.muziek ? Number(l.muziek) + 1 : true]));
       const bestanden = groep.map(l => ({ pad: Muziek.pad(l.youtubeId), bytes: () => Muziek.versleutel(l.youtubeId, ww) }));
+      const begin = structuredClone(lijst), beginStand = structuredClone(pakketStand);
       const nieuw = lijst.map(l => (versie.has(l.youtubeId) ? { ...l, muziek: versie.get(l.youtubeId) } : l));
       const stand = structuredClone(pakketStand);
       for (const l of groep) if (l.pakket) stand.muziek[l.youtubeId] = versie.get(l.youtubeId);
       bestanden.push({ pad: PLEK.songs, bytes: new TextEncoder().encode(JSON.stringify(nieuw, null, 2) + '\n') });
       if (!gelijk(stand, pakketOnline)) bestanden.push({ pad: 'pakket.json', bytes: new TextEncoder().encode(JSON.stringify(stand) + '\n') });
-      await GitHub.zetOnline(bestanden, 'Kaarten bijgewerkt via Rewind', n => meldOnline(muziek.length ? `Muziek online zetten: ${Math.min(i + n, muziek.length)} van ${muziek.length}. Laat dit scherm open…` : 'Uploaden…'));
+      await GitHub.zetOnline(bestanden, 'Kaarten bijgewerkt via Rewind', n => {
+        const t = muziek.length && `Muziek online zetten: ${Math.min(i + n, muziek.length)} van ${muziek.length}. Laat dit scherm open…`;
+        meld(t || 'Uploaden…');
+        if (t) toonCloud('bezig', t);
+      });
       if (groep.length) { Muziek.zetWachtwoord(ww); await Muziek.staatOnline(groep.map(l => l.youtubeId)); }
-      lijst = nieuw;
+      // wat je tijdens het uploaden nog aanpaste, blijft staan en gaat daarna mee
+      lijst = gelijk(lijst, begin) ? nieuw : structuredClone(Makers.voeg(nieuw, lijst, begin));
       online = structuredClone(nieuw);
       pakketOnline = structuredClone(stand);
-      zetPakket(stand);
+      zetPakket(gelijk(pakketStand, beginStand) ? stand : { ...pakketStand, muziek: { ...stand.muziek } });
+      Makers.onthoudVers(PLEK.id, nieuw);
       bewaarConcept();
     }
     $('token').value = '';
-    bewaarConcept(); teken();
-    meldOnline('Alles staat online. Binnen 1 à 2 minuten zien alle gsm\'s het.');
+    meld('Alles staat online. Binnen 1 à 2 minuten zien alle gsm\'s het.');
   } catch (x) {
-    meldOnline(x.message, true);
+    meld(x.message, true);
+    cloudFout = x.message;
     if (/sleutel/.test(x.message)) $('tokenVeld').hidden = false;
   }
   knopje.disabled = false;
-};
+  bezig = false;
+  laatst = Date.now();
+  bewaarConcept(); teken();
+}
 $('vergeet').onclick = () => { GitHub.zetSleutel(''); toonStand(); };
 
 /* ---------- reservekopie ---------- */

@@ -27,6 +27,16 @@ const Makers = (() => {
     let hoogste = Math.max(0, ...alles.map(l => Number(l.id) || 0));
     return alles.map(l => (!daar.has(l.youtubeId) && bezet.has(l.id) ? { ...l, id: String(++hoogste).padStart(4, '0') } : l));
   }
+  /* Na het uploaden duurt het een paar minuten voor de site mee is. Zo lang gebruikt dit toestel zijn eigen kopie. */
+  function onthoudVers(id, l) { try { localStorage.setItem(sleutel(id, 'vers'), JSON.stringify({ t: Date.now(), l })); } catch {} }
+  function vers(id) {
+    try {
+      const v = JSON.parse(localStorage.getItem(sleutel(id, 'vers')));
+      if (v && Date.now() - v.t < 5 * 60e3) return v.l;
+      localStorage.removeItem(sleutel(id, 'vers'));
+    } catch {}
+    return null;
+  }
   // alle kaarten van iedereen, aangevuld met wat op dit toestel nog niet online staat
   async function laad() {
     const uit = [];
@@ -35,7 +45,7 @@ const Makers = (() => {
       try {
         const r = await fetch(m.songs, { cache: 'no-cache' });
         if (!r.ok) throw new Error(r.status);
-        l = await r.json();
+        l = vers(m.id) || await r.json();
       } catch (e) { if (!m.id) throw e; l = []; }
       try { l = voeg(l, JSON.parse(localStorage.getItem(sleutel(m.id, 'concept'))), JSON.parse(localStorage.getItem(sleutel(m.id, 'basis')))); } catch {}
       return m.id ? l.map(x => ({ ...x, maker: m.id, kleur: Verloop.kleur(x) })) : l;
@@ -64,7 +74,7 @@ const Makers = (() => {
       return b;
     }));
   }
-  return { lijst, vind, sleutel, voeg, laad, telt, kies, kiezer };
+  return { lijst, vind, sleutel, voeg, onthoudVers, laad, telt, kies, kiezer };
 })();
 
 /* ---------- ontwerp met kleurverloop: zwarte voorkant met kronkels, lichte achterkant ---------- */
