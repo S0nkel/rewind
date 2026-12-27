@@ -158,10 +158,13 @@
       <p>Voeg muziekbestanden toe die je zelf hebt, zoals gekochte downloads of je eigen cd's. Ze spelen <b>volledig, zonder reclame en zonder internet</b>.</p>
     </div>
     <form id="kluis" class="paneel" hidden>
-      <h3>Familiekluis</h3>
-      <p class="klein-tekst">De muziek van jullie familie staat klaar. Typ één keer het familiewachtwoord en ze komt op deze gsm.</p>
+      <h3>Muziek uit de cloud</h3>
+      <p class="klein-tekst" id="kluisTekst"></p>
       <input id="wachtwoord" type="password" autocomplete="current-password" placeholder="Familiewachtwoord" aria-label="Familiewachtwoord">
-      <button class="primair" id="kluisKnop">Muziek ophalen</button>
+      <button class="primair" id="kluisKnop">Klaar om te spelen</button>
+      <button type="button" id="kluisAlles">Alles downloaden</button>
+      <button type="button" id="kluisRuim">Maak ruimte vrij</button>
+      <button type="button" class="klein" id="kluisAnder">Ander wachtwoord</button>
       <p id="kluisMelding" class="klein-tekst" role="status" hidden></p>
     </form>
     <p id="iosTip" class="melding" hidden><b>Tip:</b> zet Rewind eerst op je beginscherm en open het daar. Anders kan Safari je muziek na een tijd wissen.</p>

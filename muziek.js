@@ -32,6 +32,16 @@ const Muziek = (() => {
     } catch { ok(false); }
   });
 
+  /* Gestreamde liedjes: enkel in het geheugen, enkel de laatste paar. Ze nemen dus geen opslag in op je toestel. */
+  const los = new Map(), LOS = 4;
+  const vast = id => ids.has(id) && !los.has(id); // staat echt op dit toestel, ook zonder internet
+  function onthoud(id, rij, v) {
+    los.delete(id);
+    los.set(id, rij);
+    ids.set(id, KLUIS);
+    info.set(id, { nieuw: false, v });
+    while (los.size > LOS) { const oud = los.keys().next().value; los.delete(oud); ids.delete(oud); info.delete(oud); }
+  }
   function schrijf(doe) {
     return new Promise((ok, nee) => {
       const t = db.transaction(['muziek', 'namen'], 'readwrite');
@@ -50,6 +60,7 @@ const Muziek = (() => {
       m.put({ id, data, type: bestand.type || 'audio/mpeg' });
       n.put({ id, naam: bestand.name, nieuw, v });
     });
+    los.delete(id);
     ids.set(id, bestand.name);
     info.set(id, { nieuw, v });
   }
@@ -97,8 +108,8 @@ const Muziek = (() => {
     return uit;
   }
   const pad = id => `muziek-${id}.bin`;
-  // haalt een liedje uit de kluis en bewaart het op dit toestel
-  async function haal(id, ww = wachtwoord, v = 1) {
+  // haalt een liedje uit de kluis. houd = ook bewaren op dit toestel, voor zonder internet
+  async function haal(id, ww = wachtwoord, v = 1, houd = false) {
     const r = await fetch(pad(id), { cache: 'no-cache' });
     if (!r.ok) throw new Error('net');
     const b = new Uint8Array(await r.arrayBuffer());
@@ -106,7 +117,10 @@ const Muziek = (() => {
     try { open = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(16, 28) }, await sleutel(ww, b.slice(0, 16)), b.slice(28))); }
     catch { throw new Error('wachtwoord'); }
     const type = new TextDecoder().decode(open.slice(1, 1 + open[0]));
-    await bewaarBestand(id, new File([open.slice(1 + open[0])], KLUIS, { type }), { nieuw: false, v: Number(v) || 1 });
+    const data = open.slice(1 + open[0]), nr = Number(v) || 1;
+    if (vast(id) && ids.get(id) !== KLUIS) return; // je koppelde intussen zelf een bestand
+    if (houd || vast(id)) await bewaarBestand(id, new File([data], KLUIS, { type }), { nieuw: false, v: nr });
+    else onthoud(id, { data, type }, nr);
   }
   // oude versie bewaarde op kaartnummer
   async function verhuis(van, naar) {
@@ -119,6 +133,7 @@ const Muziek = (() => {
   }
   async function wis(id) {
     await schrijf((m, n) => { m.delete(id); n.delete(id); });
+    los.delete(id);
     ids.delete(id);
   }
 
@@ -220,7 +235,7 @@ const Muziek = (() => {
   document.addEventListener('click', ontgrendel, { capture: true });
 
   async function laad(id) {
-    const rij = await vraag('readonly', m => m.get(id));
+    const rij = los.get(id) || await vraag('readonly', m => m.get(id));
     if (!rij) throw new Error('weg');
     ruim();
     adres = URL.createObjectURL(new Blob([rij.data], { type: rij.type }));
@@ -237,7 +252,7 @@ const Muziek = (() => {
     }
   });
   return {
-    klaar, ids, info, bewaarBestand, staatOnline, teHalen, kan, zonder, code, leesCode, nieuweSleutel, wis, herken, koppel, versleutel, haal, pad, verhuis, zetWachtwoord,
+    klaar, ids, info, vast, bewaarBestand, staatOnline, teHalen, kan, zonder, code, leesCode, nieuweSleutel, wis, herken, koppel, versleutel, haal, pad, verhuis, zetWachtwoord,
     wachtwoord: () => wachtwoord, geluid, laad, ruim,
     heeft: id => ids.has(id),
     actief: () => !!adres,

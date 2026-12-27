@@ -136,7 +136,7 @@ const code = l => Muziek.code(l.youtubeId); // het veld youtubeId is de vaste sl
 const rug = (l, o) => kaartAchter({ ...l, groep: l.soloOfGroep === 'groep' }, PLEK.id, o), voor = (l, o) => kaartVoor(code(l), PLEK.id, { ...o, kleur: Verloop.kleur(l) });
 const gelijk = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // ook muziek bij het startpakket, en een bestand dat je door een ander verving
-const teUploaden = () => alles().filter(l => Muziek.heeft(l.youtubeId) && (!l.muziek || Muziek.info.get(l.youtubeId).nieuw));
+const teUploaden = () => alles().filter(l => Muziek.vast(l.youtubeId) && (!l.muziek || Muziek.info.get(l.youtubeId).nieuw));
 const merkMuziek = () => { pakket = pakket.map(({ muziek, ...l }) => (pakketStand.muziek[l.youtubeId] ? { ...l, muziek: pakketStand.muziek[l.youtubeId] } : l)); };
 
 // Kaarten staan eerst op dit toestel (localStorage) tot je ze online zet.

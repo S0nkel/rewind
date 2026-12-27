@@ -254,7 +254,7 @@ function start(l, metKaart = false) {
 }
 function waaromStil(l) {
   if (!l.muziek) return 'Bij deze kaart is nog geen muziek gekoppeld.';
-  if (!Muziek.wachtwoord()) return 'De muziek van deze kaart zit in jullie familiekluis. Typ één keer het familiewachtwoord.';
+  if (!Muziek.wachtwoord()) return 'De muziek van deze kaart staat in jullie cloud. Typ één keer het familiewachtwoord.';
   return navigator.onLine ? 'De muziek kon niet opgehaald worden. Probeer opnieuw of kijk je familiewachtwoord na.' : 'Deze muziek staat nog niet op dit toestel en je hebt geen internet.';
 }
 
@@ -501,14 +501,13 @@ async function tekenMuziek() {
   const alle = [...(liedjes?.values() || [])].sort((x, y) => x.titel.localeCompare(y.titel, 'nl'));
   tekenWiens(alle);
   const lijst = alle.filter(vanMaker);
-  const hier = l => Muziek.heeft(l.youtubeId), n = lijst.filter(hier).length;
+  const hier = l => !!l.muziek || Muziek.heeft(l.youtubeId), opToestel = l => Muziek.vast(l.youtubeId), n = lijst.filter(hier).length;
   $('eigenAantal').textContent = n;
   $('totaalAantal').textContent = lijst.length;
   $('eigenMeter').style.width = lijst.length ? n / lijst.length * 100 + '%' : '0';
-  $('kluis').hidden = !alle.some(Muziek.teHalen);
-  if (!$('wachtwoord').value) $('wachtwoord').value = Muziek.wachtwoord();
+  tekenKluis();
   // ieders muziek gaat apart online: één knop per maker met iets nieuws
-  const nieuw = Makers.lijst.filter(m => alle.some(l => (l.maker || '') === m.id && hier(l) && (!l.muziek || Muziek.info.get(l.youtubeId).nieuw)));
+  const nieuw = Makers.lijst.filter(m => alle.some(l => (l.maker || '') === m.id && opToestel(l) && (!l.muziek || Muziek.info.get(l.youtubeId).nieuw)));
   document.querySelectorAll('.ookdelen').forEach(x => x.remove());
   $('naarDelen').hidden = !nieuw.length;
   nieuw.forEach((m, i) => {
@@ -533,16 +532,18 @@ async function tekenMuziek() {
     const tekst = document.createElement('span');
     tekst.textContent = l.titel;
     const klein = document.createElement('small');
-    klein.textContent = `${l.artiest} · ${hier(l) ? Muziek.ids.get(l.youtubeId) : l.muziek ? 'in de familiekluis' : l.jaar}${muziekVan === 'alles' && l.maker ? ' · ' + Makers.vind(l.maker).naam : ''}`;
+    klein.textContent = `${l.artiest} · ${opToestel(l) ? Muziek.ids.get(l.youtubeId) : l.muziek ? 'in de cloud' : l.jaar}${muziekVan === 'alles' && l.maker ? ' · ' + Makers.vind(l.maker).naam : ''}`;
     tekst.append(klein);
     let knop;
-    if (hier(l)) {
+    if (opToestel(l) || (l.muziek && Muziek.wachtwoord())) {
       const speel = document.createElement('button');
       speel.className = 'rond proefknop';
       speel.innerHTML = icoon('speel');
       speel.setAttribute('aria-label', `Beluister ${l.titel}`);
-      speel.onclick = () => proef(l.youtubeId, speel);
+      speel.onclick = () => proef(l, speel);
       rij.append(speel);
+    }
+    if (opToestel(l)) {
       knop = document.createElement('button');
       knop.className = 'klein';
       knop.textContent = 'Verwijder';
@@ -550,7 +551,7 @@ async function tekenMuziek() {
     } else {
       knop = document.createElement('label');
       knop.className = 'knop klein bestand';
-      knop.textContent = 'Koppel';
+      knop.textContent = l.muziek ? 'Vervang' : 'Koppel';
       const inp = document.createElement('input');
       inp.type = 'file';
       inp.accept = $('bestanden').accept;
@@ -570,18 +571,21 @@ function stopProef() {
   proefKnop.innerHTML = icoon('speel');
   proefKnop = null;
 }
-async function proef(id, knop) {
+async function proef(l, knop) {
+  const id = l.youtubeId;
   const zelfde = proefKnop === knop;
   stopProef();
   if (zelfde) return;
   proefKnop = knop;
   knop.innerHTML = icoon('pauze');
   try {
+    if (Muziek.teHalen(l)) await Muziek.haal(id, undefined, l.muziek).catch(x => { if (!Muziek.heeft(id)) throw x; });
+    if (proefKnop !== knop) return;
     await Muziek.laad(id);
     if (proefKnop !== knop) return;
     Muziek.zetEinde(0);
     await geluid.play();
-  } catch { if (proefKnop === knop) { stopProef(); meldImport('Dit bestand kan niet afgespeeld worden. Kies een mp3 of m4a.'); } }
+  } catch { if (proefKnop === knop) { stopProef(); meldImport(Muziek.heeft(id) ? 'Dit bestand kan niet afgespeeld worden. Kies een mp3 of m4a.' : 'Dit liedje komt nu niet uit de cloud. Kijk je internet na.'); } }
 }
 geluid.addEventListener('ended', () => stopProef());
 
@@ -621,27 +625,65 @@ $('muziek').ondragover = e => { e.preventDefault(); $('muziek').classList.add('s
 $('muziek').ondragleave = e => { if (!$('muziek').contains(e.relatedTarget)) $('muziek').classList.remove('sleep'); };
 $('muziek').ondrop = e => { e.preventDefault(); $('muziek').classList.remove('sleep'); importeer([...e.dataTransfer.files]); };
 
+/* Muziek uit de cloud: één keer het wachtwoord, daarna komt elk liedje vanzelf op het moment dat je het nodig hebt. */
+let anderWw = false;
+const kluisLijst = () => [...(liedjes?.values() || [])].filter(l => l.muziek);
+const nogDownloaden = () => kluisLijst().filter(l => !Muziek.vast(l.youtubeId) || Muziek.teHalen(l));
+const kanWeg = () => kluisLijst().filter(l => Muziek.vast(l.youtubeId) && !Muziek.info.get(l.youtubeId).nieuw);
+function meldKluis(t) { $('kluisMelding').hidden = !t; $('kluisMelding').textContent = t; }
+function tekenKluis() {
+  const open = !!Muziek.wachtwoord() && !anderWw, n = nogDownloaden().length, weg = kanWeg().length;
+  $('kluis').hidden = !kluisLijst().length;
+  $('kluisTekst').textContent = !open ? 'Typ één keer het familiewachtwoord. Daarna kan je meteen spelen: elk liedje komt vanzelf als je het nodig hebt.'
+    : n ? 'Je kan meteen spelen. Elk liedje komt vanzelf uit de cloud en neemt geen opslag in. Daar is wel internet voor nodig.' : 'Alle muziek staat op dit toestel. Je kan ook zonder internet spelen.';
+  $('wachtwoord').hidden = $('kluisKnop').hidden = open;
+  $('kluisAnder').hidden = !open;
+  $('kluisAlles').hidden = !open || !n;
+  $('kluisAlles').textContent = `Download ${n} ${n === 1 ? 'liedje' : 'liedjes'} voor zonder internet`;
+  $('kluisRuim').hidden = !open || !weg;
+  $('kluisRuim').textContent = `Maak ruimte vrij: ${weg} ${weg === 1 ? 'liedje' : 'liedjes'} van dit toestel`;
+}
+function kluisBezig(aan) { for (const b of $('kluis').querySelectorAll('button')) b.disabled = aan; }
+$('kluisAnder').onclick = () => { anderWw = true; $('wachtwoord').value = ''; meldKluis(''); tekenKluis(); $('wachtwoord').focus(); };
 $('kluis').onsubmit = async e => {
   e.preventDefault();
-  const ww = $('wachtwoord').value.trim();
-  if (!ww) return;
-  const knop = $('kluisKnop'), meld = $('kluisMelding');
-  const lijst = [...liedjes.values()].filter(Muziek.teHalen);
-  knop.disabled = true;
+  const ww = $('wachtwoord').value.trim(), l = kluisLijst()[0];
+  if (!ww || !l) return;
+  kluisBezig(true);
+  meldKluis('Even nakijken…');
+  try { await Muziek.haal(l.youtubeId, ww, l.muziek); Muziek.zetWachtwoord(ww); anderWw = false; meldKluis('Klaar! Je kan meteen spelen.'); }
+  catch (x) { meldKluis(x.message === 'wachtwoord' ? 'Dat wachtwoord klopt niet.' : 'Dat lukt nu niet. Controleer je internet en probeer opnieuw.'); }
+  kluisBezig(false);
+  tekenMuziek();
+};
+$('kluisAlles').onclick = async () => {
+  const lijst = nogDownloaden();
   let n = 0, fout = '';
+  kluisBezig(true);
   for (const l of lijst) {
-    meld.hidden = false;
-    meld.textContent = `Liedje ${n + 1} van ${lijst.length} downloaden…`;
-    try { await Muziek.haal(l.youtubeId, ww, l.muziek); Muziek.zetWachtwoord(ww); n++; }
-    catch (x) {
-      fout = x.message === 'wachtwoord' ? 'Dat wachtwoord klopt niet.' : 'Downloaden lukt nu niet. Controleer je internet en probeer opnieuw.';
-      break;
-    }
+    meldKluis(`Liedje ${n + 1} van ${lijst.length} downloaden…`);
+    try { await Muziek.haal(l.youtubeId, undefined, l.muziek, true); n++; }
+    catch (x) { fout = x.message === 'wachtwoord' ? 'Dat wachtwoord klopt niet.' : x.name === 'QuotaExceededError' ? 'Je toestel heeft geen plaats meer.' : 'Downloaden lukt nu niet. Controleer je internet en probeer opnieuw.'; break; }
   }
-  knop.disabled = false;
-  await tekenMuziek();
-  $('kluis').hidden = false;
-  meld.textContent = fout || `Klaar! ${n} ${n === 1 ? 'liedje staat' : 'liedjes staan'} nu op dit toestel.`;
+  kluisBezig(false);
+  meldKluis(fout || `Klaar! ${n} ${n === 1 ? 'liedje staat' : 'liedjes staan'} nu op dit toestel.`);
+  tekenMuziek();
+};
+$('kluisRuim').onclick = async () => {
+  const lijst = kanWeg();
+  if (!confirm(`${lijst.length} ${lijst.length === 1 ? 'liedje' : 'liedjes'} van dit toestel halen? Ze blijven in de cloud staan en spelen dan enkel met internet.`)) return;
+  stopProef();
+  kluisBezig(true);
+  let n = 0;
+  for (const l of lijst) {
+    meldKluis(`Nakijken of liedje ${n + 1} van ${lijst.length} in de cloud staat…`);
+    // enkel wissen wat we echt online terugvinden
+    const er = await fetch(Muziek.pad(l.youtubeId), { method: 'HEAD', cache: 'no-store' }).then(r => r.ok).catch(() => false);
+    if (er) { await Muziek.wis(l.youtubeId); n++; }
+  }
+  kluisBezig(false);
+  meldKluis(n === lijst.length ? 'Klaar! De muziek komt nu uit de cloud.' : `${n} van ${lijst.length} vrijgemaakt. De rest vond ik nog niet online en blijft staan.`);
+  tekenMuziek();
 };
 
 /* ---------- uitleg ---------- */
