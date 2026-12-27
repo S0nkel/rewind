@@ -6,7 +6,10 @@
     "titel": "Ewa Ewa",
     "jaar": 2019,
     "soloOfGroep": "groep",
-    "kleur": 0
+    "kleur": 0,
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ]
   },
   {
     "id": "5002",
@@ -15,7 +18,10 @@
     "titel": "Party Rock Anthem",
     "jaar": 2011,
     "soloOfGroep": "groep",
-    "kleur": 0
+    "kleur": 0,
+    "themas": [
+      "Meezingers 🎤"
+    ]
   },
   {
     "id": "5003",
@@ -24,7 +30,10 @@
     "titel": "Krantenwijk",
     "jaar": 2017,
     "soloOfGroep": "groep",
-    "kleur": 0
+    "kleur": 0,
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ]
   },
   {
     "id": "5004",
@@ -33,7 +42,10 @@
     "titel": "Pilé",
     "jaar": 2025,
     "soloOfGroep": "solo",
-    "kleur": 0
+    "kleur": 0,
+    "themas": [
+      "Franstalige nummers 🇫🇷"
+    ]
   },
   {
     "id": "5005",
@@ -42,7 +54,10 @@
     "titel": "Face Down Ass Up",
     "jaar": 2025,
     "soloOfGroep": "groep",
-    "kleur": 0
+    "kleur": 0,
+    "themas": [
+      "Techno beats 🎸"
+    ]
   },
   {
     "id": "5006",
@@ -51,7 +66,10 @@
     "titel": "Zillion Heaven",
     "jaar": 2022,
     "soloOfGroep": "solo",
-    "kleur": 1
+    "kleur": 1,
+    "themas": [
+      "Techno beats 🎸"
+    ]
   },
   {
     "id": "5007",
@@ -60,7 +78,10 @@
     "titel": "Yeah!",
     "jaar": 2004,
     "soloOfGroep": "groep",
-    "kleur": 1
+    "kleur": 1,
+    "themas": [
+      "Meezingers 🎤"
+    ]
   },
   {
     "id": "5008",
@@ -69,7 +90,10 @@
     "titel": "Il est marié",
     "jaar": 2024,
     "soloOfGroep": "groep",
-    "kleur": 1
+    "kleur": 1,
+    "themas": [
+      "Franstalige nummers 🇫🇷"
+    ]
   },
   {
     "id": "5009",
@@ -78,7 +102,10 @@
     "titel": "Drugsprobleem",
     "jaar": 2026,
     "soloOfGroep": "solo",
-    "kleur": 1
+    "kleur": 1,
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ]
   },
   {
     "id": "5010",
@@ -87,7 +114,10 @@
     "titel": "La Vache",
     "jaar": 1996,
     "soloOfGroep": "groep",
-    "kleur": 1
+    "kleur": 1,
+    "themas": [
+      "Techno beats 🎸"
+    ]
   },
   {
     "id": "5011",
@@ -105,7 +135,11 @@
     "titel": "Y Que Fue?",
     "jaar": 2020,
     "soloOfGroep": "solo",
-    "kleur": 2
+    "kleur": 2,
+    "themas": [
+      "Meezingers 🎤",
+      "Franstalige nummers 🇫🇷"
+    ]
   },
   {
     "id": "5013",
@@ -114,7 +148,10 @@
     "titel": "Low",
     "jaar": 2007,
     "soloOfGroep": "groep",
-    "kleur": 2
+    "kleur": 2,
+    "themas": [
+      "Meezingers 🎤"
+    ]
   },
   {
     "id": "5014",
@@ -123,7 +160,10 @@
     "titel": "Polska Jumpstyle",
     "jaar": 2023,
     "soloOfGroep": "groep",
-    "kleur": 2
+    "kleur": 2,
+    "themas": [
+      "Techno beats 🎸"
+    ]
   },
   {
     "id": "5015",
@@ -132,7 +172,10 @@
     "titel": "Holy Atlantis",
     "jaar": 2025,
     "soloOfGroep": "groep",
-    "kleur": 2
+    "kleur": 2,
+    "themas": [
+      "Techno beats 🎸"
+    ]
   },
   {
     "id": "5016",
@@ -141,7 +184,10 @@
     "titel": "Can’t Hold Us",
     "jaar": 2011,
     "soloOfGroep": "groep",
-    "kleur": 3
+    "kleur": 3,
+    "themas": [
+      "Meezingers 🎤"
+    ]
   },
   {
     "id": "5017",
@@ -150,7 +196,10 @@
     "titel": "Temperature",
     "jaar": 2005,
     "soloOfGroep": "solo",
-    "kleur": 3
+    "kleur": 3,
+    "themas": [
+      "Meezingers 🎤"
+    ]
   },
   {
     "id": "5018",
@@ -159,7 +208,10 @@
     "titel": "Kakalika",
     "jaar": 2025,
     "soloOfGroep": "groep",
-    "kleur": 3
+    "kleur": 3,
+    "themas": [
+      "Franstalige nummers 🇫🇷"
+    ]
   },
   {
     "id": "5019",
@@ -168,7 +220,10 @@
     "titel": "Techno toujours pareil",
     "jaar": 2015,
     "soloOfGroep": "groep",
-    "kleur": 3
+    "kleur": 3,
+    "themas": [
+      "Techno beats 🎸"
+    ]
   },
   {
     "id": "5020",
@@ -177,7 +232,10 @@
     "titel": "Kalemba (Wegue Wegue)",
     "jaar": 2008,
     "soloOfGroep": "groep",
-    "kleur": 3
+    "kleur": 3,
+    "themas": [
+      "Franstalige nummers 🇫🇷"
+    ]
   },
   {
     "id": "5021",
@@ -186,7 +244,10 @@
     "titel": "Loterij",
     "jaar": 2017,
     "soloOfGroep": "groep",
-    "kleur": 4
+    "kleur": 4,
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ]
   },
   {
     "id": "5022",
@@ -195,7 +256,10 @@
     "titel": "Ring My Bell",
     "jaar": 1979,
     "soloOfGroep": "solo",
-    "kleur": 4
+    "kleur": 4,
+    "themas": [
+      "Meezingers 🎤"
+    ]
   },
   {
     "id": "5023",
@@ -204,7 +268,10 @@
     "titel": "Charger",
     "jaar": 2025,
     "soloOfGroep": "groep",
-    "kleur": 4
+    "kleur": 4,
+    "themas": [
+      "Franstalige nummers 🇫🇷"
+    ]
   },
   {
     "id": "5024",
@@ -213,7 +280,10 @@
     "titel": "Heroine",
     "jaar": 2024,
     "soloOfGroep": "groep",
-    "kleur": 4
+    "kleur": 4,
+    "themas": [
+      "Techno beats 🎸"
+    ]
   },
   {
     "id": "5025",
@@ -222,7 +292,10 @@
     "titel": "Drank & Drugs",
     "jaar": 2015,
     "soloOfGroep": "groep",
-    "kleur": 5
+    "kleur": 5,
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ]
   },
   {
     "id": "5026",
@@ -231,7 +304,10 @@
     "titel": "One Night Stand",
     "jaar": 2016,
     "soloOfGroep": "groep",
-    "kleur": 5
+    "kleur": 5,
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ]
   },
   {
     "id": "5027",
@@ -240,7 +316,10 @@
     "titel": "Kiss Me Again",
     "jaar": 2009,
     "soloOfGroep": "solo",
-    "kleur": 5
+    "kleur": 5,
+    "themas": [
+      "Techno beats 🎸"
+    ]
   },
   {
     "id": "5028",
@@ -249,7 +328,10 @@
     "titel": "Flitsmeister",
     "jaar": 2019,
     "soloOfGroep": "groep",
-    "kleur": 5
+    "kleur": 5,
+    "themas": [
+      "Techno beats 🎸"
+    ]
   },
   {
     "id": "5029",
@@ -258,7 +340,10 @@
     "titel": "Lijntje",
     "jaar": 2026,
     "soloOfGroep": "groep",
-    "kleur": 6
+    "kleur": 6,
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ]
   },
   {
     "id": "5030",
@@ -267,7 +352,10 @@
     "titel": "Hosselen",
     "jaar": 2016,
     "soloOfGroep": "solo",
-    "kleur": 6
+    "kleur": 6,
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ]
   },
   {
     "id": "5031",
@@ -276,7 +364,10 @@
     "titel": "Maladie",
     "jaar": 2026,
     "soloOfGroep": "solo",
-    "kleur": 6
+    "kleur": 6,
+    "themas": [
+      "Franstalige nummers 🇫🇷"
+    ]
   },
   {
     "id": "5032",
@@ -285,6 +376,115 @@
     "titel": "Timber",
     "jaar": 2013,
     "soloOfGroep": "groep",
-    "kleur": 6
+    "kleur": 6,
+    "themas": [
+      "Meezingers 🎤"
+    ]
+  },
+  {
+    "id": "5033",
+    "youtubeId": "SaTeCD75qTr",
+    "artiest": "Boef",
+    "titel": "Habiba",
+    "jaar": 2017,
+    "soloOfGroep": "solo",
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ],
+    "kleur": 2
+  },
+  {
+    "id": "5034",
+    "youtubeId": "bpBb9xpr4hr",
+    "artiest": "Bizzey feat. Jozo & Kraantje Pappie",
+    "titel": "Traag",
+    "jaar": 2017,
+    "soloOfGroep": "groep",
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ],
+    "kleur": 3
+  },
+  {
+    "id": "5035",
+    "youtubeId": "42Wy2PkLRuj",
+    "artiest": "Gers Pardoel",
+    "titel": "Ik neem je mee",
+    "jaar": 2011,
+    "soloOfGroep": "solo",
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ]
+  },
+  {
+    "id": "5036",
+    "youtubeId": "lpYGvIpwPNk",
+    "artiest": "Nielson",
+    "titel": "Sexy als ik dans",
+    "jaar": 2014,
+    "soloOfGroep": "solo",
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ]
+  },
+  {
+    "id": "5037",
+    "youtubeId": "t1rwAiu3ARR",
+    "artiest": "Snelle",
+    "titel": "Reünie",
+    "jaar": 2019,
+    "soloOfGroep": "solo",
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ],
+    "kleur": 3
+  },
+  {
+    "id": "5038",
+    "youtubeId": "JWoX7hvLzKK",
+    "artiest": "Suzan & Freek",
+    "titel": "Als het avond is",
+    "jaar": 2018,
+    "soloOfGroep": "groep",
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ],
+    "kleur": 1
+  },
+  {
+    "id": "5039",
+    "youtubeId": "yAS1IUHdB7p",
+    "artiest": "Bazart",
+    "titel": "Goud",
+    "jaar": 2016,
+    "soloOfGroep": "groep",
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ],
+    "kleur": 0
+  },
+  {
+    "id": "5040",
+    "youtubeId": "jG8P5DmLYBn",
+    "artiest": "BLØF feat. Geike Arnaert",
+    "titel": "Zoutelande",
+    "jaar": 2017,
+    "soloOfGroep": "groep",
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ],
+    "kleur": 1
+  },
+  {
+    "id": "5041",
+    "youtubeId": "uLzKe4HN9Va",
+    "artiest": "Guus Meeuwis & Vagant",
+    "titel": "Het is een nacht",
+    "jaar": 1995,
+    "soloOfGroep": "groep",
+    "themas": [
+      "Nederlandse nummers 🇳🇱"
+    ],
+    "kleur": 2
   }
 ]
