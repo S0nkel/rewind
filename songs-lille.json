@@ -847,7 +847,10 @@
     "artiest": "Bruno Mars",
     "titel": "Marry You",
     "jaar": 2010,
-    "soloOfGroep": "solo"
+    "soloOfGroep": "solo",
+    "themas": [
+      "Meezingers 🎤"
+    ]
   },
   {
     "id": "5073",
@@ -863,7 +866,10 @@
     "artiest": "Bruno Mars",
     "titel": "Locked Out of Heaven",
     "jaar": 2012,
-    "soloOfGroep": "solo"
+    "soloOfGroep": "solo",
+    "themas": [
+      "Meezingers 🎤"
+    ]
   },
   {
     "id": "5075",
@@ -871,7 +877,10 @@
     "artiest": "Beyoncé",
     "titel": "Run the World (Girls)",
     "jaar": 2011,
-    "soloOfGroep": "solo"
+    "soloOfGroep": "solo",
+    "themas": [
+      "Meezingers 🎤"
+    ]
   },
   {
     "id": "5076",
@@ -879,7 +888,10 @@
     "artiest": "Beyoncé feat. Jay-Z",
     "titel": "Crazy in Love",
     "jaar": 2003,
-    "soloOfGroep": "groep"
+    "soloOfGroep": "groep",
+    "themas": [
+      "Meezingers 🎤"
+    ]
   },
   {
     "id": "5077",
@@ -887,7 +899,10 @@
     "artiest": "Moussier Tombola",
     "titel": "Logobitombo",
     "jaar": 2011,
-    "soloOfGroep": "solo"
+    "soloOfGroep": "solo",
+    "themas": [
+      "Franstalige nummers 🇫🇷"
+    ]
   },
   {
     "id": "5078",
@@ -895,7 +910,10 @@
     "artiest": "Stromae",
     "titel": "Tous les mêmes",
     "jaar": 2013,
-    "soloOfGroep": "solo"
+    "soloOfGroep": "solo",
+    "themas": [
+      "Franstalige nummers 🇫🇷"
+    ]
   },
   {
     "id": "5079",
