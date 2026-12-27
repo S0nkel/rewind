@@ -397,7 +397,8 @@
     "kleur": 6,
     "themas": [
       "Franstalige nummers 🇫🇷"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "5032",
@@ -409,7 +410,8 @@
     "kleur": 6,
     "themas": [
       "Meezingers 🎤"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "5033",
@@ -421,7 +423,8 @@
     "themas": [
       "Nederlandse nummers 🇳🇱"
     ],
-    "kleur": 2
+    "kleur": 2,
+    "muziek": true
   },
   {
     "id": "5034",
@@ -433,7 +436,8 @@
     "themas": [
       "Nederlandse nummers 🇳🇱"
     ],
-    "kleur": 3
+    "kleur": 3,
+    "muziek": true
   },
   {
     "id": "5035",
@@ -444,7 +448,8 @@
     "soloOfGroep": "solo",
     "themas": [
       "Nederlandse nummers 🇳🇱"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "5036",
