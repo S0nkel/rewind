@@ -791,5 +791,27 @@
     "themas": [
       "Techno beats 🎸"
     ]
+  },
+  {
+    "id": "5067",
+    "youtubeId": "jsvLrLf4yJC",
+    "artiest": "Beyoncé",
+    "titel": "Single Ladies",
+    "jaar": 2008,
+    "soloOfGroep": "solo",
+    "themas": [
+      "Meezingers 🎤"
+    ]
+  },
+  {
+    "id": "5068",
+    "youtubeId": "OHrf4tUZrTa",
+    "artiest": "Jay-Z feat. Alicia Keys",
+    "titel": "Empire State of Mind",
+    "jaar": 2009,
+    "soloOfGroep": "groep",
+    "themas": [
+      "Meezingers 🎤"
+    ]
   }
 ]
