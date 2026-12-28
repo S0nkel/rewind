@@ -665,7 +665,8 @@
     "soloOfGroep": "solo",
     "themas": [
       "film"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0060",
@@ -714,7 +715,8 @@
     "soloOfGroep": "groep",
     "themas": [
       "film"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0064",
@@ -763,7 +765,8 @@
     "themas": [
       "film"
     ],
-    "juist": true
+    "juist": true,
+    "muziek": true
   },
   {
     "id": "0068",
@@ -787,7 +790,8 @@
     "soloOfGroep": "solo",
     "themas": [
       "film"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0070",
@@ -993,7 +997,8 @@
     "soloOfGroep": "solo",
     "themas": [
       "film"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0087",
@@ -1192,7 +1197,8 @@
     "soloOfGroep": "solo",
     "themas": [
       "film"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0103",
@@ -1387,7 +1393,8 @@
     "soloOfGroep": "groep",
     "themas": [
       "film"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0119",
@@ -1423,7 +1430,8 @@
     "soloOfGroep": "groep",
     "themas": [
       "film"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0122",
@@ -1483,7 +1491,8 @@
     "soloOfGroep": "solo",
     "themas": [
       "film"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0127",
@@ -1508,7 +1517,8 @@
     "themas": [
       "film",
       "nl"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0129",
