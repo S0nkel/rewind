@@ -44,6 +44,7 @@ function toonDeel(naam, id = '') {
   if (location.hash !== adres) history.pushState({ binnen: true }, '', location.pathname + location.search + adres);
   for (const d of ['kaarten', 'thema', 'print', 'delen']) $('deel-' + d).hidden = d !== naam;
   if (geladen) teken();
+  if (naam === 'delen') tekenRuimte();
   window.scrollTo(0, 0);
 }
 function volgAdres() {
@@ -185,13 +186,14 @@ function toonStand() {
   const delen = [wissel, nieuw && `${nieuw} nieuwe of gewijzigde ${nieuw === 1 ? 'kaart' : 'kaarten'}`, weg && `${weg} verwijderd`, muziek && `${muziek} met muziek`].filter(Boolean);
   $('stand').textContent = delen.length ? `Klaar om online te zetten: ${delen.join(', ')}.` : 'Alles staat online. Elke gsm met Rewind ziet dezelfde kaarten.';
   const sleutelNodig = !GitHub.heeftSleutel() || /sleutel/.test(cloudFout);
-  $('online').hidden = !delen.length && !sleutelNodig; // de sleutel kan je altijd al invullen
+  $('online').hidden = !delen.length && !sleutelNodig && !wwVraag; // de sleutel kan je altijd al invullen
   $('online').querySelector('button').textContent = delen.length ? 'Zet alles online' : 'Bewaar sleutel';
-  nogBewaren = !!(wissel || nieuw || weg || (muziek && wwKlaar()));
+  $('online').querySelector('button').hidden = !delen.length && !sleutelNodig;
+  nogBewaren = !!(wissel || nieuw || weg || (muziek && wwKlaar() && !vol));
   $('openstaand').hidden = !delen.length || !Slot.isOpen() || GitHub.heeftSleutel(); // met een sleutel gaat het vanzelf
   planCloud(muziek && !wwKlaar());
   $('tokenVeld').hidden = GitHub.heeftSleutel() && !/sleutel/.test(cloudFout);
-  $('wwVeld').hidden = !muziek;
+  $('wwVeld').hidden = !muziek && !wwVraag;
   $('vergeet').hidden = !GitHub.heeftSleutel();
 }
 function vrijId() {
@@ -567,12 +569,46 @@ async function neemOver(daar) { // intussen vanaf een ander toestel gewijzigd: s
   online = daar;
   bewaarConcept(); teken();
 }
-async function publiceer(vanzelf) {
+/* ---------- plaats in de cloud ---------- */
+const PLAATS = 950e6, GROOT = 4e6; // GitHub laat 1 GB toe voor de hele site, we houden wat over. Boven 4 MB loont kleiner maken.
+let vol = false, wwVraag = false, ruimte = null; // ruimte: wat er online staat
+const alKlein = new Set((() => { try { return JSON.parse(localStorage.getItem('rewind.klein')) || []; } catch { return []; } })()); // hier hielp kleiner maken niet
+const totaal = () => ruimte.reduce((t, b) => t + b.size, 0);
+async function meetRuimte() {
+  ruimte = await GitHub.lijstOnline();
+  return ruimte;
+}
+const groteVan = l => { const b = ruimte?.find(b => b.path === Muziek.pad(l.youtubeId)); return b && b.size > GROOT && l.muziek && !alKlein.has(b.sha) ? b : null; };
+async function tekenRuimte() {
+  if (!geladen || !GitHub.heeftSleutel() || !Slot.isOpen()) return void ($('ruimteVak').hidden = true);
+  if (!bezig) try { await meetRuimte(); } catch { return; }
+  if (!ruimte) return;
+  const mb = n => Math.round(n / 1e6), nu = totaal(), over = Math.max(0, Math.floor((PLAATS - nu) / 2.2e6));
+  const hier = alles().filter(groteVan).length;
+  $('ruimteVak').hidden = false;
+  $('ruimteNu').textContent = mb(nu);
+  $('ruimteMax').textContent = `van ${mb(PLAATS)} MB gebruikt`;
+  $('ruimteMeter').style.width = Math.min(100, nu / PLAATS * 100) + '%';
+  $('ruimteTekst').textContent = `Nog plaats voor ongeveer ${over} liedjes. Rewind maakt nieuwe muziek vanzelf kleiner voor ze online gaat.`;
+  $('maakKlein').hidden = !hier || bezig;
+  $('maakKlein').textContent = `Maak ${hier} ${hier === 1 ? 'liedje' : 'liedjes'} kleiner`;
+  const ander = Makers.lijst.filter(m => m !== PLEK).map(m => [m, andere.filter(l => (l.maker || '') === m.id && groteVan(l)).length]).find(([, n]) => n);
+  $('kleinElders').hidden = !ander || bezig;
+  if (ander) { $('kleinElders').href = `beheer.html?plek=${ander[0].id || 'familie'}#delen`; $('kleinElders').textContent = `Bij ${ander[0].naam}: ${ander[1]} ${ander[1] === 1 ? 'liedje kan' : 'liedjes kunnen'} kleiner`; }
+}
+$('maakKlein').onclick = async () => {
+  const ww = $('ww').value.trim() || Muziek.wachtwoord();
+  if (ww.length < 10) { wwVraag = true; toonStand(); $('ww').focus(); return meldOnline('Vul eerst het familiewachtwoord in.', true); }
+  await publiceer(false, true);
+};
+async function publiceer(vanzelf, verklein = false) {
   if (bezig) return;
   bezig = true;
   cloudFout = '';
   clearTimeout(cloudKlok);
-  const ww = vanzelf ? Muziek.wachtwoord() : $('ww').value.trim(), muziek = ww.length < 10 ? [] : teUploaden();
+  const ww = vanzelf ? Muziek.wachtwoord() : $('ww').value.trim() || (verklein ? Muziek.wachtwoord() : '');
+  let muziek = ww.length < 10 ? [] : verklein ? alles().filter(l => groteVan(l) && !Muziek.info.get(l.youtubeId)?.nieuw) : teUploaden(), teveel = 0;
+  const wakker = await navigator.wakeLock?.request('screen').catch(() => null); // het scherm blijft aan tijdens het uploaden
   const meld = (tekst, fout) => { if (!vanzelf) meldOnline(tekst, fout); };
   const knopje = $('online').querySelector('button');
   knopje.disabled = true;
@@ -580,37 +616,52 @@ async function publiceer(vanzelf) {
   try {
     meld('Controleren…');
     await neemOver(await GitHub.leesLijst(PLEK.songs));
+    if (muziek.length && !verklein) {
+      await meetRuimte().catch(() => { ruimte ||= []; });
+      const past = Math.max(0, Math.floor((PLAATS - totaal()) / 2.2e6));
+      teveel = Math.max(0, muziek.length - past);
+      muziek = muziek.slice(0, past);
+    }
     // één wachtwoord voor alles: het moet passen op wat al in de kluis zit
     const bestaand = online.concat(andere).find(l => l.muziek);
     if (muziek.length && bestaand && ww !== Muziek.wachtwoord()) {
       try { await Muziek.haal(bestaand.youtubeId, ww); }
       catch (x) { throw new Error(x.message === 'wachtwoord' ? 'Dit is niet het familiewachtwoord dat je eerder koos.' : 'Het wachtwoord kon niet gecontroleerd worden. Probeer het binnen enkele minuten opnieuw.'); }
     }
-    // per 5 liedjes: lukt het halverwege niet, dan blijft wat al online staat bewaard
-    for (let i = 0; !i || i < muziek.length; i += 5) {
-      const groep = muziek.slice(i, i + 5);
+    // per 10 liedjes: lukt het halverwege niet, dan blijft wat al online staat bewaard
+    for (let i = 0; !i || i < muziek.length; i += 10) {
+      const groep = muziek.slice(i, i + 10);
       const bestanden = groep.map(l => {
-        const id = l.youtubeId, wat = Muziek.info.get(id), al = verstuurd.get(id); // na een fout hoeft hetzelfde bestand niet opnieuw
-        return { pad: Muziek.pad(id), bytes: () => Muziek.versleutel(id, ww), sha: al && al.wat === wat && al.ww === ww ? al.sha : '', klaar: sha => verstuurd.set(id, { sha, wat, ww }) };
+        const id = l.youtubeId, groot = verklein && groteVan(l), wat = groot ? groot.sha : Muziek.info.get(id), al = verstuurd.get(id); // na een fout hoeft hetzelfde bestand niet opnieuw
+        return { pad: Muziek.pad(id), was: l.muziek,
+          bytes: async () => {
+            if (!groot) return Muziek.versleutel(id, ww);
+            const oud = await GitHub.leesBlob(groot.sha), k = await Muziek.verklein(oud, ww);
+            return k.length < oud.length * .9 ? k : oud;
+          },
+          sha: al && al.wat === wat && al.ww === ww ? al.sha : '', klaar: sha => verstuurd.set(id, { sha, wat, ww }) };
       });
-      let begin, beginStand, nieuw, stand;
+      let begin, beginStand, nieuw, stand, versie;
       await GitHub.zetOnline(bestanden, async kop => {
         await neemOver(await GitHub.leesLijst(PLEK.songs, kop));
         begin = structuredClone(lijst); beginStand = structuredClone(pakketStand);
         const nu = new Map(lijst.concat(pakket).map(l => [l.youtubeId, l.muziek]));
-        const versie = new Map(groep.map(l => [l.youtubeId, nu.get(l.youtubeId) ? Number(nu.get(l.youtubeId)) + 1 : true]));
+        // vervangt iemand intussen zelf het bestand, dan blijven we ervan af
+        if (verklein) for (const [i, l] of groep.entries()) bestanden[i].overslaan = String(nu.get(l.youtubeId)) !== String(bestanden[i].was);
+        versie = new Map(groep.filter((l, i) => !bestanden[i].overslaan).map(l => [l.youtubeId, nu.get(l.youtubeId) ? Number(nu.get(l.youtubeId)) + 1 : true]));
         nieuw = lijst.map(l => (versie.has(l.youtubeId) ? { ...l, muziek: versie.get(l.youtubeId) } : l));
         stand = structuredClone(pakketStand);
-        for (const l of groep) if (l.pakket) stand.muziek[l.youtubeId] = versie.get(l.youtubeId);
+        for (const l of groep) if (l.pakket && versie.has(l.youtubeId)) stand.muziek[l.youtubeId] = versie.get(l.youtubeId);
         const uit = [{ pad: PLEK.songs, bytes: new TextEncoder().encode(JSON.stringify(nieuw, null, 2) + '\n') }];
         if (!gelijk(stand, pakketOnline)) uit.push({ pad: 'pakket.json', bytes: new TextEncoder().encode(JSON.stringify(stand) + '\n') });
         return uit;
       }, 'Kaarten bijgewerkt via Rewind', n => {
-        const t = muziek.length && `Muziek online zetten: ${Math.min(i + n, muziek.length)} van ${muziek.length}. Laat dit scherm open…`;
+        const t = muziek.length && `${verklein ? 'Muziek kleiner maken' : 'Muziek online zetten'}: ${Math.min(i + n, muziek.length)} van ${muziek.length}. Laat dit scherm open…`;
         meld(t || 'Uploaden…');
         if (t) toonCloud('bezig', t);
       });
-      if (groep.length) { Muziek.zetWachtwoord(ww); await Muziek.staatOnline(groep.map(l => l.youtubeId)); }
+      if (groep.length) { Muziek.zetWachtwoord(ww); await Muziek.staatOnline(versie); }
+      if (verklein) for (const b of bestanden) alKlein.add(b.sha);
       // wat je tijdens het uploaden nog aanpaste, blijft staan en gaat daarna mee
       lijst = gelijk(lijst, begin) ? nieuw : structuredClone(Makers.voeg(nieuw, lijst, begin));
       online = structuredClone(nieuw);
@@ -620,14 +671,20 @@ async function publiceer(vanzelf) {
       bewaarConcept();
     }
     $('token').value = '';
+    if (verklein) { vol = wwVraag = false; try { localStorage.setItem('rewind.klein', JSON.stringify([...alKlein])); } catch {} }
+    if (teveel) { vol = true; throw new Error(`De cloud zit vol: ${teveel} ${teveel === 1 ? 'liedje kon' : 'liedjes konden'} er niet meer bij. Maak bij Online zetten eerst muziek kleiner.`); }
     meld('Alles staat online. Binnen 1 à 2 minuten zien alle gsm\'s het.');
   } catch (x) {
+    if (x.message === 'wachtwoord') x = new Error('Dat is niet het familiewachtwoord.');
+    if (verklein && /wachtwoord/.test(x.message)) { wwVraag = true; cloudFout = ''; }
     meld(x.message, true);
-    cloudFout = x.message;
+    if (!wwVraag) cloudFout = x.message;
     if (/sleutel/.test(x.message)) $('tokenVeld').hidden = false;
   }
   knopje.disabled = false;
   bezig = false;
+  wakker?.release().catch(() => {});
+  if (!$('deel-delen').hidden) tekenRuimte();
   laatst = Date.now();
   bewaarConcept(); teken();
 }
@@ -874,7 +931,7 @@ const lettersKlaar = Promise.all(["800 56px 'Bricolage Grotesque'", "700 44px 'B
   let basis = null;
   try { basis = JSON.parse(localStorage.getItem(BASIS)); } catch {}
   lijst = structuredClone(Makers.voeg(online, concept, basis));
-  andere = (await Promise.all(Makers.lijst.filter(m => m !== PLEK).map(m => fetch(m.songs, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : [])).catch(() => [])))).flat();
+  andere = (await Promise.all(Makers.lijst.filter(m => m !== PLEK).map(m => fetch(m.songs, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : [])).then(l => l.map(x => ({ ...x, maker: m.id }))).catch(() => [])))).flat();
   if (!PLEK.pakket) { pakket = []; pakketStand = Themas.netjes({ aan: false }); pakketOnline = structuredClone(pakketStand); $('pakketVak').hidden = true; }
   else [pakket, pakketStand, pakketOnline] = await (async () => {
     const daar = Themas.netjes(GitHub.heeftSleutel() && await GitHub.leesLijst('pakket.json').catch(() => null) || await Themas.pakketOnline());

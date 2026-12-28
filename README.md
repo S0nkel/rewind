@@ -14,6 +14,7 @@ Nederlandstalig muziekkaartspel voor privégebruik. Alleen statische bestanden, 
 - `ontwerp.js`: wie er kaarten maakt en het tweede kaartontwerp (kleurverloop). Elke maker heeft een eigen lijst, zoals `songs-lille.json`, en een eigen plek op de kaartenpagina (`beheer.html?plek=lille`). Het wachtwoord van de beheerder opent elke plek.
 - `songs.json`: de kaarten. Elke kaart heeft een vaste sleutel van 11 tekens (veld `youtubeId`, een naam uit een vorige versie). De QR-code bevat `rewind:k:<sleutel>`; de oudere codes `rewind:yt:<sleutel>:0` en `rewind:0001` blijven werken.
 - `muziek-<sleutel>.bin`: de muziek bij een kaart, versleuteld met het familiewachtwoord (AES-256-GCM, sleutel via PBKDF2)
+- `klein.js` met `mp3-encoder.js` en `mp3-encoder.wasm`: maakt muziek op je eigen toestel kleiner voor ze online gaat (GitHub Pages laat 1 GB toe)
 - `uitleg.mp4` (Tijdlijn), `raad.mp4`, `tv.mp4` en `promo.mp4`, elk met een `.jpg` als voorbeeld: de video's met Cas, met zelfgemaakte achtergrondmuziek
 
 Samen spelen loopt via drie gratis openbare MQTT-servers tegelijk (EMQX, HiveMQ, Mosquitto). Alles is versleuteld met een sleutel uit de spelcode. Het toestel dat het spel maakt, is de spelleider en moet open blijven. Voor de servers is er geen garantie; de adressen staan bovenaan in `kamer.js`.

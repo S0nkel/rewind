@@ -1,6 +1,6 @@
 // Altijd eerst het net (zo zie je updates meteen), de bewaarde versie als je offline bent.
-const NAAM = 'rewind-app-16';
-const BESTANDEN = ['./', 'index.html', 'beheer.html', 'stijl.css', 'app.js', 'muziek.js', 'ploegen.js', 'kaart.js', 'github.js', 'beheer.js', 'slot.js', 'beginscherm.js', 'jsQR.js', 'qrcode.js',
+const NAAM = 'rewind-app-17';
+const BESTANDEN = ['./', 'index.html', 'beheer.html', 'stijl.css', 'app.js', 'muziek.js', 'klein.js', 'mp3-encoder.js', 'mp3-encoder.wasm', 'ploegen.js', 'kaart.js', 'github.js', 'beheer.js', 'slot.js', 'beginscherm.js', 'jsQR.js', 'qrcode.js',
   'songs.json', 'songs-lille.json', 'ontwerp.js', 'themas.json', 'pakket.json', 'themas.js', 'show.js', 'mascotte.js', 'show.css', 'online.html', 'online.js', 'kamer.js', 'speler.js', 'logo.svg', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-vol.png',
   'bricolage-grotesque-latin-opsz-normal.woff2', 'bricolage-grotesque-latin-ext-opsz-normal.woff2', 'uitleg.jpg', 'raad.jpg', 'tv.jpg', 'promo.jpg',
   'open-sans-latin-700-normal.woff2', 'open-sans-latin-ext-700-normal.woff2', 'open-sans-latin-400-italic.woff2', 'open-sans-latin-ext-400-italic.woff2', 'poppins-latin-700-normal.woff2', 'poppins-latin-ext-700-normal.woff2'];

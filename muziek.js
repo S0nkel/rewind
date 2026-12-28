@@ -64,9 +64,10 @@ const Muziek = (() => {
     ids.set(id, bestand.name);
     info.set(id, { nieuw, v });
   }
-  async function staatOnline(lijst) { // na het online zetten
-    await schrijf((m, n) => lijst.forEach(id => n.put({ id, naam: ids.get(id), nieuw: false, v: 1 })));
-    lijst.forEach(id => info.set(id, { nieuw: false, v: 1 }));
+  async function staatOnline(versies) { // na het online zetten: kaartsleutel -> versie
+    const hier = [...versies].filter(([id]) => vast(id)).map(([id, v]) => [id, Number(v) || 1]);
+    await schrijf((m, n) => hier.forEach(([id, v]) => n.put({ id, naam: ids.get(id), nieuw: false, v })));
+    hier.forEach(([id, v]) => info.set(id, { nieuw: false, v }));
   }
   // in de kluis zit een liedje dat hier nog ontbreekt, of er is een nieuwere versie van
   const teHalen = l => !!l.muziek && (!ids.has(l.youtubeId) || (ids.get(l.youtubeId) === KLUIS && info.get(l.youtubeId).v !== Number(l.muziek)));
@@ -94,7 +95,12 @@ const Muziek = (() => {
   // opbouw: 16 bytes zout, 12 bytes iv, dan versleuteld: lengte type, type, muziek
   async function versleutel(id, ww) {
     const rij = await vraag('readonly', m => m.get(id));
-    const type = new TextEncoder().encode(rij.type), data = new Uint8Array(rij.data);
+    return slaDicht(await Klein.maak(new Uint8Array(rij.data), rij.type), ww);
+  }
+  // muziek die al in de kluis zit, kleiner terug
+  const verklein = async (b, ww) => { const k = await maakOpen(b, ww); return slaDicht(await Klein.maak(k.data, k.type), ww); };
+  async function slaDicht(rij, ww) {
+    const type = new TextEncoder().encode(rij.type), data = rij.data;
     const klaar = new Uint8Array(1 + type.length + data.length);
     klaar[0] = type.length;
     klaar.set(type, 1);
@@ -107,17 +113,19 @@ const Muziek = (() => {
     uit.set(dicht, 28);
     return uit;
   }
+  async function maakOpen(b, ww) {
+    let open;
+    try { open = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(16, 28) }, await sleutel(ww, b.slice(0, 16)), b.slice(28))); }
+    catch { throw new Error('wachtwoord'); }
+    return { type: new TextDecoder().decode(open.slice(1, 1 + open[0])), data: open.slice(1 + open[0]) };
+  }
   const pad = id => `muziek-${id}.bin`;
   // haalt een liedje uit de kluis. houd = ook bewaren op dit toestel, voor zonder internet
   async function haal(id, ww = wachtwoord, v = 1, houd = false) {
     const r = await fetch(pad(id), { cache: 'no-cache' });
     if (!r.ok) throw new Error('net');
     const b = new Uint8Array(await r.arrayBuffer());
-    let open;
-    try { open = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(16, 28) }, await sleutel(ww, b.slice(0, 16)), b.slice(28))); }
-    catch { throw new Error('wachtwoord'); }
-    const type = new TextDecoder().decode(open.slice(1, 1 + open[0]));
-    const data = open.slice(1 + open[0]), nr = Number(v) || 1;
+    const { data, type } = await maakOpen(b, ww), nr = Number(v) || 1;
     if (vast(id) && ids.get(id) !== KLUIS) return; // je koppelde intussen zelf een bestand
     if (houd || vast(id)) await bewaarBestand(id, new File([data], KLUIS, { type }), { nieuw: false, v: nr });
     else onthoud(id, { data, type }, nr);
@@ -252,7 +260,7 @@ const Muziek = (() => {
     }
   });
   return {
-    klaar, ids, info, vast, bewaarBestand, staatOnline, teHalen, kan, zonder, code, leesCode, nieuweSleutel, wis, herken, koppel, versleutel, haal, pad, verhuis, zetWachtwoord,
+    klaar, ids, info, vast, bewaarBestand, staatOnline, teHalen, kan, zonder, code, leesCode, nieuweSleutel, wis, herken, koppel, versleutel, verklein, haal, pad, verhuis, zetWachtwoord,
     wachtwoord: () => wachtwoord, geluid, laad, ruim,
     heeft: id => ids.has(id),
     actief: () => !!adres,

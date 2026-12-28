@@ -95,6 +95,14 @@
       <button type="button" class="klein" id="vergeet">Sleutel van dit toestel wissen</button>
     </details>
   </div>
+  <div class="paneel" id="ruimteVak" hidden>
+    <h3>Muziek in de cloud</h3>
+    <p class="teller"><b id="ruimteNu"></b> <span id="ruimteMax"></span></p>
+    <div class="meter"><i id="ruimteMeter"></i></div>
+    <p class="klein-tekst" id="ruimteTekst"></p>
+    <button type="button" class="primair" id="maakKlein" hidden></button>
+    <a class="knop" id="kleinElders" hidden></a>
+  </div>
   <div class="paneel" id="pakketVak">
     <h3>Startpakket</h3>
     <p class="klein-tekst" id="pakketTekst"></p>
@@ -140,6 +148,7 @@
 <script src="qrcode.js"></script>
 <script src="kaart.js"></script>
 <script src="ontwerp.js"></script>
+<script src="klein.js"></script>
 <script src="muziek.js"></script>
 <script src="github.js"></script>
 <script src="themas.js"></script>

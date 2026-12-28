@@ -7,19 +7,19 @@ const GitHub = (() => {
   let token = '';
   try { token = localStorage.getItem(SLEUTEL) || ''; } catch {}
 
-  async function api(pad, body, method = body ? 'POST' : 'GET') {
+  async function api(pad, body, method = body ? 'POST' : 'GET', ruw = false) {
     let r;
     try {
       r = await fetch(`https://api.github.com/repos/${repo}/${pad}`, {
         method, cache: 'no-store', body: body && JSON.stringify(body),
-        headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' },
+        headers: { Authorization: 'Bearer ' + token, Accept: `application/vnd.github${ruw ? '.raw' : ''}+json` },
       });
     } catch { throw new Error('GitHub is niet bereikbaar. Controleer je internet.'); }
     if (r.status === 401) throw new Error('Je GitHub-sleutel klopt niet of is verlopen.');
     if (r.status === 403 || r.status === 404) throw new Error(`Je GitHub-sleutel heeft geen toegang tot ${repo}. Geef hem "Contents: Read and write".`);
     if (r.status === 409 || r.status === 422) throw Object.assign(new Error('GitHub aanvaardde dit even niet (' + r.status + '). Probeer het opnieuw.'), { status: r.status });
     if (!r.ok) throw new Error('GitHub gaf een fout (' + r.status + '). Probeer het later opnieuw.');
-    return r.json();
+    return ruw ? new Uint8Array(await r.arrayBuffer()) : r.json();
   }
   const wacht = ms => new Promise(r => setTimeout(r, ms));
   const b64 = bytes => new Promise((ok, nee) => {
@@ -40,6 +40,9 @@ const GitHub = (() => {
     async leesLijst(pad = 'songs.json', stand = TAK) {
       return JSON.parse(vanB64((await api(`contents/${pad}?ref=${stand}`)).content));
     },
+    // wat staat er online, en hoe groot is het? [{ path, size, sha }]
+    lijstOnline: async () => (await api('git/trees/' + TAK)).tree.filter(b => b.type === 'blob'),
+    leesBlob: sha => api('git/blobs/' + sha, undefined, 'GET', true),
     /* bestanden: [{ pad, bytes, sha?, klaar? }], bytes mag een functie zijn (dan zit er maar één liedje tegelijk in het geheugen).
        lijsten(kop) geeft de kaartenlijsten, gemaakt op wat op dat moment online staat. Alles komt in één commit, of helemaal niet.
        Zette een ander toestel intussen iets online, dan worden enkel de lijsten opnieuw gemaakt: de muziek staat er al. */
@@ -51,17 +54,16 @@ const GitHub = (() => {
         }
       };
       const rij = (b, sha) => ({ path: b.pad, mode: '100644', type: 'blob', sha });
-      const muziek = [];
       for (const [i, b] of bestanden.entries()) {
         voortgang(i + 1, bestanden.length);
         if (!b.sha) { b.sha = await stuur(b); b.klaar?.(b.sha); }
-        muziek.push(rij(b, b.sha));
       }
       for (let keer = 1; ; keer++) {
         const kop = (await api(`git/ref/heads/${TAK}`)).object.sha;
         const basis = (await api('git/commits/' + kop)).tree.sha;
-        const tree = [...muziek];
+        const tree = [];
         for (const b of await lijsten(kop)) tree.push(rij(b, await stuur(b)));
+        tree.push(...bestanden.filter(b => !b.overslaan).map(b => rij(b, b.sha)));
         const boom = await api('git/trees', { base_tree: basis, tree });
         const commit = await api('git/commits', { message: bericht, tree: boom.sha, parents: [kop] });
         try { return await api('git/refs/heads/' + TAK, { sha: commit.sha, force: false }, 'PATCH'); }
