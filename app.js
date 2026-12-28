@@ -516,6 +516,15 @@ async function tekenMuziek() {
     a.href = `beheer.html?plek=${m.id || 'familie'}#delen`;
     a.textContent = $('muziekWiens').hidden ? "Zet ook op de andere gsm's" : `Zet muziek van ${m.naam} op de andere gsm's`;
   });
+  // naluisteren gebeurt op de plek van de maker, daar kan je de kaarten vergrendelen
+  $('naarLuister').replaceChildren(...Makers.lijst.map(m => [m, lijst.filter(l => (l.maker || '') === m.id && hier(l) && !l.juist).length]).filter(([, x]) => x).map(([m, x]) => {
+    const a = document.createElement('a');
+    a.className = 'knop';
+    a.href = `beheer.html?plek=${m.id || 'familie'}#luister`;
+    a.innerHTML = icoon('noot');
+    a.append(`Luister ${x} ${x === 1 ? 'liedje' : 'liedjes'} na` + ($('muziekWiens').hidden || muziekVan !== 'alles' ? '' : ` van ${m.naam}`));
+    return a;
+  }));
   if (muziekDeel < 0) muziekDeel = n === lijst.length ? 1 : 0;
   muziekKeuze.forEach((b, i) => { b.setAttribute('aria-pressed', String(i === muziekDeel)); b.querySelector('small').textContent = i ? n : lijst.length - n; });
   const z = $('zoekMuziek').value.trim().toLowerCase();
@@ -532,7 +541,7 @@ async function tekenMuziek() {
     const tekst = document.createElement('span');
     tekst.textContent = l.titel;
     const klein = document.createElement('small');
-    klein.textContent = `${l.artiest} · ${opToestel(l) ? Muziek.ids.get(l.youtubeId) : l.muziek ? 'in de cloud' : l.jaar}${muziekVan === 'alles' && l.maker ? ' · ' + Makers.vind(l.maker).naam : ''}`;
+    klein.textContent = `${l.artiest} · ${opToestel(l) ? Muziek.ids.get(l.youtubeId) : l.muziek ? 'in de cloud' : l.jaar}${muziekVan === 'alles' && l.maker ? ' · ' + Makers.vind(l.maker).naam : ''}${l.juist ? ' · nagekeken' : ''}`;
     tekst.append(klein);
     let knop;
     if (opToestel(l) || (l.muziek && Muziek.wachtwoord())) {
@@ -559,6 +568,7 @@ async function tekenMuziek() {
       inp.onchange = async () => { if (inp.files[0] && await voegToe([[l.youtubeId, inp.files[0]]])) meldImport(`${l.titel} is gekoppeld.`); };
       knop.append(inp);
     }
+    if (l.juist && !opToestel(l)) { rij.append(tekst); return rij; } // vergrendeld: eerst ontgrendelen bij Luister na
     rij.append(tekst, knop);
     return rij;
   }));
@@ -595,16 +605,20 @@ async function importeer(files) {
   stopProef();
   await geladen;
   const lijst = [...(liedjes?.values() || [])];
-  const { zeker, rest } = await Muziek.koppel(files, lijst, (n, t) => meldImport(`Bestand ${n} van ${t} bekijken…`));
+  let { zeker, rest } = await Muziek.koppel(files, lijst, (n, t) => meldImport(`Bestand ${n} van ${t} bekijken…`));
+  // wat al nagekeken is, blijft zoals het is
+  const juist = new Set(lijst.filter(l => l.juist).map(l => l.youtubeId)), over = zeker.filter(z => juist.has(z[0])).length;
+  zeker = zeker.filter(z => !juist.has(z[0]));
+  rest = rest.map(r => (r.voorstel?.juist ? { ...r, voorstel: null } : r));
   meldImport('Bewaren…');
-  if (await voegToe(zeker)) meldImport(`${new Set(zeker.map(z => z[1])).size} van ${files.length} ${files.length === 1 ? 'bestand' : 'bestanden'} vanzelf gekoppeld.` + (rest.length ? ' Kijk de rest hieronder even na.' : ''));
+  if (await voegToe(zeker)) meldImport(`${new Set(zeker.map(z => z[1])).size} van ${files.length} ${files.length === 1 ? 'bestand' : 'bestanden'} vanzelf gekoppeld.` + (over ? ` ${over} ${over === 1 ? 'kaart is' : 'kaarten zijn'} vergrendeld en niet aangepast.` : '') + (rest.length ? ' Kijk de rest hieronder even na.' : ''));
   toonNakijken(rest, lijst);
 }
 // wat Rewind niet zeker weet, kies je zelf. Het beste voorstel staat al klaar.
 function toonNakijken(rest, lijst) {
   $('nakijken').hidden = !rest.length;
   $('nakijkKop').textContent = `Nog ${rest.length} na te kijken`;
-  const opNaam = [...lijst].sort((a, b) => vanMaker(b) - vanMaker(a) || a.titel.localeCompare(b.titel, 'nl'));
+  const opNaam = lijst.filter(l => !l.juist).sort((a, b) => vanMaker(b) - vanMaker(a) || a.titel.localeCompare(b.titel, 'nl'));
   const rijen = rest.map(({ bestand, voorstel }) => {
     const vak = document.createElement('label'), kies = document.createElement('select');
     vak.className = 'veld';

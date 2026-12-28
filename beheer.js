@@ -36,23 +36,25 @@ const maak = (tag, klasse = '', tekst = '') => { const e = document.createElemen
 /* pagina's: overzicht, één thema, afdrukken, online zetten. Het adres (#...) volgt mee, zo werkt de terugknop. */
 let kwamVan = 'kaarten';
 function toonDeel(naam, id = '') {
-  if (naam === 'delen' && !Slot.isOpen()) return magDit(() => toonDeel('delen'));
+  if (['delen', 'luister'].includes(naam) && !Slot.isOpen()) return magDit(() => toonDeel(naam));
+  const vorig = deel;
   if (naam === 'print' && deel !== 'print') kwamVan = deel === 'thema' ? 'thema' : 'kaarten';
   deel = naam;
   if (naam === 'thema') thema = id; else if (naam !== 'print') thema = '';
   const adres = naam === 'kaarten' ? '' : '#' + naam + (naam === 'thema' ? '/' + encodeURIComponent(id) : '');
   if (location.hash !== adres) history.pushState({ binnen: true }, '', location.pathname + location.search + adres);
-  for (const d of ['kaarten', 'thema', 'print', 'delen']) $('deel-' + d).hidden = d !== naam;
+  for (const d of ['kaarten', 'thema', 'print', 'delen', 'luister']) $('deel-' + d).hidden = d !== naam;
   if (geladen) teken();
   if (naam === 'delen') tekenRuimte();
+  if (naam === 'luister') Luister.toon(); else if (vorig === 'luister') { Luister.sluit(); if (geladen) toonStand(); }
   window.scrollTo(0, 0);
 }
 function volgAdres() {
   const [naam, id] = location.hash.slice(1).split('/');
   document.querySelectorAll('dialog[open]').forEach(d => d.close());
   if (naam === 'thema' && id) return toonDeel('thema', decodeURIComponent(id));
-  if (naam === 'delen' && !Slot.isOpen()) { toonDeel('kaarten'); return magDit(() => toonDeel('delen')); }
-  toonDeel(['print', 'delen'].includes(naam) && (naam !== 'delen' || Slot.isOpen()) ? naam : 'kaarten');
+  if (['delen', 'luister'].includes(naam) && !Slot.isOpen()) { toonDeel('kaarten'); return magDit(() => toonDeel(naam)); }
+  toonDeel(['print', 'delen', 'luister'].includes(naam) ? naam : 'kaarten');
 }
 window.addEventListener('popstate', volgAdres);
 document.querySelectorAll('[data-deel]').forEach(b => { b.onclick = () => toonDeel(b.dataset.deel); });
@@ -105,6 +107,10 @@ function tekenWelkom() { // een eigen begroeting op de plek van een andere maker
   else if (lijst.some(Muziek.kan)) { const a = maak('a', 'knop', 'Speel met deze kaarten'); a.href = `./?van=${PLEK.id}#offline`; w.append(a); }
 }
 for (const a of document.querySelectorAll('a[href="./#muziek"]')) a.href = `./?wiens=${PLEK.id}#muziek`;
+function tekenLuister() {
+  const n = Luister.nogNa().length;
+  $('luisterAantal').textContent = n ? `Nog ${n} ${n === 1 ? 'liedje' : 'liedjes'} na te kijken` : 'Hoor en vergrendel de juiste versies';
+}
 function tekenSlot() {
   tekenWelkom();
   $('slotKnop').innerHTML = Slot.isOpen() ? ICOON.open : ICOON.slot;
@@ -162,7 +168,7 @@ function planCloud(zonderWw) {
   if (!nogBewaren) return zonderWw ? toonCloud('mis', 'Je kaarten staan in de cloud. De muziek wacht op je familiewachtwoord.', 'Invullen', () => toonDeel('delen')) : toonCloud('klaar', 'Alles staat in de cloud');
   toonCloud('wacht', 'Bewaard op dit toestel. Gaat zo naar de cloud…');
   // even wachten, zodat meerdere kaarten samen gaan
-  cloudKlok = setTimeout(bewaarInCloud, Math.max((window.REWIND_TEMPO || 1) * 4000, laatst + (window.REWIND_TEMPO || 1) * 30000 - Date.now()));
+  cloudKlok = setTimeout(bewaarInCloud, Math.max((window.REWIND_TEMPO || 1) * 4000, laatst + (window.REWIND_TEMPO || 1) * (deel === 'luister' ? 180000 : 30000) - Date.now()));
 }
 async function bewaarInCloud() {
   clearTimeout(cloudKlok);
@@ -275,6 +281,8 @@ $('form').onsubmit = async e => {
   const th = keuze();
   if (gekozen && !zelfde(th, Themas.raad(nieuw))) nieuw.themas = th;
   if (oud?.muziek) nieuw.muziek = oud.muziek;
+  if (oud?.juist && bestand && !confirm(`"${oud.titel}" is vergrendeld: de muziek klopt al. Toch ontgrendelen en vervangen?`)) return;
+  if (oud?.juist && !bestand) nieuw.juist = true;
   if (kleurNu !== null) nieuw.kleur = kleurNu;
   if (bestand) {
     if (bestand.size > 40e6) return meld('Dit muziekbestand is te groot. Kies een mp3 of m4a van minder dan 40 MB.');
@@ -490,6 +498,7 @@ function kaartRij(l) {
   mini.innerHTML = rug(l);
   t.append(maak('b', '', l.titel), maak('small', '', `${l.artiest} · ${l.jaar}`));
   if (Muziek.zonder(l)) t.append(maak('small', 'zondermuziek', 'Nog geen muziek'));
+  else if (l.juist) { const s = maak('small', 'nagekeken', 'Nagekeken'); s.insertAdjacentHTML('afterbegin', ICOON.slot); t.append(s); }
   open.append(mini, t);
   meer.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="4"/></svg>';
   meer.setAttribute('aria-label', 'Opties voor ' + l.titel);
@@ -509,7 +518,9 @@ function kaartMenu(l) {
   testvak.hidden = true;
   toonBlad(bladTitel(l.titel), maak('p', 'klein-tekst', `${l.artiest} · ${eigen ? 'muziek gekoppeld' : 'nog geen muziek'}`), beeld, th, testvak, menulijst(
     eigen && rij(ICOON.speel, 'Beluister', () => beluister(l, testvak)),
-    rij(ICOON.noot, eigen ? 'Kies een ander muziekbestand' : 'Muziek koppelen', () => kiesMuziek(l), eigen ? {} : { klein: 'Kies een mp3 of m4a van dit toestel' }),
+    eigen && (l.juist ? rij(ICOON.slot, 'Ontgrendel de muziek', () => { if (Luister.ontgrendel(l)) { teken(); kaartMenu(alles().find(x => x.youtubeId === l.youtubeId)); } }, { klein: 'Nagekeken: dit is de juiste versie', slot: true })
+      : rij(ICOON.open, 'Muziek klopt, vergrendel', () => { Luister.zet(l, true); teken(); kaartMenu(alles().find(x => x.youtubeId === l.youtubeId)); }, { slot: true })),
+    !l.juist && rij(ICOON.noot, eigen ? 'Kies een ander muziekbestand' : 'Muziek koppelen', () => kiesMuziek(l), eigen ? {} : { klein: 'Kies een mp3 of m4a van dit toestel' }),
     rij(ICOON.beeld, 'Bewaar als afbeelding', () => toonBlad(bladTitel('Bewaar als afbeelding'), menulijst(
       rij(ICOON.beeld, 'Voorkant', () => bewaarPng(voor(l), l, 'voorkant')),
       rij(ICOON.beeld, 'Achterkant', () => bewaarPng(rug(l), l, 'achterkant')),
@@ -525,6 +536,7 @@ function kaartMenu(l) {
 }
 function teken() {
   $('nieuweKaart').hidden = !!PLEK.id && !Slot.isOpen();
+  tekenLuister();
   if (deel === 'kaarten') {
     const z = $('zoek').value.trim();
     $('tegels').hidden = $('meer').hidden = !!z;
@@ -942,6 +954,7 @@ const lettersKlaar = Promise.all(["800 56px 'Bricolage Grotesque'", "700 44px 'B
   await Muziek.klaar;
   for (const l of lijst) await Muziek.verhuis(l.id, l.youtubeId).catch(() => {});
   $('ww').value = Muziek.wachtwoord();
+  if (document.readyState === 'loading') await new Promise(r => document.addEventListener('DOMContentLoaded', r)); // luister.js moet er zijn
   geladen = true;
   tekenPakket(); tekenKeuze(); tekenSlot();
   bewaarConcept(); volgAdres();

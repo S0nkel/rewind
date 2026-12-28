@@ -31,9 +31,25 @@
   <div id="zoekLijst" class="kaartlijst" hidden></div>
   <nav class="menulijst" id="meer" aria-label="Meer">
     <a class="knop" href="./#muziek"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg><span>Muziek koppelen<small>Al je bestanden in één keer</small></span></a>
+    <button data-deel="luister" id="naarLuister"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/></svg><span>Luister na<small id="luisterAantal"></small></span></button>
     <button data-deel="print"><svg viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-3M7 14h10v7H7z"/></svg><span>Kaarten afdrukken<small>Alles of één thema</small></span></button>
     <button data-deel="delen"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg><span>Online zetten<small>Startpakket en reservekopie</small></span></button>
   </nav>
+</section>
+
+<section id="deel-luister" class="donker luister" hidden>
+  <header><button class="rond" data-deel="kaarten" aria-label="Terug"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Luister na</h2><span id="luisterNr" class="klein-tekst"></span></header>
+  <div class="keuze breed"><button id="luisterOpen">Na te kijken <small></small></button><button id="luisterVast">Vergrendeld <small></small></button></div>
+  <input id="luisterZoek" type="search" placeholder="Zoek een vergrendeld liedje" aria-label="Zoek een vergrendeld liedje" hidden>
+  <div id="luisterLijst" class="kaartlijst" hidden></div>
+  <div id="luisterLeeg" hidden></div>
+  <div id="luisterVeeg" tabindex="-1" hidden></div>
+  <div id="luisterKnoppen" hidden>
+    <p id="luisterInfo" class="klein-tekst midden" role="status"></p>
+    <div class="luisterbalk"><input id="luisterBalk" type="range" min="0" max="1" step="0.1" value="0" aria-label="Plaats in het liedje"><span id="luisterTijd"></span></div>
+    <div class="luisterrij"><button class="rond" id="luisterSpeel" aria-label="Speel"></button><button class="primair" id="luisterKlopt"></button><button class="rond" id="luisterVolgende" aria-label="Volgende liedje"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
+    <button class="klein" id="luisterAnder">Verkeerde versie? Vervang het bestand</button>
+  </div>
 </section>
 
 <section id="deel-thema" hidden>
@@ -155,5 +171,6 @@
 <script src="mascotte.js"></script>
 <script src="slot.js"></script>
 <script src="beheer.js"></script>
+<script src="luister.js"></script>
 </body>
 </html>
