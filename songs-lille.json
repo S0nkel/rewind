@@ -657,7 +657,8 @@
     "themas": [
       "Nederlandse nummers 🇳🇱"
     ],
-    "kleur": 6
+    "kleur": 6,
+    "muziek": true
   },
   {
     "id": "5052",
@@ -669,7 +670,8 @@
     "themas": [
       "Nederlandse nummers 🇳🇱"
     ],
-    "kleur": 3
+    "kleur": 3,
+    "muziek": true
   },
   {
     "id": "5053",
@@ -681,7 +683,8 @@
     "themas": [
       "Nederlandse nummers 🇳🇱"
     ],
-    "kleur": 4
+    "kleur": 4,
+    "muziek": true
   },
   {
     "id": "5054",
@@ -692,7 +695,8 @@
     "soloOfGroep": "groep",
     "themas": [
       "Nederlandse nummers 🇳🇱"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "5055",
@@ -704,7 +708,8 @@
     "themas": [
       "Franstalige nummers 🇫🇷"
     ],
-    "kleur": 6
+    "kleur": 6,
+    "muziek": true
   },
   {
     "id": "5056",
@@ -716,7 +721,8 @@
     "themas": [
       "Franstalige nummers 🇫🇷"
     ],
-    "kleur": 5
+    "kleur": 5,
+    "muziek": true
   },
   {
     "id": "5057",
@@ -728,7 +734,8 @@
     "themas": [
       "Franstalige nummers 🇫🇷"
     ],
-    "kleur": 0
+    "kleur": 0,
+    "muziek": true
   },
   {
     "id": "5058",
@@ -740,7 +747,8 @@
     "themas": [
       "Franstalige nummers 🇫🇷"
     ],
-    "kleur": 1
+    "kleur": 1,
+    "muziek": true
   },
   {
     "id": "5059",
@@ -751,7 +759,8 @@
     "soloOfGroep": "groep",
     "themas": [
       "Franstalige nummers 🇫🇷"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "5060",
@@ -762,7 +771,8 @@
     "soloOfGroep": "solo",
     "themas": [
       "Franstalige nummers 🇫🇷"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "5061",
