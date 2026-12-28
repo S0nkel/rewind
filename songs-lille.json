@@ -10,7 +10,8 @@
     "themas": [
       "Nederlandse nummers 🇳🇱"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5002",
@@ -23,7 +24,8 @@
     "themas": [
       "Meezingers 🎤"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5003",
@@ -36,7 +38,8 @@
     "themas": [
       "Nederlandse nummers 🇳🇱"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5004",
@@ -49,7 +52,8 @@
     "themas": [
       "Franstalige nummers 🇫🇷"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5005",
@@ -75,7 +79,8 @@
     "themas": [
       "Techno beats 🎸"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5007",
@@ -88,7 +93,8 @@
     "themas": [
       "Meezingers 🎤"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5008",
@@ -114,7 +120,8 @@
     "themas": [
       "Nederlandse nummers 🇳🇱"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5010",
@@ -127,7 +134,8 @@
     "themas": [
       "Techno beats 🎸"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5011",
@@ -140,7 +148,8 @@
     "muziek": true,
     "themas": [
       "Meezingers 🎤"
-    ]
+    ],
+    "juist": true
   },
   {
     "id": "5012",
@@ -154,7 +163,8 @@
       "Meezingers 🎤",
       "Franstalige nummers 🇫🇷"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5013",
@@ -167,7 +177,8 @@
     "themas": [
       "Meezingers 🎤"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5014",
@@ -180,7 +191,8 @@
     "themas": [
       "Techno beats 🎸"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5015",
@@ -193,7 +205,8 @@
     "themas": [
       "Techno beats 🎸"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5016",
@@ -206,7 +219,8 @@
     "themas": [
       "Meezingers 🎤"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5017",
@@ -219,7 +233,8 @@
     "themas": [
       "Meezingers 🎤"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5018",
@@ -245,7 +260,8 @@
     "themas": [
       "Techno beats 🎸"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5020",
@@ -271,7 +287,8 @@
     "themas": [
       "Nederlandse nummers 🇳🇱"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5022",
@@ -297,7 +314,8 @@
     "themas": [
       "Franstalige nummers 🇫🇷"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5024",
@@ -310,7 +328,8 @@
     "themas": [
       "Techno beats 🎸"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5025",
@@ -349,7 +368,8 @@
     "themas": [
       "Techno beats 🎸"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5028",
@@ -362,7 +382,8 @@
     "themas": [
       "Techno beats 🎸"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5029",
@@ -375,7 +396,8 @@
     "themas": [
       "Nederlandse nummers 🇳🇱"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5030",
@@ -388,7 +410,8 @@
     "themas": [
       "Nederlandse nummers 🇳🇱"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5031",
@@ -401,7 +424,8 @@
     "themas": [
       "Franstalige nummers 🇫🇷"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5032",
@@ -414,7 +438,8 @@
     "themas": [
       "Meezingers 🎤"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5033",
@@ -440,7 +465,8 @@
       "Nederlandse nummers 🇳🇱"
     ],
     "kleur": 3,
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5035",
@@ -452,7 +478,8 @@
     "themas": [
       "Nederlandse nummers 🇳🇱"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5036",
@@ -464,7 +491,8 @@
     "themas": [
       "Nederlandse nummers 🇳🇱"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5037",
@@ -477,7 +505,8 @@
       "Nederlandse nummers 🇳🇱"
     ],
     "kleur": 3,
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5038",
@@ -503,7 +532,8 @@
       "Nederlandse nummers 🇳🇱"
     ],
     "kleur": 0,
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5040",
@@ -516,7 +546,8 @@
       "Nederlandse nummers 🇳🇱"
     ],
     "kleur": 1,
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5041",
@@ -542,7 +573,8 @@
       "Nederlandse nummers 🇳🇱"
     ],
     "kleur": 3,
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5043",
@@ -554,7 +586,8 @@
     "themas": [
       "Nederlandse nummers 🇳🇱"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5044",
@@ -567,7 +600,8 @@
       "Nederlandse nummers 🇳🇱"
     ],
     "kleur": 5,
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5045",
@@ -580,7 +614,8 @@
       "Nederlandse nummers 🇳🇱"
     ],
     "kleur": 6,
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5046",
@@ -593,7 +628,8 @@
       "Nederlandse nummers 🇳🇱"
     ],
     "kleur": 0,
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5047",
@@ -606,7 +642,8 @@
       "Nederlandse nummers 🇳🇱"
     ],
     "kleur": 2,
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5048",
@@ -619,7 +656,8 @@
       "Nederlandse nummers 🇳🇱"
     ],
     "kleur": 3,
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5049",
@@ -632,7 +670,8 @@
       "Nederlandse nummers 🇳🇱"
     ],
     "kleur": 4,
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5050",
@@ -645,7 +684,8 @@
       "Nederlandse nummers 🇳🇱"
     ],
     "kleur": 5,
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5051",
@@ -658,7 +698,8 @@
       "Nederlandse nummers 🇳🇱"
     ],
     "kleur": 6,
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5052",
@@ -671,7 +712,8 @@
       "Nederlandse nummers 🇳🇱"
     ],
     "kleur": 3,
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5053",
@@ -684,7 +726,8 @@
       "Nederlandse nummers 🇳🇱"
     ],
     "kleur": 4,
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5054",
@@ -696,7 +739,8 @@
     "themas": [
       "Nederlandse nummers 🇳🇱"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5055",
@@ -722,7 +766,8 @@
       "Franstalige nummers 🇫🇷"
     ],
     "kleur": 5,
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5057",
@@ -735,7 +780,8 @@
       "Franstalige nummers 🇫🇷"
     ],
     "kleur": 0,
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5058",
@@ -748,7 +794,8 @@
       "Franstalige nummers 🇫🇷"
     ],
     "kleur": 1,
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5059",
@@ -760,7 +807,8 @@
     "themas": [
       "Franstalige nummers 🇫🇷"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5060",
@@ -796,7 +844,8 @@
     "themas": [
       "Techno beats 🎸"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5063",
@@ -808,7 +857,8 @@
     "themas": [
       "Techno beats 🎸"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5064",
@@ -820,7 +870,8 @@
     "themas": [
       "Techno beats 🎸"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5065",
@@ -832,7 +883,8 @@
     "themas": [
       "Techno beats 🎸"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5066",
@@ -855,7 +907,8 @@
     "themas": [
       "Meezingers 🎤"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5068",
@@ -867,7 +920,8 @@
     "themas": [
       "Meezingers 🎤"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5069",
@@ -879,7 +933,8 @@
     "themas": [
       "Meezingers 🎤"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5070",
@@ -891,7 +946,8 @@
     "themas": [
       "Meezingers 🎤"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5071",
@@ -915,7 +971,8 @@
     "themas": [
       "Meezingers 🎤"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5073",
@@ -927,7 +984,8 @@
     "themas": [
       "Meezingers 🎤"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5074",
@@ -939,7 +997,8 @@
     "themas": [
       "Meezingers 🎤"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5075",
@@ -951,7 +1010,8 @@
     "themas": [
       "Meezingers 🎤"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5076",
@@ -974,7 +1034,8 @@
     "themas": [
       "Franstalige nummers 🇫🇷"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5078",
@@ -986,7 +1047,8 @@
     "themas": [
       "Franstalige nummers 🇫🇷"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5079",
@@ -998,7 +1060,8 @@
     "themas": [
       "Franstalige nummers 🇫🇷"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5080",
@@ -1010,7 +1073,8 @@
     "themas": [
       "Franstalige nummers 🇫🇷"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5082",
@@ -1022,6 +1086,7 @@
     "themas": [
       "Nederlandse nummers 🇳🇱"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   }
 ]
