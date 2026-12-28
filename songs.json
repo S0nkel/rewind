@@ -1627,7 +1627,8 @@
     "themas": [
       "rock",
       "film"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0138",
@@ -1774,7 +1775,8 @@
     "soloOfGroep": "solo",
     "themas": [
       "film"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0152",
@@ -1883,7 +1885,8 @@
     "titel": "Thriller",
     "jaar": 1982,
     "soloOfGroep": "solo",
-    "themas": []
+    "themas": [],
+    "muziek": true
   },
   {
     "id": "0163",
@@ -2140,7 +2143,8 @@
     "soloOfGroep": "groep",
     "themas": [
       "pop"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0188",
@@ -2152,7 +2156,8 @@
     "soloOfGroep": "solo",
     "themas": [
       "pop"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0189",
@@ -2239,7 +2244,8 @@
     "soloOfGroep": "solo",
     "themas": [
       "pop"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0197",
@@ -2284,7 +2290,8 @@
     "soloOfGroep": "solo",
     "themas": [
       "pop"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0201",
@@ -2308,7 +2315,8 @@
     "soloOfGroep": "groep",
     "themas": [
       "pop"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0203",
@@ -2414,7 +2422,8 @@
     "themas": [
       "hiphop",
       "pop"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0215",
@@ -2468,7 +2477,8 @@
     "soloOfGroep": "groep",
     "themas": [
       "pop"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0220",
