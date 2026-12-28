@@ -295,45 +295,125 @@ $('form').onsubmit = async e => {
   toast(oud ? 'Aangepast.' : bestand ? `${titel} is klaar om te spelen.` : `${titel} is toegevoegd. De muziek koppel je wanneer je wilt.`);
 };
 
-/* ---------- veel liedjes tegelijk: één per regel, artiest - titel - jaar ---------- */
+/* ---------- veel liedjes tegelijk: één per regel, artiest - titel - jaar, eventueel gevolgd door solo of groep en thema's ---------- */
+const zoekThema = naam => { const n = naam.toLowerCase(); return themaIds().find(t => t.toLowerCase() === n || Themas.naam(t).toLowerCase() === n); };
+const isGroep = artiest => /&|\b(feat|ft|en|and)\b/i.test(artiest);
 function leesRegels(tekst) {
   const goed = [], fout = [];
+  let reden = '';
+  const jaarOk = m => m && Number(m[3]) >= 1000 && Number(m[3]) <= 2100;
   for (const r of tekst.split('\n').map(x => x.trim()).filter(Boolean)) {
-    const m = /^(.+?)(?:\s+[-–—]\s+|\s*[\t;]\s*)(.+?)[\s,;(–—-]+(\d{4})\)?$/.exec(r), jaar = m && Number(m[3]);
-    m && jaar >= 1000 && jaar <= 2100 ? goed.push({ artiest: m[1], titel: m[2], jaar }) : fout.push(r);
+    const m = /^(.+?)(?:\s+[-–—]\s+|\s*[\t;]\s*)(.+?)[\s,;(–—-]+(\d{4})\)?$/.exec(r);
+    if (jaarOk(m)) { goed.push({ artiest: m[1], titel: m[2], jaar: Number(m[3]), themas: [] }); continue; }
+    const x = /^(.+?)(?:\s+[-–—]\s+|\s*[\t;]\s*)(.+)[\s,;(–—-]+(\d{4})\)?(?:\s+[-–—]\s+|\s*[\t;,|]\s*)(\D.*)$/.exec(r);
+    if (!jaarOk(x)) { fout.push(r); continue; }
+    const l = { artiest: x[1], titel: x[2].replace(/[\s,;(–—-]+$/, ''), jaar: Number(x[3]), themas: [] };
+    let vreemd = '';
+    for (const w of x[4].split(/\s+[-–—]\s+|[\t;,|]/).map(w => w.trim()).filter(Boolean)) {
+      if (/^(solo|groep|duet|groep of duet)$/i.test(w)) l.soloOfGroep = /^solo$/i.test(w) ? 'solo' : 'groep';
+      else { const t = zoekThema(w); t ? l.themas.push(t) : vreemd ||= w; }
+    }
+    if (vreemd) { fout.push(r); reden ||= `Het thema "${vreemd}" bestaat nog niet. Maak het hieronder met Nieuw thema.`; } else goed.push(l);
   }
-  return { goed, fout };
+  return { goed, fout, reden };
 }
 $('plakLijst').onclick = () => magDit(() => {
   if (!geladen) return;
-  const f = maak('form'), vak = maak('textarea'), uitleg = maak('p', 'klein-tekst'), ok = maak('button', 'primair groot');
-  vak.id = 'plakVak'; vak.rows = 7; vak.placeholder = 'The Killers - Mr. Brightside - 2003\nVirtual Zone - Zillion Heaven - 2022';
+  const f = maak('form', 'plakform'), vak = maak('textarea'), uitleg = maak('p', 'klein-tekst'), ok = maak('button', 'primair groot'), samen = maak('div', 'deel'), rijen = maak('div', 'plakrijen'), voet = maak('div', 'vast');
+  const sleutel = l => (l.artiest + '|' + l.titel).toLowerCase();
+  const zelf = new Map(), iedereen = new Set(); // wat je per liedje aantikte, en thema's voor alle liedjes
+  let openRij = '';
+  vak.id = 'plakVak'; vak.rows = 5; vak.placeholder = 'The Killers - Mr. Brightside - 2003\nVirtual Zone - Zillion Heaven - 2022';
   vak.setAttribute('aria-label', 'Liedjes, één per regel');
   uitleg.setAttribute('role', 'status');
+  const stand = l => {
+    const z = zelf.get(sleutel(l)) || {};
+    return { soloOfGroep: z.soloOfGroep || l.soloOfGroep || (isGroep(l.artiest) ? 'groep' : 'solo'), themas: z.themas || [...new Set([...Themas.raad(l), ...l.themas, ...iedereen])] };
+  };
+  const zet = (l, wat) => zelf.set(sleutel(l), { ...zelf.get(sleutel(l)), ...wat });
+  function plakRij(l, focus) {
+    const s = stand(l), div = maak('div', 'plakrij'), t = maak('div', 'tekst'), keuze = maak('div', 'keuze'), th = maak('button', 'plakthema');
+    t.append(maak('b', '', l.titel), maak('small', '', `${l.artiest} · ${l.jaar}`));
+    keuze.setAttribute('role', 'group'); keuze.setAttribute('aria-label', `Zanger van ${l.titel}`);
+    const opnieuw = wat => div.replaceWith(plakRij(l, wat));
+    for (const [w, naam] of [['solo', 'Solo'], ['groep', 'Groep']]) {
+      const b = maak('button', '', naam);
+      b.type = 'button'; b.dataset.w = w;
+      b.setAttribute('aria-pressed', String(s.soloOfGroep === w));
+      b.onclick = () => { zet(l, { soloOfGroep: w }); opnieuw(`[data-w=${w}]`); };
+      keuze.append(b);
+    }
+    const open = openRij === sleutel(l);
+    th.type = 'button';
+    th.textContent = s.themas.length ? s.themas.map(themaNaam).join(', ') : 'Kies een thema';
+    th.setAttribute('aria-expanded', String(open));
+    th.setAttribute('aria-label', `Thema's van ${l.titel}: ${s.themas.length ? s.themas.map(themaNaam).join(', ') : 'geen'}`);
+    th.onclick = () => { openRij = open ? '' : sleutel(l); tekenRijen(); };
+    th.hidden = !themaIds().length;
+    div.append(t, keuze, th);
+    if (open) {
+      const v = maak('div', 'themas');
+      v.append(...themaIds().map(id => themaKnop(id, null, s.themas.includes(id), () => { zet(l, { themas: s.themas.includes(id) ? s.themas.filter(x => x !== id) : [...s.themas, id] }); opnieuw(); })));
+      div.append(v);
+    }
+    if (focus) requestAnimationFrame(() => div.querySelector(focus)?.focus({ preventScroll: true }));
+    return div;
+  }
+  function tekenSamen() {
+    const v = maak('div', 'themas'), nieuw = maak('button', 'thema', '+ Nieuw thema');
+    nieuw.type = 'button'; nieuw.id = 'plakNieuw';
+    nieuw.onclick = () => {
+      const inp = maak('input');
+      inp.id = 'plakThema'; inp.maxLength = 24; inp.placeholder = 'Naam van het thema'; inp.autocomplete = 'off'; inp.enterKeyHint = 'done'; inp.setAttribute('aria-label', 'Naam van het nieuwe thema');
+      let af = false;
+      const klaar = () => {
+        if (af) return;
+        af = true;
+        const id = inp.value.trim() && maakThema(inp.value);
+        if (id && !zonderJaar(id)) toast('Een periode volgt vanzelf uit het jaartal.');
+        if (id && zonderJaar(id)) kiesSamen(id, true); else { tekenSamen(); kijk(); }
+      };
+      inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); klaar(); } };
+      inp.onblur = klaar;
+      nieuw.replaceWith(inp);
+      inp.focus();
+    };
+    v.append(...themaIds().map(id => themaKnop(id, null, iedereen.has(id), () => kiesSamen(id, !iedereen.has(id)))), nieuw);
+    samen.replaceChildren(maak('h3', '', 'Thema voor alle liedjes'), v);
+  }
+  function kiesSamen(id, aan) {
+    aan ? iedereen.add(id) : iedereen.delete(id);
+    for (const z of zelf.values()) if (z.themas) z.themas = aan ? [...new Set([...z.themas, id])] : z.themas.filter(x => x !== id);
+    tekenSamen(); kijk();
+  }
+  const tekenRijen = () => rijen.replaceChildren(...leesRegels(vak.value).goed.map(l => plakRij(l)));
   const kijk = () => {
-    const { goed, fout } = leesRegels(vak.value);
+    const { goed, fout, reden } = leesRegels(vak.value);
     ok.disabled = !goed.length;
     ok.textContent = goed.length ? `Maak ${goed.length} ${goed.length === 1 ? 'kaart' : 'kaarten'}` : 'Maak kaarten';
-    uitleg.textContent = fout.length ? `Dit lukt nog niet: ${fout[0]}` : 'Zet elk liedje op een nieuwe regel, met een streepje tussen artiest, titel en jaar.';
+    uitleg.textContent = reden || (fout.length ? `Dit lukt nog niet: ${fout[0]}` : 'Zet elk liedje op een nieuwe regel, met een streepje tussen artiest, titel en jaar. Solo of groep en het thema tik je hieronder aan.');
+    samen.hidden = !vak.value.trim();
+    tekenRijen();
   };
   vak.oninput = kijk;
-  f.append(bladTitel('Meerdere liedjes tegelijk'), uitleg, vak, ok);
+  voet.append(ok);
+  f.append(bladTitel('Meerdere liedjes tegelijk'), uitleg, vak, samen, rijen, voet);
   f.onsubmit = e => {
     e.preventDefault();
-    const sleutel = l => (l.artiest + '|' + l.titel).toLowerCase(), al = new Set(alles().map(sleutel));
-    const { goed, fout } = leesRegels(vak.value);
+    const al = new Set(alles().map(sleutel)), { goed, fout } = leesRegels(vak.value);
     let n = 0;
     for (const l of goed) {
       if (al.has(sleutel(l))) continue;
       al.add(sleutel(l)); n++;
-      lijst.push({ id: vrijId(), youtubeId: Muziek.nieuweSleutel(), ...l, soloOfGroep: /&|\b(feat|ft|en|and)\b/i.test(l.artiest) ? 'groep' : 'solo' });
+      const s = stand(l);
+      lijst.push(zetThemas({ id: vrijId(), youtubeId: Muziek.nieuweSleutel(), artiest: l.artiest, titel: l.titel, jaar: l.jaar, soloOfGroep: s.soloOfGroep }, s.themas));
     }
     bewaarConcept(); teken(); tekenWelkom();
     if (fout.length) { vak.value = fout.join('\n'); kijk(); } else sluitBlad();
     const dubbel = goed.length - n;
     toast(`${n} ${n === 1 ? 'kaart' : 'kaarten'} gemaakt.${dubbel ? ` ${dubbel} bestond${dubbel === 1 ? '' : 'en'} al.` : ''}`);
   };
-  kijk(); toonBlad(f); vak.focus();
+  tekenSamen(); kijk(); toonBlad(f); vak.focus();
 });
 
 /* ---------- thema's ---------- */
@@ -408,6 +488,13 @@ function tekenTegels() {
     ...vak("Thema's", ...tel.filter(([t]) => (t !== 'kerst' || PLEK.id) && zonderJaar(t)).map(([t, n]) => tegel(t, n)), plus),
     ...(lijst.length || pakket.length ? vak('Per periode', ...tel.filter(([t]) => !zonderJaar(t)).map(([t, n]) => tegel(t, n))) : []));
 }
+function maakThema(tekst) { // geeft het thema terug, ook als het al bestond
+  const naam = tekst.trim().slice(0, 24);
+  const bestaat = [...themaIds(), 'oldies', '60s', '70s', '80s', '90s', '00s', '10s', '20s'].find(t => Themas.naam(t).toLowerCase() === naam.toLowerCase() || t.toLowerCase() === naam.toLowerCase());
+  const vast = VASTE.find(t => Themas.naam(t).toLowerCase() === naam.toLowerCase());
+  if (!bestaat) { eigenThemas.push(vast || naam); bewaarThemas(); }
+  return bestaat || vast || naam;
+}
 function nieuwThema() {
   const f = maak('form'), inp = maak('input'), ok = maak('button', 'primair groot', 'Maak thema');
   inp.id = 'themaNaam'; inp.maxLength = 24; inp.placeholder = 'Bijvoorbeeld Vakantie'; inp.autocomplete = 'off'; inp.setAttribute('aria-label', 'Naam van het nieuwe thema');
@@ -416,11 +503,9 @@ function nieuwThema() {
     e.preventDefault();
     const naam = inp.value.trim();
     if (!naam || !geladen) return;
-    const bestaat = [...themaIds(), 'oldies', '60s', '70s', '80s', '90s', '00s', '10s', '20s'].find(t => Themas.naam(t).toLowerCase() === naam.toLowerCase() || t.toLowerCase() === naam.toLowerCase());
-    const vast = VASTE.find(t => Themas.naam(t).toLowerCase() === naam.toLowerCase());
-    if (!bestaat) { eigenThemas.push(vast || naam); bewaarThemas(); }
+    const id = maakThema(naam);
     sluitBlad();
-    toonDeel('thema', bestaat || vast || naam);
+    toonDeel('thema', id);
   };
   toonBlad(f);
   inp.focus();
