@@ -2496,7 +2496,8 @@
     "artiest": "Beyoncé",
     "titel": "Single Ladies",
     "jaar": 2008,
-    "soloOfGroep": "solo"
+    "soloOfGroep": "solo",
+    "muziek": true
   },
   {
     "id": "0222",
@@ -2613,7 +2614,8 @@
     "soloOfGroep": "groep",
     "themas": [
       "pop"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0234",
@@ -2706,7 +2708,8 @@
     "soloOfGroep": "groep",
     "themas": [
       "pop"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0245",
@@ -2901,7 +2904,8 @@
     "soloOfGroep": "groep",
     "themas": [
       "pop"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0263",
