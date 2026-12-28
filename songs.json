@@ -51,7 +51,9 @@
     "artiest": "Stromae",
     "titel": "Alors on danse",
     "jaar": 2009,
-    "soloOfGroep": "solo"
+    "soloOfGroep": "solo",
+    "juist": true,
+    "muziek": true
   },
   {
     "id": "0006",
@@ -206,7 +208,8 @@
     "soloOfGroep": "solo",
     "themas": [
       "film"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0022",
@@ -218,7 +221,8 @@
     "soloOfGroep": "solo",
     "themas": [
       "film"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0023",
@@ -378,7 +382,8 @@
     "soloOfGroep": "groep",
     "themas": [
       "film"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0037",
@@ -390,7 +395,8 @@
     "soloOfGroep": "groep",
     "themas": [
       "film"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0038",
@@ -402,7 +408,8 @@
     "soloOfGroep": "groep",
     "themas": [
       "film"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0039",
@@ -423,7 +430,8 @@
     "soloOfGroep": "solo",
     "themas": [
       "film"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0041",
@@ -520,7 +528,8 @@
     "soloOfGroep": "solo",
     "themas": [
       "film"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0049",
@@ -557,7 +566,8 @@
     "themas": [
       "hiphop",
       "film"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0052",
@@ -642,7 +652,8 @@
     "soloOfGroep": "groep",
     "themas": [
       "film"
-    ]
+    ],
+    "muziek": true
   },
   {
     "id": "0059",
@@ -751,7 +762,8 @@
     "soloOfGroep": "solo",
     "themas": [
       "film"
-    ]
+    ],
+    "juist": true
   },
   {
     "id": "0068",
