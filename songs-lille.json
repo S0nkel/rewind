@@ -302,7 +302,8 @@
     "themas": [
       "Meezingers 🎤"
     ],
-    "muziek": true
+    "muziek": 2,
+    "juist": true
   },
   {
     "id": "5023",
@@ -454,7 +455,8 @@
       "Nederlandse nummers 🇳🇱"
     ],
     "kleur": 2,
-    "muziek": true
+    "muziek": 2,
+    "juist": true
   },
   {
     "id": "5034",
@@ -563,7 +565,8 @@
       "Nederlandse nummers 🇳🇱"
     ],
     "kleur": 2,
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5042",
@@ -836,7 +839,8 @@
     "themas": [
       "Techno beats 🎸"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5062",
