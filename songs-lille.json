@@ -519,7 +519,8 @@
       "Nederlandse nummers 🇳🇱"
     ],
     "kleur": 1,
-    "muziek": true
+    "muziek": 2,
+    "juist": true
   },
   {
     "id": "5039",
@@ -1025,7 +1026,8 @@
     "themas": [
       "Meezingers 🎤"
     ],
-    "muziek": true
+    "muziek": true,
+    "juist": true
   },
   {
     "id": "5077",
